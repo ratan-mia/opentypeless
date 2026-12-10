@@ -219,6 +219,17 @@
         "xSuccess": "Скопировано, можно вставить в X",
         "xFailed": "Не удалось открыть X. Попробуйте снова"
       }
+    },
+    "voiceModes": "Голосовые режимы",
+    "quickLinks": "Быстрые ссылки",
+    "hero": {
+      "morning": "Доброе утро",
+      "afternoon": "Добрый день",
+      "evening": "Добрый вечер",
+      "greetingNamed": "{{greeting}}, {{name}}",
+      "subtitle": "Говорите на бенгальском, бенглише или английском — Next Borno аккуратно напишет текст в любом приложении.",
+      "today": "Сегодня",
+      "daysUnit": "дн."
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "Не удалось подключиться к облаку Next Borno. Проверьте соединение и повторите попытку.",
+    "networkError": "Не удалось связаться со службой входа Next Borno. Проверьте подключение и попробуйте снова.",
     "verifyEmailDesc": "Мы отправили ссылку для подтверждения на вашу почту. Откройте её, затем вернитесь и войдите.",
     "license": "Лицензия",
     "lifetime": "Бессрочно",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "Временно недоступно",
     "subscriptionRetrying": "Проверка...",
     "subscriptionRetry": "Повторить",
-    "subtitle": "Войдите, чтобы синхронизировать данные и управлять подпиской",
+    "subtitle": "Войдите в аккаунт Next Borno",
     "signIn": "Войти",
     "signUp": "Регистрация",
     "signUpInBrowser": "Регистрация в браузере",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "Необходимо указать текущий пароль",
     "sessionExpired": "Срок действия облачной сессии истёк. Войдите снова.",
     "showPassword": "Показать: {{label}}",
-    "hidePassword": "Скрыть: {{label}}"
+    "hidePassword": "Скрыть: {{label}}",
+    "createAccount": "Создать аккаунт",
+    "createAccountSubtitle": "Один аккаунт Next Borno для всех ваших устройств",
+    "noAccount": "Нет аккаунта?",
+    "haveAccount": "Уже есть аккаунт?",
+    "confirmationSent": "Мы отправили ссылку для подтверждения на {{email}}. Откройте её на этом компьютере, чтобы завершить вход.",
+    "recoveryTitle": "Придумайте новый пароль",
+    "invalidCredentials": "Неверный email или пароль.",
+    "emailInUse": "Аккаунт с этим email уже существует.",
+    "notConfigured": "Вход не настроен в этой сборке Next Borno.",
+    "rateLimited": "Слишком много попыток. Подождите немного и попробуйте снова.",
+    "emailVerified": "Email подтверждён",
+    "emailNotVerified": "Email не подтверждён",
+    "localFirstNote": "История, словарь и API-ключи остаются на этом компьютере."
   },
   "error": {
     "somethingWentWrong": "Что-то пошло не так",

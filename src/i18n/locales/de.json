@@ -219,6 +219,17 @@
         "xSuccess": "Kopiert, bereit zum Einfügen auf X",
         "xFailed": "X konnte nicht geöffnet werden. Bitte erneut versuchen"
       }
+    },
+    "voiceModes": "Sprachmodi",
+    "quickLinks": "Schnellzugriff",
+    "hero": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend",
+      "greetingNamed": "{{greeting}}, {{name}}",
+      "subtitle": "Sprich Bangla, Banglish oder Englisch. Next Borno schreibt es sauber in jede App.",
+      "today": "Heute",
+      "daysUnit": "Tage"
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "Die Next Borno-Cloud ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "networkError": "Der Next Borno-Anmeldedienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
     "verifyEmailDesc": "Wir haben dir einen Bestätigungslink per E-Mail gesendet. Öffne ihn und kehre dann zur Anmeldung zurück.",
     "license": "Lizenz",
     "lifetime": "Lebenslang",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "Vorübergehend nicht verfügbar",
     "subscriptionRetrying": "Wird geprüft...",
     "subscriptionRetry": "Erneut versuchen",
-    "subtitle": "Melden Sie sich an, um Daten zu synchronisieren und Ihr Abonnement zu verwalten",
+    "subtitle": "Melde dich bei deinem Next Borno-Konto an",
     "signIn": "Anmelden",
     "signUp": "Registrieren",
     "signUpInBrowser": "Im Browser registrieren",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "Das aktuelle Passwort ist erforderlich",
     "sessionExpired": "Deine Cloud-Sitzung ist abgelaufen. Melde dich erneut an.",
     "showPassword": "{{label}} anzeigen",
-    "hidePassword": "{{label}} ausblenden"
+    "hidePassword": "{{label}} ausblenden",
+    "createAccount": "Konto erstellen",
+    "createAccountSubtitle": "Ein Next Borno-Konto für alle deine Geräte",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Bereits ein Konto?",
+    "confirmationSent": "Wir haben einen Bestätigungslink an {{email}} gesendet. Öffne ihn auf diesem Computer, um die Anmeldung abzuschließen.",
+    "recoveryTitle": "Neues Passwort wählen",
+    "invalidCredentials": "E-Mail oder Passwort ist falsch.",
+    "emailInUse": "Für diese E-Mail existiert bereits ein Konto.",
+    "notConfigured": "Die Anmeldung ist in diesem Build von Next Borno nicht eingerichtet.",
+    "rateLimited": "Zu viele Versuche. Warte kurz und versuche es erneut.",
+    "emailVerified": "E-Mail bestätigt",
+    "emailNotVerified": "E-Mail nicht bestätigt",
+    "localFirstNote": "Verlauf, Wörterbuch und API-Schlüssel bleiben auf diesem Computer."
   },
   "error": {
     "somethingWentWrong": "Etwas ist schiefgelaufen",

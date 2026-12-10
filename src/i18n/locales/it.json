@@ -219,6 +219,17 @@
         "xSuccess": "Copiato, pronto da incollare su X",
         "xFailed": "Impossibile aprire X. Riprova"
       }
+    },
+    "voiceModes": "Modalità vocali",
+    "quickLinks": "Collegamenti rapidi",
+    "hero": {
+      "morning": "Buongiorno",
+      "afternoon": "Buon pomeriggio",
+      "evening": "Buonasera",
+      "greetingNamed": "{{greeting}}, {{name}}",
+      "subtitle": "Parla in bengalese, banglish o inglese. Next Borno lo scrive in modo pulito in qualsiasi app.",
+      "today": "Oggi",
+      "daysUnit": "giorni"
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "Impossibile connettersi al cloud Next Borno. Controlla la connessione e riprova.",
+    "networkError": "Impossibile raggiungere il servizio di accesso di Next Borno. Controlla la connessione e riprova.",
     "verifyEmailDesc": "Abbiamo inviato un link di verifica alla tua email. Aprilo, poi torna per accedere.",
     "license": "Licenza",
     "lifetime": "A vita",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "Temporaneamente non disponibile",
     "subscriptionRetrying": "Verifica...",
     "subscriptionRetry": "Riprova",
-    "subtitle": "Accedi per sincronizzare i dati e gestire il tuo abbonamento",
+    "subtitle": "Accedi al tuo account Next Borno",
     "signIn": "Accedi",
     "signUp": "Registrati",
     "signUpInBrowser": "Registrati nel browser",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "È richiesta la password attuale",
     "sessionExpired": "La tua sessione cloud è scaduta. Accedi di nuovo.",
     "showPassword": "Mostra {{label}}",
-    "hidePassword": "Nascondi {{label}}"
+    "hidePassword": "Nascondi {{label}}",
+    "createAccount": "Crea account",
+    "createAccountSubtitle": "Un unico account Next Borno per tutti i tuoi dispositivi",
+    "noAccount": "Non hai un account?",
+    "haveAccount": "Hai già un account?",
+    "confirmationSent": "Abbiamo inviato un link di conferma a {{email}}. Aprilo su questo computer per completare l'accesso.",
+    "recoveryTitle": "Scegli una nuova password",
+    "invalidCredentials": "Email o password errate.",
+    "emailInUse": "Esiste già un account con questa email.",
+    "notConfigured": "L'accesso non è configurato in questa build di Next Borno.",
+    "rateLimited": "Troppi tentativi. Attendi un momento e riprova.",
+    "emailVerified": "Email verificata",
+    "emailNotVerified": "Email non verificata",
+    "localFirstNote": "Cronologia, dizionario e chiavi API restano su questo computer."
   },
   "error": {
     "somethingWentWrong": "Qualcosa è andato storto",

@@ -150,6 +150,42 @@ export async function completeAuthCallback(
   return data.session
 }
 
+export async function resendSignupConfirmation(
+  email: string,
+  client?: SupabaseClient | null,
+): Promise<void> {
+  const { error } = await requireClient(client).auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: AUTH_REDIRECT_URL },
+  })
+  fail(error)
+}
+
+/** True when the account has an email + password identity (not only Google/GitHub). */
+export function hasPasswordIdentity(session: Session | null): boolean {
+  return Boolean(session?.user?.identities?.some((identity) => identity.provider === 'email'))
+}
+
+export type AuthChangeEvent = 'SIGNED_IN' | 'SIGNED_OUT' | 'PASSWORD_RECOVERY' | 'OTHER'
+
+/** Subscribes to session changes. Returns an unsubscribe function, or a no-op when unconfigured. */
+export function onAuthChange(
+  listener: (event: AuthChangeEvent, session: Session | null) => void,
+  client?: SupabaseClient | null,
+): () => void {
+  const resolved = client ?? getSupabase()
+  if (!resolved) return () => {}
+  const { data } = resolved.auth.onAuthStateChange((event, session) => {
+    const mapped: AuthChangeEvent =
+      event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'PASSWORD_RECOVERY'
+        ? event
+        : 'OTHER'
+    listener(mapped, session)
+  })
+  return () => data.subscription.unsubscribe()
+}
+
 export async function signOut(client?: SupabaseClient | null): Promise<void> {
   const { error } = await requireClient(client).auth.signOut()
   fail(error)

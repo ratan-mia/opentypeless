@@ -16,9 +16,11 @@ import { DictionaryPage } from './components/Dictionary'
 import { History } from './components/History'
 import { AskAnswerCard } from './components/AskPanel/AskAnswerCard'
 import { CorrectionsTab } from './components/Dictionary/CorrectionsTab'
+import { HomePage } from './components/HomePage'
 
 function DesktopUiReview() {
   const [page, setPage] = useState<
+    | 'home'
     | 'account'
     | 'onboarding'
     | 'settings'
@@ -27,9 +29,9 @@ function DesktopUiReview() {
     | 'history'
     | 'ask'
     | 'corrections'
-  >('account')
+  >('home')
   const [dark, setDark] = useState(false)
-  const [language, setLanguage] = useState('zh')
+  const [language, setLanguage] = useState('en')
   const [notice, setNotice] = useState('当前生产组件预览，不是重新设计稿。未连接账户或原生应用。')
   return (
     <I18nextProvider i18n={i18n}>
@@ -38,6 +40,7 @@ function DesktopUiReview() {
           <strong>桌面 UI Review</strong>
           {(
             [
+              ['home', '首页 Home'],
               ['account', '账户登录 / 注册'],
               ['onboarding', '首次引导账户'],
               ['settings', '设置全部 Tab'],
@@ -102,6 +105,11 @@ function DesktopUiReview() {
             }
           }}
         >
+          {page === 'home' && (
+            <MainLayout onPreviewAction={() => {}} previewPage="home">
+              <HomePage />
+            </MainLayout>
+          )}
           {page === 'account' && <AccountPage />}
           {page === 'onboarding' && (
             <OnboardingLayout

@@ -137,6 +137,15 @@ export async function handleDeepLinkUrl(
 
   // nextborno://auth/callback?code=xxx&state=yyy
   if (path === 'auth/callback' || path === 'auth/callback/') {
+    // Supabase (PKCE): ?code=... or ?error=..., with no `state`. The code is only
+    // redeemable with the verifier this app stored when it started the flow.
+    if (params.getAll('state').length === 0) {
+      const hasCode = params.getAll('code').length === 1
+      const hasError = params.has('error') || params.has('error_description')
+      if (!hasCode && !hasError) return false
+      const completed = await useAuthStore.getState().completeCallback(rawUrl)
+      return isCurrentOwner() && completed
+    }
     if (params.getAll('code').length !== 1 || params.getAll('state').length !== 1) return false
     const code = params.get('code')
     const state = params.get('state')

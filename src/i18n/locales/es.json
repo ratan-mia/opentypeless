@@ -219,6 +219,17 @@
         "xSuccess": "Copiado, listo para pegar en X",
         "xFailed": "No se pudo abrir X. Inténtalo de nuevo"
       }
+    },
+    "voiceModes": "Modos de voz",
+    "quickLinks": "Accesos rápidos",
+    "hero": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches",
+      "greetingNamed": "{{greeting}}, {{name}}",
+      "subtitle": "Habla en bangla, banglish o inglés. Next Borno lo escribe limpio en cualquier app.",
+      "today": "Hoy",
+      "daysUnit": "días"
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "No se pudo conectar con la nube de Next Borno. Comprueba tu conexión e inténtalo de nuevo.",
+    "networkError": "No se pudo conectar con el servicio de inicio de sesión de Next Borno. Revisa tu conexión e inténtalo de nuevo.",
     "verifyEmailDesc": "Enviamos un enlace de verificación a tu correo. Ábrelo y vuelve para iniciar sesión.",
     "license": "Licencia",
     "lifetime": "De por vida",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "No disponible temporalmente",
     "subscriptionRetrying": "Comprobando...",
     "subscriptionRetry": "Reintentar",
-    "subtitle": "Inicia sesión para sincronizar datos y gestionar tu suscripción",
+    "subtitle": "Inicia sesión en tu cuenta de Next Borno",
     "signIn": "Iniciar sesión",
     "signUp": "Registrarse",
     "signUpInBrowser": "Registrarse en el navegador",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "Se requiere la contraseña actual",
     "sessionExpired": "Tu sesión en la nube ha caducado. Inicia sesión de nuevo.",
     "showPassword": "Mostrar {{label}}",
-    "hidePassword": "Ocultar {{label}}"
+    "hidePassword": "Ocultar {{label}}",
+    "createAccount": "Crear cuenta",
+    "createAccountSubtitle": "Una cuenta de Next Borno para todos tus dispositivos",
+    "noAccount": "¿No tienes cuenta?",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "confirmationSent": "Enviamos un enlace de confirmación a {{email}}. Ábrelo en este equipo para terminar de iniciar sesión.",
+    "recoveryTitle": "Elige una nueva contraseña",
+    "invalidCredentials": "Correo o contraseña incorrectos.",
+    "emailInUse": "Ya existe una cuenta con este correo.",
+    "notConfigured": "El inicio de sesión no está configurado en esta versión de Next Borno.",
+    "rateLimited": "Demasiados intentos. Espera un momento y vuelve a intentarlo.",
+    "emailVerified": "Correo verificado",
+    "emailNotVerified": "Correo no verificado",
+    "localFirstNote": "Tu historial, diccionario y claves de API se quedan en este equipo."
   },
   "error": {
     "somethingWentWrong": "Algo salió mal",

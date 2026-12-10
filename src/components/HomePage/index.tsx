@@ -1,12 +1,26 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, Clock3, Gauge, Github, Hourglass, Mic, Server, Share } from 'lucide-react'
-import { openUrl } from '@tauri-apps/plugin-opener'
+import {
+  BookA,
+  ChevronRight,
+  Clock3,
+  Cpu,
+  Flame,
+  Gauge,
+  History as HistoryIcon,
+  Hourglass,
+  Mic,
+  Server,
+  Share,
+  SlidersHorizontal,
+} from 'lucide-react'
 import { useAppStore } from '../../stores/appStore'
 import { getUsageStats, type UsageStats } from '../../lib/tauri'
 import { buildHeatmap } from '../../lib/heatmap'
-import { APP_REPO_URL, LLM_PROVIDERS, STT_PROVIDERS } from '../../lib/constants'
-import { useRoute } from '../../lib/router'
+import { LLM_PROVIDERS, STT_PROVIDERS } from '../../lib/constants'
+import { useRoute, type Page } from '../../lib/router'
+import { useAuthStore } from '../../stores/authStore'
+import { AppLogo } from '../shared/AppLogo'
 import { useAppVersion } from '../../hooks/useAppVersion'
 import { CheckUpdateDialog } from '../Settings/CheckUpdateDialog'
 import { APP_ICON_BY_KEY } from '../../assets/app-icons/manifest'
@@ -66,20 +80,23 @@ export function HomePage() {
     <div className="relative flex h-full min-h-0 flex-col">
       <div data-home-scroll="" className="min-h-0 flex-1 overflow-y-auto">
         <PageContainer className="pb-[140px]">
-          <h1 className="mb-6 text-[48px] font-bold leading-[56px] tracking-tight text-text-primary">
-            {t('home.title')}
-          </h1>
+          <HomeHero stats={stats} />
 
-          <div className="flex gap-6">
+          <div className="mt-6 flex gap-6">
             <div className="min-w-0 flex-1 space-y-6">
-              <ShortcutsCard />
               <InsightsCard stats={stats} onShare={() => stats && setSharing(stats)} />
+              <section>
+                <h2 className="mb-3 text-[18px] font-semibold text-text-primary">
+                  {t('home.voiceModes')}
+                </h2>
+                <ShortcutsCard />
+              </section>
               <ActivityCard stats={stats} />
               <UseCases />
             </div>
 
-            <aside className="w-[220px] shrink-0 space-y-4">
-              <section className="surface-muted space-y-3 p-4">
+            <aside className="w-[240px] shrink-0 space-y-4">
+              <section className="surface-card space-y-3 p-4">
                 <h2 className="text-[13px] font-medium text-text-tertiary">
                   {t('home.currentConfig')}
                 </h2>
@@ -106,6 +123,7 @@ export function HomePage() {
                   {llmLabel ? t(llmLabel) : config.llm_provider}
                 </ConfigRow>
               </section>
+              <QuickLinks onOpen={navigate} />
             </aside>
           </div>
         </PageContainer>
@@ -115,19 +133,6 @@ export function HomePage() {
         className="absolute bottom-4 right-6 w-max max-w-[calc(100%-48px)]"
       >
         <div className="flex flex-col items-end gap-2">
-          <button
-            type="button"
-            onClick={() => void openUrl(APP_REPO_URL).catch(() => {})}
-            className="group flex min-h-9 cursor-pointer items-center gap-2 rounded-[8px] border border-border bg-fill-thin px-3 py-2 text-[13px] font-medium text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <Github
-              size={15}
-              aria-hidden="true"
-              className="shrink-0 transition-colors group-hover:text-accent"
-            />
-            <span>{t('home.starOnGitHub')}</span>
-            <ArrowUpRight size={14} aria-hidden="true" className="text-text-tertiary" />
-          </button>
           <div className="flex items-center gap-2 rounded-[6px] bg-bg-primary px-1 py-0.5 text-[12px] text-text-tertiary">
             <span>v{version}</span>
             <span aria-hidden="true">·</span>
@@ -144,6 +149,132 @@ export function HomePage() {
       {sharing ? <ShareInsightsDialog stats={sharing} onClose={() => setSharing(null)} /> : null}
       {checkingUpdate ? <CheckUpdateDialog onClose={() => setCheckingUpdate(false)} /> : null}
     </div>
+  )
+}
+
+function greetingKey(hour: number) {
+  if (hour < 12) return 'home.hero.morning'
+  if (hour < 18) return 'home.hero.afternoon'
+  return 'home.hero.evening'
+}
+
+function localDateKey(date: Date) {
+  const pad = (value: number) => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
+function HomeHero({ stats }: { stats: UsageStats | null }) {
+  const { t, i18n } = useTranslation()
+  const user = useAuthStore((s) => s.user)
+  const now = new Date()
+  const greeting = t(greetingKey(now.getHours()))
+  const firstName = user?.name?.trim().split(/\s+/)[0]
+  const today = stats?.daily.find((day) => day.date === localDateKey(now))?.words ?? 0
+  const number = new Intl.NumberFormat(i18n.language)
+
+  return (
+    <section
+      data-home-hero=""
+      className="relative overflow-hidden rounded-[20px] border border-border-thin bg-gradient-to-br from-accent/15 via-bg-elevated to-bg-elevated p-6"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-accent/10 blur-2xl"
+      />
+      <div className="relative flex flex-wrap items-end justify-between gap-6">
+        <div className="min-w-0">
+          <div className="mb-3 flex items-center gap-2 text-[13px] font-medium text-text-secondary">
+            <AppLogo size={20} />
+            <span>Next Borno</span>
+            <span aria-hidden="true" className="text-text-tertiary">
+              ·
+            </span>
+            <span lang="bn">নেক্সট বর্ণ</span>
+          </div>
+          <h1 className="text-[32px] font-bold leading-[38px] tracking-tight text-text-primary">
+            {firstName ? t('home.hero.greetingNamed', { greeting, name: firstName }) : greeting}
+          </h1>
+          <p className="mt-2 max-w-[460px] text-[15px] leading-[22px] text-text-secondary">
+            {t('home.hero.subtitle')}
+          </p>
+        </div>
+        <div className="flex gap-3">
+          <HeroStat
+            icon={Mic}
+            label={t('home.hero.today')}
+            value={stats ? number.format(today) : '--'}
+            unit={t('home.stats.wordsUnit')}
+          />
+          <HeroStat
+            icon={Flame}
+            label={t('home.activity.currentStreak')}
+            value={stats ? number.format(stats.currentStreak) : '--'}
+            unit={t('home.hero.daysUnit')}
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function HeroStat({
+  icon: Icon,
+  label,
+  value,
+  unit,
+}: {
+  icon: typeof Mic
+  label: string
+  value: string
+  unit: string
+}) {
+  return (
+    <div className="min-w-[112px] rounded-[14px] bg-bg-primary/80 px-4 py-3 shadow-sm">
+      <div className="flex items-center gap-1.5 text-[12px] text-text-tertiary">
+        <Icon size={13} aria-hidden="true" className="text-accent" />
+        {label}
+      </div>
+      <div className="mt-1 flex items-baseline gap-1">
+        <span className="text-[22px] font-semibold tabular-nums text-text-primary">{value}</span>
+        <span className="text-[12px] text-text-tertiary">{unit}</span>
+      </div>
+    </div>
+  )
+}
+
+const QUICK_LINKS: Array<{ page: Page; icon: typeof Mic }> = [
+  { page: 'history', icon: HistoryIcon },
+  { page: 'dictionary', icon: BookA },
+  { page: 'personalization', icon: SlidersHorizontal },
+  { page: 'models', icon: Cpu },
+]
+
+function QuickLinks({ onOpen }: { onOpen: (page: Page) => void }) {
+  const { t } = useTranslation()
+  return (
+    <nav aria-label={t('home.quickLinks')} className="surface-card p-2">
+      <h2 className="px-2 pb-1 pt-2 text-[13px] font-medium text-text-tertiary">
+        {t('home.quickLinks')}
+      </h2>
+      {QUICK_LINKS.map(({ page, icon: Icon }) => (
+        <button
+          key={page}
+          type="button"
+          onClick={() => onOpen(page)}
+          className="group flex w-full cursor-pointer items-center gap-3 rounded-[10px] border-none bg-transparent px-2 py-2 text-left text-[14px] text-text-primary transition-colors hover:bg-fill-hover"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-accent/10 text-accent">
+            <Icon size={15} aria-hidden="true" />
+          </span>
+          <span className="flex-1">{t(`nav.${page}`)}</span>
+          <ChevronRight
+            size={14}
+            aria-hidden="true"
+            className="text-text-tertiary transition-transform group-hover:translate-x-0.5"
+          />
+        </button>
+      ))}
+    </nav>
   )
 }
 
@@ -216,9 +347,7 @@ function InsightsCard({ stats, onShare }: { stats: UsageStats | null; onShare: (
   return (
     <section className="@container">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-[24px] font-medium leading-7 text-text-tertiary">
-          {t('home.insights')}
-        </h2>
+        <h2 className="text-[18px] font-semibold text-text-primary">{t('home.insights')}</h2>
         <button
           type="button"
           disabled={stats === null}
@@ -231,15 +360,15 @@ function InsightsCard({ stats, onShare }: { stats: UsageStats | null; onShare: (
       </div>
       <div className="grid grid-cols-2 gap-3 @min-[880px]:grid-cols-4">
         {items.map(({ key, icon: Icon, value, unit }) => (
-          <div key={key} className="surface-muted p-4">
+          <div key={key} className="surface-card p-4">
             <div className="flex items-baseline gap-1">
               <span className="text-[24px] font-semibold tabular-nums text-text-primary">
                 {value}
               </span>
               <span className="text-[12px] text-text-tertiary">{unit}</span>
             </div>
-            <div className="mt-1 flex items-center gap-1.5 text-[14px] text-text-tertiary">
-              <Icon size={14} />
+            <div className="mt-1 flex items-center gap-1.5 text-[13px] text-text-tertiary">
+              <Icon size={14} className="text-accent" />
               {t(`home.stats.${key}`)}
             </div>
           </div>
@@ -311,7 +440,7 @@ function UseCases() {
   const openUseCase = useUseCaseVoiceHint()
   return (
     <section>
-      <h2 className="mb-3 text-[20px] font-semibold text-text-primary">
+      <h2 className="mb-3 text-[18px] font-semibold text-text-primary">
         {t('home.useCases.title')}
       </h2>
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
@@ -320,19 +449,19 @@ function UseCases() {
             key={useCase.key}
             type="button"
             onClick={() => void openUseCase(useCase.key, useCase.url)}
-            className="surface-card flex cursor-pointer flex-col items-start gap-3 p-5 text-left transition-colors hover:bg-fill-thin"
+            className="surface-card flex cursor-pointer items-start gap-3 p-4 text-left transition-colors hover:bg-fill-thin"
           >
             <img
               src={APP_ICON_BY_KEY[useCase.icon]}
               alt=""
-              className="h-9 w-9 rounded-[8px]"
+              className="h-8 w-8 shrink-0 rounded-[8px]"
               draggable={false}
             />
             <div>
-              <div className="text-[16px] font-semibold text-text-primary">
+              <div className="text-[14px] font-semibold text-text-primary">
                 {t(`home.useCases.${useCase.key}.name`)}
               </div>
-              <div className="mt-1 text-[14px] leading-5 text-text-tertiary">
+              <div className="mt-0.5 text-[13px] leading-[18px] text-text-tertiary">
                 {t(`home.useCases.${useCase.key}.description`)}
               </div>
             </div>

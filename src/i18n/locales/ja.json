@@ -219,6 +219,17 @@
         "xSuccess": "コピーしました。X に貼り付けられます",
         "xFailed": "X を開けませんでした。もう一度お試しください"
       }
+    },
+    "voiceModes": "音声モード",
+    "quickLinks": "クイックリンク",
+    "hero": {
+      "morning": "おはようございます",
+      "afternoon": "こんにちは",
+      "evening": "こんばんは",
+      "greetingNamed": "{{greeting}}、{{name}}さん",
+      "subtitle": "ベンガル語・バングリッシュ・英語で話すと、Next Borno がどのアプリにもきれいに入力します。",
+      "today": "今日",
+      "daysUnit": "日"
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "Next Borno のクラウドに接続できません。ネットワークを確認して再試行してください。",
+    "networkError": "Next Borno のサインインサービスに接続できません。接続を確認して再試行してください。",
     "verifyEmailDesc": "確認リンクをメールで送信しました。リンクを開いて確認後、戻ってログインしてください。",
     "license": "ライセンス",
     "lifetime": "永久",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "一時的に確認できません",
     "subscriptionRetrying": "確認中...",
     "subscriptionRetry": "再試行",
-    "subtitle": "サインインしてデータを同期し、サブスクリプションを管理します",
+    "subtitle": "Next Borno アカウントにサインイン",
     "signIn": "サインイン",
     "signUp": "サインアップ",
     "signUpInBrowser": "ブラウザで登録",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "現在のパスワードが必要です",
     "sessionExpired": "クラウドセッションの期限が切れました。再度ログインしてください。",
     "showPassword": "{{label}}を表示",
-    "hidePassword": "{{label}}を隠す"
+    "hidePassword": "{{label}}を隠す",
+    "createAccount": "アカウントを作成",
+    "createAccountSubtitle": "すべてのデバイスでひとつの Next Borno アカウント",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "haveAccount": "すでにアカウントをお持ちですか？",
+    "confirmationSent": "{{email}} に確認リンクを送信しました。このコンピューターで開いてサインインを完了してください。",
+    "recoveryTitle": "新しいパスワードを設定",
+    "invalidCredentials": "メールアドレスまたはパスワードが正しくありません。",
+    "emailInUse": "このメールアドレスのアカウントはすでに存在します。",
+    "notConfigured": "このビルドの Next Borno ではサインインが設定されていません。",
+    "rateLimited": "試行回数が多すぎます。しばらく待ってから再試行してください。",
+    "emailVerified": "メール確認済み",
+    "emailNotVerified": "メール未確認",
+    "localFirstNote": "履歴・辞書・API キーはこのコンピューターに保存されます。"
   },
   "error": {
     "somethingWentWrong": "問題が発生しました",

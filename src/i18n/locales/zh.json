@@ -219,6 +219,17 @@
         "xSuccess": "已复制，准备粘贴到 X",
         "xFailed": "无法打开 X。请再试一次"
       }
+    },
+    "voiceModes": "语音模式",
+    "quickLinks": "快捷入口",
+    "hero": {
+      "morning": "早上好",
+      "afternoon": "下午好",
+      "evening": "晚上好",
+      "greetingNamed": "{{greeting}}，{{name}}",
+      "subtitle": "用孟加拉语、Banglish 或英语说话，Next Borno 会在任何应用中为你写出整洁的文字。",
+      "today": "今天",
+      "daysUnit": "天"
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "无法连接 Next Borno 云服务，请检查网络后重试。",
+    "networkError": "无法连接 Next Borno 登录服务。请检查网络后重试。",
     "verifyEmailDesc": "验证链接已发送到你的邮箱。点击链接完成验证后，返回登录。",
     "license": "许可",
     "lifetime": "终身",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "暂时无法确认",
     "subscriptionRetrying": "检查中...",
     "subscriptionRetry": "重试",
-    "subtitle": "登录以同步数据和管理订阅",
+    "subtitle": "登录你的 Next Borno 账户",
     "signIn": "登录",
     "signUp": "注册",
     "signUpInBrowser": "在浏览器中注册",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "请输入当前密码",
     "sessionExpired": "云端登录已过期，请重新登录。",
     "showPassword": "显示{{label}}",
-    "hidePassword": "隐藏{{label}}"
+    "hidePassword": "隐藏{{label}}",
+    "createAccount": "创建账户",
+    "createAccountSubtitle": "一个 Next Borno 账户，适用于你的所有设备",
+    "noAccount": "还没有账户？",
+    "haveAccount": "已有账户？",
+    "confirmationSent": "我们已向 {{email}} 发送确认链接。请在这台电脑上打开它以完成登录。",
+    "recoveryTitle": "设置新密码",
+    "invalidCredentials": "邮箱或密码不正确。",
+    "emailInUse": "该邮箱已注册账户。",
+    "notConfigured": "此版本的 Next Borno 尚未配置登录。",
+    "rateLimited": "尝试次数过多，请稍后再试。",
+    "emailVerified": "邮箱已验证",
+    "emailNotVerified": "邮箱未验证",
+    "localFirstNote": "你的历史记录、词典和 API 密钥都保存在这台电脑上。"
   },
   "error": {
     "somethingWentWrong": "出了点问题",

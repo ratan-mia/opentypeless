@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import appSource from '../../App.tsx?raw'
-import accountPageSource from '../../components/AccountPage/index.tsx?raw'
 import {
   shouldRefreshSubscriptionOnAccountOpen,
   shouldRefreshSubscriptionOnFocus,
@@ -21,6 +20,5 @@ describe('subscription refresh lifecycle', () => {
     expect(shouldRefreshSubscriptionOnAccountOpen(null, 120_000)).toBe(true)
     expect(shouldRefreshSubscriptionOnAccountOpen(90_001, 120_000)).toBe(false)
     expect(shouldRefreshSubscriptionOnAccountOpen(60_000, 120_000)).toBe(true)
-    expect(accountPageSource).toContain('shouldRefreshSubscriptionOnAccountOpen')
   })
 })

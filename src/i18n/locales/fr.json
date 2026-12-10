@@ -219,6 +219,17 @@
         "xSuccess": "Copié, prêt à coller sur X",
         "xFailed": "Impossible d'ouvrir X. Réessayez"
       }
+    },
+    "voiceModes": "Modes vocaux",
+    "quickLinks": "Accès rapides",
+    "hero": {
+      "morning": "Bonjour",
+      "afternoon": "Bon après-midi",
+      "evening": "Bonsoir",
+      "greetingNamed": "{{greeting}}, {{name}}",
+      "subtitle": "Parlez en bengali, en banglish ou en anglais. Next Borno l'écrit proprement dans n'importe quelle app.",
+      "today": "Aujourd'hui",
+      "daysUnit": "jours"
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "Impossible de joindre le cloud Next Borno. Vérifiez votre connexion et réessayez.",
+    "networkError": "Impossible de joindre le service de connexion Next Borno. Vérifiez votre connexion et réessayez.",
     "verifyEmailDesc": "Un lien de vérification a été envoyé par email. Ouvrez-le, puis revenez vous connecter.",
     "license": "Licence",
     "lifetime": "À vie",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "Temporairement indisponible",
     "subscriptionRetrying": "Vérification...",
     "subscriptionRetry": "Réessayer",
-    "subtitle": "Connectez-vous pour synchroniser vos données et gérer votre abonnement",
+    "subtitle": "Connectez-vous à votre compte Next Borno",
     "signIn": "Connexion",
     "signUp": "Inscription",
     "signUpInBrowser": "S’inscrire dans le navigateur",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "Le mot de passe actuel est requis",
     "sessionExpired": "Votre session cloud a expiré. Reconnectez-vous.",
     "showPassword": "Afficher {{label}}",
-    "hidePassword": "Masquer {{label}}"
+    "hidePassword": "Masquer {{label}}",
+    "createAccount": "Créer un compte",
+    "createAccountSubtitle": "Un seul compte Next Borno pour tous vos appareils",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "confirmationSent": "Nous avons envoyé un lien de confirmation à {{email}}. Ouvrez-le sur cet ordinateur pour terminer la connexion.",
+    "recoveryTitle": "Choisissez un nouveau mot de passe",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "emailInUse": "Un compte existe déjà avec cet e-mail.",
+    "notConfigured": "La connexion n'est pas configurée dans cette version de Next Borno.",
+    "rateLimited": "Trop de tentatives. Patientez un instant puis réessayez.",
+    "emailVerified": "E-mail vérifié",
+    "emailNotVerified": "E-mail non vérifié",
+    "localFirstNote": "Votre historique, votre dictionnaire et vos clés API restent sur cet ordinateur."
   },
   "error": {
     "somethingWentWrong": "Un problème est survenu",

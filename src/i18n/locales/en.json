@@ -219,6 +219,17 @@
         "xSuccess": "Copied, ready to paste on X",
         "xFailed": "Couldn't open X. Try again"
       }
+    },
+    "voiceModes": "Voice modes",
+    "quickLinks": "Quick links",
+    "hero": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "greetingNamed": "{{greeting}}, {{name}}",
+      "subtitle": "Speak in Bangla, Banglish or English. Next Borno writes it cleanly in any app.",
+      "today": "Today",
+      "daysUnit": "days"
     }
   },
   "onboarding": {
@@ -1085,7 +1096,7 @@
     }
   },
   "account": {
-    "networkError": "Could not reach Next Borno cloud. Check your connection and try again.",
+    "networkError": "Could not reach the Next Borno sign-in service. Check your connection and try again.",
     "verifyEmailDesc": "We sent a verification link to your email. Open the link, then return to sign in.",
     "license": "License",
     "lifetime": "Lifetime",
@@ -1107,7 +1118,7 @@
     "subscriptionStatusUnknown": "Temporarily unavailable",
     "subscriptionRetrying": "Checking...",
     "subscriptionRetry": "Try again",
-    "subtitle": "Sign in to sync data and manage your subscription",
+    "subtitle": "Sign in to your Next Borno account",
     "signIn": "Sign In",
     "signUp": "Sign Up",
     "signUpInBrowser": "Sign up in your browser",
@@ -1191,7 +1202,20 @@
     "currentPasswordRequired": "Current password is required",
     "sessionExpired": "Your cloud session expired. Sign in again.",
     "showPassword": "Show {{label}}",
-    "hidePassword": "Hide {{label}}"
+    "hidePassword": "Hide {{label}}",
+    "createAccount": "Create account",
+    "createAccountSubtitle": "One Next Borno account for all your devices",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "confirmationSent": "We sent a confirmation link to {{email}}. Open it on this computer to finish signing in.",
+    "recoveryTitle": "Choose a new password",
+    "invalidCredentials": "Incorrect email or password.",
+    "emailInUse": "An account with this email already exists.",
+    "notConfigured": "Sign-in isn't set up in this build of Next Borno.",
+    "rateLimited": "Too many attempts. Wait a moment and try again.",
+    "emailVerified": "Email verified",
+    "emailNotVerified": "Email not verified",
+    "localFirstNote": "Your history, dictionary and API keys stay on this computer."
   },
   "error": {
     "somethingWentWrong": "Something went wrong",

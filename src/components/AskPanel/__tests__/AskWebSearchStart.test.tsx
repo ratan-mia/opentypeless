@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import '../../../i18n'
 import { AskWebSearchStart } from '../AskWebSearchStart'
 import { useAuthStore } from '../../../stores/authStore'
 import { useAppStore } from '../../../stores/appStore'
