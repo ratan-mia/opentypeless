@@ -57,7 +57,7 @@ gpg --batch --yes --pinentry-mode loopback \
   --output "${sha_file}.asc" \
   "$sha_file"
 
-public_key_path="$verification_dir/OpenTypeless-Linux-${LINUX_ARCH}-GPG-KEY.asc"
+public_key_path="$verification_dir/Next Borno-Linux-${LINUX_ARCH}-GPG-KEY.asc"
 gpg --armor --export "$LINUX_GPG_KEY_ID" > "$public_key_path"
 
 if compgen -G "$bundle_dir/appimage/*.AppImage" >/dev/null; then
@@ -72,7 +72,7 @@ if compgen -G "$bundle_dir/appimage/*.AppImage" >/dev/null; then
 fi
 
 if compgen -G "$bundle_dir/rpm/*.rpm" >/dev/null; then
-  rpm_db="${RUNNER_TEMP}/opentypeless-rpmdb-${LINUX_ARCH}"
+  rpm_db="${RUNNER_TEMP}/nextborno-rpmdb-${LINUX_ARCH}"
   mkdir -p "$rpm_db"
   rpm --dbpath "$rpm_db" --initdb
   rpm --dbpath "$rpm_db" --import "$public_key_path"

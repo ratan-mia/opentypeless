@@ -1,8 +1,8 @@
-# OpenTypeless 优化设计文档
+# Next Borno 优化设计文档
 
 ## 背景
 
-OpenTypeless 是语音转文字桌面应用（Tauri + React + Rust），当前 ~500 用户，v0.1.0 阶段。存在 9 个 open issue 影响用户体验，代码层面有技术债需要处理。
+Next Borno 是语音转文字桌面应用（Tauri + React + Rust），当前 ~500 用户，v0.1.0 阶段。存在 9 个 open issue 影响用户体验，代码层面有技术债需要处理。
 
 ## 方案
 
@@ -20,7 +20,7 @@ OpenTypeless 是语音转文字桌面应用（Tauri + React + Rust），当前 ~
 
 ### macOS (#34)
 
-- Release 页面添加命令：`xattr -cr /Applications/OpenTypeless.app`
+- Release 页面添加命令：`xattr -cr /Applications/Next Borno.app`
 - 考虑申请 Apple Developer Program（$99/年）实现 notarization
 
 ### Linux deb 打包 (#39)

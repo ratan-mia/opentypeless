@@ -180,7 +180,7 @@ mod tests {
     #[ignore = "Requires a real X11 desktop and explicit keyboard observation approval"]
     fn real_x11_connection_can_read_mapping_and_physical_state() {
         assert_eq!(
-            std::env::var("OPENTYPELESS_APPROVED_X11_PROBE").as_deref(),
+            std::env::var("NEXTBORNO_APPROVED_X11_PROBE").as_deref(),
             Ok("1")
         );
         let mut keyboard = X11Keyboard::connect("x11").unwrap();

@@ -17,8 +17,8 @@ vi.mock('../../lib/auth-client', () => ({
     changePassword: vi.fn(),
     signOut: vi.fn(),
   },
-  requestOpenTypelessPasswordReset: vi.fn(),
-  setOpenTypelessPassword: vi.fn(),
+  requestNextBornoPasswordReset: vi.fn(),
+  setNextBornoPassword: vi.fn(),
 }))
 
 vi.mock('../../lib/api', () => ({
@@ -31,7 +31,7 @@ vi.mock('../../components/toast-service', () => ({
 
 import { invoke } from '@tauri-apps/api/core'
 import { authClient } from '../../lib/auth-client'
-import { requestOpenTypelessPasswordReset, setOpenTypelessPassword } from '../../lib/auth-client'
+import { requestNextBornoPasswordReset, setNextBornoPassword } from '../../lib/auth-client'
 import { getSubscriptionStatus } from '../../lib/api'
 import {
   enqueueCloudSessionOperation,
@@ -198,7 +198,7 @@ describe('authStore', () => {
       expect(getState().subscriptionRefreshState).toBe('unavailable')
       expect(getState().subscriptionLastVerifiedAt).toBeNull()
       expect(hasManagedCloudAccess(getState())).toBe(false)
-      expect(localStorage.getItem('opentypeless.desktop-subscription.v1:1')).toBeNull()
+      expect(localStorage.getItem('nextborno.desktop-subscription.v1:1')).toBeNull()
       expect(invoke).not.toHaveBeenCalledWith('cache_managed_stt_capability', expect.anything())
     } finally {
       warning.mockRestore()
@@ -227,7 +227,7 @@ describe('authStore', () => {
       expect(getState().subscriptionLastVerifiedAt).toBeNull()
       expect(hasManagedCloudAccess(getState())).toBe(false)
       expect(invoke).not.toHaveBeenCalledWith('cache_managed_stt_capability', expect.anything())
-      expect(localStorage.getItem('opentypeless.desktop-subscription.v1:current')).toBeNull()
+      expect(localStorage.getItem('nextborno.desktop-subscription.v1:current')).toBeNull()
     } finally {
       warning.mockRestore()
     }
@@ -381,7 +381,7 @@ describe('authStore', () => {
         'Invalid account security response',
       )
       expect(getState().credentialCapability).toBe('unknown')
-      expect(setOpenTypelessPassword).not.toHaveBeenCalled()
+      expect(setNextBornoPassword).not.toHaveBeenCalled()
       expect(authClient.changePassword).not.toHaveBeenCalled()
     },
   )
@@ -753,7 +753,7 @@ describe('authStore', () => {
         vi.mocked(authClient.sendVerificationEmail).mockReturnValueOnce(response as never)
         pending = getState().resendVerification()
       } else {
-        vi.mocked(requestOpenTypelessPasswordReset).mockReturnValueOnce(response)
+        vi.mocked(requestNextBornoPasswordReset).mockReturnValueOnce(response)
         pending = getState().requestPasswordReset('person@example.com', 'en')
       }
       const outcome = pending.catch(() => undefined)
@@ -920,8 +920,8 @@ describe('authStore', () => {
     vi.mocked(authClient.listAccounts).mockResolvedValue({ data: [], error: null } as never)
     vi.mocked(authClient.changePassword).mockResolvedValue({ data: null, error: null } as never)
     vi.mocked(authClient.signOut).mockResolvedValue(undefined as never)
-    vi.mocked(requestOpenTypelessPasswordReset).mockResolvedValue(undefined)
-    vi.mocked(setOpenTypelessPassword).mockResolvedValue(undefined)
+    vi.mocked(requestNextBornoPasswordReset).mockResolvedValue(undefined)
+    vi.mocked(setNextBornoPassword).mockResolvedValue(undefined)
     vi.mocked(getSubscriptionStatus).mockImplementation(async () => ({
       plan: 'pro',
       source: 'creem',
@@ -1203,7 +1203,7 @@ describe('authStore', () => {
       await getState().refreshSubscription()
       expect(getState().askWebSearchCapability).toEqual(capability)
       expect(getState().askWebSearchAccountId).toBe(user.id)
-      const cached = localStorage.getItem('opentypeless.desktop-subscription.v1:1')
+      const cached = localStorage.getItem('nextborno.desktop-subscription.v1:1')
       expect(cached).not.toContain('askWebSearchCapability')
       vi.mocked(getSubscriptionStatus).mockRejectedValueOnce(new Error('offline'))
       await getState().refreshSubscription()
@@ -1855,7 +1855,7 @@ describe('authStore', () => {
     it('localizes the account-change error during password setup', async () => {
       const previousLanguage = i18n.language
       let finishSetup: () => void = () => {}
-      vi.mocked(setOpenTypelessPassword).mockReturnValueOnce(
+      vi.mocked(setNextBornoPassword).mockReturnValueOnce(
         new Promise<void>((resolve) => {
           finishSetup = resolve
         }),
@@ -1928,7 +1928,7 @@ describe('authStore', () => {
       finishLookup({ data: [{ providerId: 'credential' }], error: null })
       await rejected
       expect(authClient.changePassword).not.toHaveBeenCalled()
-      expect(setOpenTypelessPassword).not.toHaveBeenCalled()
+      expect(setNextBornoPassword).not.toHaveBeenCalled()
     })
 
     it('keeps a successful password setup when its follow-up lookup fails', async () => {
@@ -1942,7 +1942,7 @@ describe('authStore', () => {
       const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
       try {
         await expect(getState().changePassword(null, 'new-password')).resolves.toBeUndefined()
-        expect(setOpenTypelessPassword).toHaveBeenCalledWith('new-password')
+        expect(setNextBornoPassword).toHaveBeenCalledWith('new-password')
         expect(getState().credentialCapability).toBe('unknown')
         expect(getState().error).toBeNull()
         expect(getState().loading).toBe(false)
@@ -2030,7 +2030,7 @@ describe('authStore', () => {
     it('requests a reset through the canonical wrapper', async () => {
       await getState().requestPasswordReset('person@example.com', 'zh')
 
-      expect(requestOpenTypelessPasswordReset).toHaveBeenCalledWith('person@example.com', 'zh')
+      expect(requestNextBornoPasswordReset).toHaveBeenCalledWith('person@example.com', 'zh')
     })
 
     it('maps OAuth-only accounts to no credential capability', async () => {
@@ -2096,7 +2096,7 @@ describe('authStore', () => {
 
       await getState().changePassword(null, 'new-password')
 
-      expect(setOpenTypelessPassword).toHaveBeenCalledWith('new-password')
+      expect(setNextBornoPassword).toHaveBeenCalledWith('new-password')
       expect(authClient.changePassword).not.toHaveBeenCalled()
       expect(await loadSessionToken()).toBe('existing-token')
       expect(localStorage.getItem('session_token')).toBeNull()
@@ -2119,7 +2119,7 @@ describe('authStore', () => {
       )
 
       expect(authClient.sendVerificationEmail).not.toHaveBeenCalled()
-      expect(setOpenTypelessPassword).not.toHaveBeenCalled()
+      expect(setNextBornoPassword).not.toHaveBeenCalled()
       expect(getState().emailVerificationPending).toBe(true)
     })
   })
@@ -2128,7 +2128,7 @@ describe('authStore', () => {
     it('clears only cloud identity and keeps local data and BYOK values', async () => {
       localStorage.setItem('session_token', 'expired-token')
       localStorage.setItem('talkmore_history', '[{"id":"local"}]')
-      localStorage.setItem('talkmore_dictionary', '["OpenTypeless"]')
+      localStorage.setItem('talkmore_dictionary', '["Next Borno"]')
       localStorage.setItem('byok_api_key', 'local-provider-key')
       useAuthStore.setState({
         user: {
@@ -2147,7 +2147,7 @@ describe('authStore', () => {
       expect(getState().plan).toBe('free')
       expect(localStorage.getItem('session_token')).toBeNull()
       expect(localStorage.getItem('talkmore_history')).toBe('[{"id":"local"}]')
-      expect(localStorage.getItem('talkmore_dictionary')).toBe('["OpenTypeless"]')
+      expect(localStorage.getItem('talkmore_dictionary')).toBe('["Next Borno"]')
       expect(localStorage.getItem('byok_api_key')).toBe('local-provider-key')
     })
   })

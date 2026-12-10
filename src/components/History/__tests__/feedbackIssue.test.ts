@@ -12,7 +12,7 @@ const entry: HistoryEntry = {
   browser_access_status: 'not_applicable',
   provider_kind: 'byok',
   raw_text: 'open type less',
-  polished_text: 'OpenTypeless is great.\nSecond line.',
+  polished_text: 'Next Borno is great.\nSecond line.',
   language: 'en',
   duration_ms: 2300,
   active_scene_id: null,
@@ -83,7 +83,7 @@ describe('buildFeedbackIssueUrl', () => {
     expect(query.get('template')).toBe('bug_report.yml')
     expect(query.get('title')).toBe('[Bug]: The brand name was split.')
     expect(query.get('summary')).toBe('The brand name was split.')
-    expect(query.get('actual')).toBe('Transcript:\n> OpenTypeless is great.\n> Second line.')
+    expect(query.get('actual')).toBe('Transcript:\n> Next Borno is great.\n> Second line.')
     expect(query.get('version')).toBe('1.1.64')
     expect(query.get('app')).toBe('Slack')
     const logs = query.get('logs') ?? ''

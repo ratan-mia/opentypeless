@@ -174,7 +174,7 @@ mod tests {
     #[tokio::test]
     #[ignore = "Requires explicit authorization for one live model request"]
     async fn authorized_live_scene_preview_with_saved_model() {
-        let settings_path = std::env::var("OPENTYPELESS_LIVE_TEST_SETTINGS").unwrap();
+        let settings_path = std::env::var("NEXTBORNO_LIVE_TEST_SETTINGS").unwrap();
         let settings: serde_json::Value =
             serde_json::from_slice(&std::fs::read(settings_path).unwrap()).unwrap();
         let config =

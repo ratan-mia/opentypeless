@@ -119,7 +119,7 @@ vi.mock('../../../lib/tauri', () => ({
   startAskFlow: vi.fn().mockResolvedValue(undefined),
   startAskDictation: vi.fn().mockResolvedValue(undefined),
   stopAskDictation: vi.fn().mockResolvedValue({
-    question: 'What is OpenTypeless?',
+    question: 'What is Next Borno?',
     answer: 'A concise answer.',
   }),
   abortAskDictation: vi.fn().mockResolvedValue(undefined),
@@ -708,7 +708,7 @@ describe('Settings tab 切换', () => {
     }
   })
 
-  it('keeps OpenTypeless-only preferences in the Input section', () => {
+  it('keeps Next Borno-only preferences in the Input section', () => {
     renderSettings()
 
     fireEvent.click(screen.getByRole('switch', { name: 'generalPane.startMinimized' }))

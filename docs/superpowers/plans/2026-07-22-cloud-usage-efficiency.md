@@ -45,7 +45,7 @@ Expected: the new worktree is clean and does not contain the current SEO branch'
 
 Run: `npm ci`
 
-Run: `npm test -- --run tests/contract-opentypeless.test.ts tests/api-routes.test.ts tests/p0-entitlement-regression.test.ts`
+Run: `npm test -- --run tests/contract-nextborno.test.ts tests/api-routes.test.ts tests/p0-entitlement-regression.test.ts`
 
 Expected: baseline passes. If production-main tests fail, record the exact failure before changing implementation.
 
@@ -121,7 +121,7 @@ git commit -m "feat: add atomic cloud usage meter schema"
 - Modify: `src/app/api/subscription/status/route.ts`
 - Modify: `src/lib/entitlements.ts` only to expose pure helpers if required
 - Test: `tests/account-snapshot.test.ts`
-- Modify: `tests/contract-opentypeless.test.ts`
+- Modify: `tests/contract-nextborno.test.ts`
 - Modify: `tests/p0-entitlement-regression.test.ts`
 
 **Interfaces:**
@@ -165,7 +165,7 @@ export async function readAccountSnapshot(userId: string): Promise<AccountSnapsh
 
 Cover free, Pro subscription, active/refunded AppSumo, direct lifetime, absent quota row, old-client lifetime remapping, and the old flat response fields. Assert the status route never calls `getOrCreateQuota` or performs an insert/update.
 
-Run: `npm test -- --run tests/account-snapshot.test.ts tests/contract-opentypeless.test.ts tests/p0-entitlement-regression.test.ts`
+Run: `npm test -- --run tests/account-snapshot.test.ts tests/contract-nextborno.test.ts tests/p0-entitlement-regression.test.ts`
 
 Expected: fail on the new snapshot contract and read-only invariant.
 
@@ -196,14 +196,14 @@ The route-boundary count is covered. The live Drizzle logger assertion remains o
 
 - [x] **Step 5: Run focused tests and commit**
 
-Run: `npm test -- --run tests/account-snapshot.test.ts tests/contract-opentypeless.test.ts tests/p0-entitlement-regression.test.ts`
+Run: `npm test -- --run tests/account-snapshot.test.ts tests/contract-nextborno.test.ts tests/p0-entitlement-regression.test.ts`
 
 Run: `npm run typecheck`
 
 ```bash
 git add src/lib/account-snapshot.ts src/app/api/subscription/status/route.ts \
   src/lib/entitlements.ts tests/account-snapshot.test.ts \
-  tests/contract-opentypeless.test.ts tests/p0-entitlement-regression.test.ts
+  tests/contract-nextborno.test.ts tests/p0-entitlement-regression.test.ts
 git commit -m "refactor: serve account status in one read"
 ```
 
@@ -268,7 +268,7 @@ Keep the public route-facing reservation shape temporarily, but delegate its `ad
 
 - [ ] **Step 5: Run unit and real PostgreSQL concurrency tests**
 
-Run: `npm test -- --run tests/quota-service.test.ts tests/api-routes.test.ts tests/contract-opentypeless.test.ts`
+Run: `npm test -- --run tests/quota-service.test.ts tests/api-routes.test.ts tests/contract-nextborno.test.ts`
 
 Run: `TEST_DATABASE_URL=... npm test -- --run tests/quota-service.integration.test.ts`
 
@@ -290,11 +290,11 @@ This task depends on Task 4's verified atomic mutation result. In the current re
 - Modify: `src/app/api/proxy/llm/route.ts`
 - Modify: `src/app/api/proxy/ask/route.ts`
 - Modify: `tests/api-routes.test.ts`
-- Modify: `tests/contract-opentypeless.test.ts`
+- Modify: `tests/contract-nextborno.test.ts`
 
 - [ ] **Step 1: Write failing response-contract tests**
 
-Assert JSON STT/LLM/Ask responses include `usageSnapshot`. For SSE, assert a final event named `opentypeless_usage` arrives after content and before `DONE`. Assert a settlement/snapshot serialization failure does not delete content already enqueued.
+Assert JSON STT/LLM/Ask responses include `usageSnapshot`. For SSE, assert a final event named `nextborno_usage` arrives after content and before `DONE`. Assert a settlement/snapshot serialization failure does not delete content already enqueued.
 
 - [ ] **Step 2: Reserve before upstream and settle once**
 
@@ -307,7 +307,7 @@ All terminal paths settle or release exactly once. Stable errors retain their cu
 Use the snapshot returned by the atomic mutation. Non-streaming JSON adds `usageSnapshot`; streaming sends:
 
 ```text
-event: opentypeless_usage
+event: nextborno_usage
 data: {"usageSnapshot":{...}}
 
 data: [DONE]
@@ -321,7 +321,7 @@ Expected: no production references.
 
 - [ ] **Step 5: Run routes, typecheck, build, and commit**
 
-Run: `npm test -- --run tests/api-routes.test.ts tests/contract-opentypeless.test.ts`
+Run: `npm test -- --run tests/api-routes.test.ts tests/contract-nextborno.test.ts`
 
 Run: `npm run typecheck`
 
@@ -501,4 +501,4 @@ Ship to a small cohort first, then expand. Keep the server's legacy fields and o
 
 Desktop checkpoint: the Apple Silicon macOS debug `.app` compiles, bundles, launches, and renders the Cloud recording-limit fallback UI. The owner approved Accessibility and microphone access, and a controlled authenticated eight-second managed-Cloud WAV run completed with 107 ms capture readiness and 4,539 ms from stop to completed STT; the owner confirmed the first-audio experience passed. AI Polish was disabled only for the isolated STT measurement and restored afterward. This is one macOS sample, not the 20-trial latency/quality gate. Updater signing remains blocked by the unavailable `TAURI_SIGNING_PRIVATE_KEY`. A macOS-hosted Windows `cargo check` stopped at the missing Windows MSVC C sysroot and is not a Windows result. Native Windows/Linux validation, the managed long-Ogg test, and all signed release/cohort steps remain open.
 
-Fresh local verification checkpoint: TalkMore passes 121 test files / 717 tests and TypeScript checking; OpenTypeless passes the production frontend build, 44 test files / 392 tests on rerun, and 499 Rust library tests. One pre-existing app-mapping UI test failed once and then passed both in isolation and in the full rerun, so it is recorded as a nondeterministic test race rather than treated as a product pass/fail signal for Issues #81/#83.
+Fresh local verification checkpoint: TalkMore passes 121 test files / 717 tests and TypeScript checking; Next Borno passes the production frontend build, 44 test files / 392 tests on rerun, and 499 Rust library tests. One pre-existing app-mapping UI test failed once and then passed both in isolation and in the full rerun, so it is recorded as a nondeterministic test race rather than treated as a product pass/fail signal for Issues #81/#83.

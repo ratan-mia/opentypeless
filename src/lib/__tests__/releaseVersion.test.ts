@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import ciWorkflowSource from '../../../.github/workflows/ci.yml?raw'
 import windowsTestWorkflowSource from '../../../.github/workflows/windows-local-test.yml?raw'
 import englishReadme from '../../../README.md?raw'
-import chineseReadme from '../../../README_zh.md?raw'
 import cargoLock from '../../../src-tauri/Cargo.lock?raw'
 import cargoManifestSource from '../../../src-tauri/Cargo.toml?raw'
 import windowsPublishScript from '../../../.github/scripts/publish-signpath-windows-release.ps1?raw'
@@ -129,7 +128,7 @@ describe('release version wiring', () => {
     expect(cargoLock).toContain('name = "quick-xml"\nversion = "0.41.0"')
   })
 
-  it.each([englishReadme, chineseReadme])(
+  it.each([englishReadme])(
     'keeps installation guidance from recommending platform security bypasses',
     (readme) => {
       expect(readme).not.toMatch(/xattr\s+-|Run anyway|仍要运行|解除锁定/)
@@ -233,7 +232,7 @@ describe('release version wiring', () => {
     expect(dependencyLock.packages[''].version).toBe(packageJson.version)
     const nativePackage = cargoLock
       .split('[[package]]')
-      .find((block) => block.includes('name = "opentypeless"\n'))
+      .find((block) => block.includes('name = "nextborno"\n'))
     expect(nativePackage).toContain(`version = "${packageJson.version}"`)
     const nativeManifestPackage = cargoManifestSource
       .split(/^\[package\]\s*$/m)[1]
@@ -257,7 +256,7 @@ describe('release version wiring', () => {
       'sha_file="$verification_dir/SHA256SUMS-linux-${LINUX_ARCH}.txt"',
     )
     expect(linuxVerificationScriptSource).toContain(
-      'public_key_path="$verification_dir/OpenTypeless-Linux-${LINUX_ARCH}-GPG-KEY.asc"',
+      'public_key_path="$verification_dir/Next Borno-Linux-${LINUX_ARCH}-GPG-KEY.asc"',
     )
   })
 

@@ -142,7 +142,7 @@ Acceptance criteria:
 
 ### P1: Rebuild microphone input selector from #52
 
-Problem: users cannot choose which microphone OpenTypeless records from.
+Problem: users cannot choose which microphone Next Borno records from.
 
 Implementation requirements:
 

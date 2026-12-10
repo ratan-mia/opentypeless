@@ -174,7 +174,7 @@ describe('CheckUpdateDialog', () => {
     const onClose = vi.fn()
     render(<CheckUpdateDialog onClose={onClose} />)
     expect(await screen.findByText('updates.check.titleUpToDate')).toBeInTheDocument()
-    expect(screen.getByText('updates.check.upToDateText:OpenTypeless|1.1.64')).toBeInTheDocument()
+    expect(screen.getByText('updates.check.upToDateText:Next Borno|1.1.64')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'updates.check.gotIt' }))
     expect(onClose).toHaveBeenCalled()
   })

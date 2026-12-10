@@ -47,7 +47,7 @@ vi.mock('react-i18next', () => ({
         'recordingLimits.reasons.clientBuffer': 'Client buffer limit',
         'recordingLimits.reasons.unknownUpstream': 'Upstream limit unknown',
         'recordingLimits.reasons.unknownProvider': 'Provider limit unknown',
-        'recordingLimits.reasons.managedCapability': 'Set automatically for OpenTypeless Cloud.',
+        'recordingLimits.reasons.managedCapability': 'Set automatically for Next Borno Cloud.',
         'recordingLimits.reasons.managedFallback': 'Safe Cloud fallback',
         'settings.cloudSttPro': 'Cloud STT (Pro)',
         'settings.sttSignInHint': 'Sign in to use cloud STT',
@@ -791,7 +791,7 @@ describe('SttPane', () => {
       expect(
         await screen.findByRole('combobox', { name: 'Single recording duration' }),
       ).toHaveTextContent(/Auto \(recommended,.*10 minutes/i)
-      expect(screen.getByText('Set automatically for OpenTypeless Cloud.')).toBeInTheDocument()
+      expect(screen.getByText('Set automatically for Next Borno Cloud.')).toBeInTheDocument()
     })
   })
 

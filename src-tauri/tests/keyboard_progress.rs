@@ -1,4 +1,4 @@
-pub use opentypeless_lib::{error, output};
+pub use nextborno_lib::{error, output};
 
 #[path = "../src/output/keyboard_progress.rs"]
 mod keyboard_progress;

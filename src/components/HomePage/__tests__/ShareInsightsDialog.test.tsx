@@ -166,7 +166,7 @@ describe('ShareInsightsDialog', () => {
     await flush()
     expect(mocks.savePngWithDialog).toHaveBeenCalledWith(
       expect.any(Uint8Array),
-      expect.stringMatching(/^OpenTypeless-insights-\d{4}-\d{2}-\d{2}\.png$/),
+      expect.stringMatching(/^Next Borno-insights-\d{4}-\d{2}-\d{2}\.png$/),
     )
     expect(mocks.toastSuccess).not.toHaveBeenCalled()
     expect(mocks.toastError).not.toHaveBeenCalled()

@@ -598,7 +598,7 @@ and to inform recipients how to obtain it. An exact source archive has been
 retained locally for release preparation; that local preparation does not
 establish availability to every release recipient or complete compliance.
 Final distribution must provide accessible source and preserve recipients'
-MPL rights. This notice does not change OpenTypeless's own license.
+MPL rights. This notice does not change Next Borno's own license.
 
 ## core-foundation 0.9.4 and 0.10.1
 
@@ -970,7 +970,7 @@ THE SOFTWARE.
 
 ## SQLite 3.54.1
 
-OpenTypeless enables rusqlite's bundled feature, which compiles the SQLite C
+Next Borno enables rusqlite's bundled feature, which compiles the SQLite C
 implementation supplied by libsqlite3-sys. The cached `sqlite3/sqlite3.c`
 identifies version 3.54.1 and Fossil check-in
 `555e07ef33f69a0957d24d8e555b702464a1`.
@@ -1526,7 +1526,7 @@ cover assets extracted from installed applications or assets under other license
 
 This file includes notices for the listed audio, frontend and Unicode support components. It is not yet a complete inventory of all distributed third-party components.
 
-OpenTypeless includes the following components for managed-cloud Ogg/Opus audio. The Opus codec is built statically into the desktop application; end users do not need to install a system codec. Building the bundled codec requires CMake 3.16 or newer. The current desktop dependency lockfile includes crates requiring Rust 1.88; the application's minimum Rust version has not yet been validated.
+Next Borno includes the following components for managed-cloud Ogg/Opus audio. The Opus codec is built statically into the desktop application; end users do not need to install a system codec. Building the bundled codec requires CMake 3.16 or newer. The current desktop dependency lockfile includes crates requiring Rust 1.88; the application's minimum Rust version has not yet been validated.
 
 ## opusic-c 1.6.1
 

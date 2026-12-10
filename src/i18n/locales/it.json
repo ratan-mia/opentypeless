@@ -13,7 +13,7 @@
     "complete": "Fatto"
   },
   "app": {
-    "name": "OpenTypeless",
+    "name": "Next Borno",
     "tagline": "Input vocale AI"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "output_wayland_clipboard_copy_only": "Copiato negli appunti. Incolla manualmente su Wayland."
   },
   "cloudRecovery": {
-    "title": "OpenTypeless Cloud è temporaneamente non disponibile",
+    "title": "Next Borno Cloud è temporaneamente non disponibile",
     "sttBody": "Voce cloud non disponibile. L’audio non è stato reinviato.",
     "llmBody": "Revisione AI non disponibile. Il testo originale è stato conservato.",
     "tryAgain": "Riprova",
@@ -196,9 +196,9 @@
         "activity": "La mia attività"
       },
       "previewTitle": {
-        "insights": "Le mie statistiche OpenTypeless",
-        "highlights": "I miei momenti salienti OpenTypeless",
-        "activity": "La mia attività su OpenTypeless"
+        "insights": "Le mie statistiche Next Borno",
+        "highlights": "I miei momenti salienti Next Borno",
+        "activity": "La mia attività su Next Borno"
       },
       "copyImage": "Copia immagine",
       "downloadImage": "Scarica immagine",
@@ -206,7 +206,7 @@
       "shareXPress": "Premi",
       "shareXPaste": "per incollare l'immagine nel tuo post",
       "more": "Altre opzioni di condivisione",
-      "socialText": "Ecco le mie statistiche OpenTypeless.",
+      "socialText": "Ecco le mie statistiche Next Borno.",
       "dayUnit_one": "giorno",
       "dayUnit_other": "giorni",
       "dayUnit_few": "giorni",
@@ -270,11 +270,11 @@
     },
     "steps": {
       "welcome": "Benvenuto",
-      "welcomeSub": "Configura OpenTypeless in pochi passi",
+      "welcomeSub": "Configura Next Borno in pochi passi",
       "signIn": "Accedi",
       "signInSub": "Connetti il tuo account per iniziare",
       "chooseMode": "Scegli modalità",
-      "chooseModeSub": "Seleziona come vuoi usare OpenTypeless",
+      "chooseModeSub": "Seleziona come vuoi usare Next Borno",
       "speechRecognition": "Riconoscimento vocale",
       "speechRecognitionSub": "Configura il tuo servizio STT",
       "aiPolish": "Rifinitura IA",
@@ -339,7 +339,7 @@
       "appWritingModesSub": "Modifica in Scenes i modi predefiniti per email, chat, documenti e altri formati."
     },
     "permissions": {
-      "subtitle": "OpenTypeless chiede accesso solo quando una funzione lo richiede.",
+      "subtitle": "Next Borno chiede accesso solo quando una funzione lo richiede.",
       "microphone": "Microfono",
       "microphoneDesc": "Acquisisci la tua voce.",
       "textOutput": "Output testo",
@@ -579,7 +579,7 @@
     "test": "Test",
     "connectionSuccess": "Connessione riuscita",
     "connectionFailed": "Connessione non riuscita",
-    "storedLocally": "Salvata localmente sul tuo dispositivo. Mai inviata ai server OpenTypeless.",
+    "storedLocally": "Salvata localmente sul tuo dispositivo. Mai inviata ai server Next Borno.",
     "credentialSaveFailed": "Impossibile salvare la chiave API nel vault di sistema. {{details}}",
     "sttLanguage": "Lingua",
     "model": "Modello",
@@ -762,11 +762,11 @@
     "search": "Cerca",
     "clearSearch": "Cancella ricerca",
     "emptyTitle": "Nessuna parola per ora",
-    "emptyAll": "OpenTypeless ricorda i tuoi nomi e le tue parole, appresi automaticamente dalle tue modifiche o aggiunti manualmente.",
-    "emptyAuto": "OpenTypeless impara automaticamente i tuoi nomi e le tue parole dalle modifiche e li aggiunge al tuo dizionario personale.",
+    "emptyAll": "Next Borno ricorda i tuoi nomi e le tue parole, appresi automaticamente dalle tue modifiche o aggiunti manualmente.",
+    "emptyAuto": "Next Borno impara automaticamente i tuoi nomi e le tue parole dalle modifiche e li aggiunge al tuo dizionario personale.",
     "emptyManual": "Puoi aggiungere manualmente i tuoi nomi e le tue parole al dizionario personale.",
     "noResults": "Nessuna parola corrisponde alla ricerca.",
-    "tooltipAuto": "Aggiunta automaticamente da OpenTypeless",
+    "tooltipAuto": "Aggiunta automaticamente da Next Borno",
     "tooltipManual": "Aggiunta manualmente",
     "moreActions": "Modifica ed elimina",
     "edit": "Modifica",
@@ -788,7 +788,7 @@
     "deleteDescription": "“{{term}}” verrà eliminata per sempre. L’operazione è irreversibile.",
     "deleteSuccess": "“{{term}}” eliminata",
     "importCsv": "Importa CSV",
-    "importCsvTooltip": "Usa un CSV a una colonna con una parola per riga. Funzionano anche TXT e le esportazioni JSON/CSV di OpenTypeless.",
+    "importCsvTooltip": "Usa un CSV a una colonna con una parola per riga. Funzionano anche TXT e le esportazioni JSON/CSV di Next Borno.",
     "importWordCount": "{{count}} parole valide trovate in {{fileName}}",
     "importSkipped": "Saltati {{duplicates}} duplicati e {{invalid}} righe non valide.",
     "importEmpty": "Nessuna parola valida trovata in {{fileName}}",
@@ -981,8 +981,8 @@
       "dismissed": "La trascrizione è stata annullata.",
       "dismissedTooltip": "Questa trascrizione è stata annullata. Per recuperarla, fai clic su Riprova.",
       "silent": "L'audio è muto.",
-      "silentTooltip": "OpenTypeless non ha rilevato parole nella dettatura, per questo la trascrizione è vuota.",
-      "interrupted": "La trascrizione è stata interrotta. Ma OpenTypeless può ancora riprovare per te.",
+      "silentTooltip": "Next Borno non ha rilevato parole nella dettatura, per questo la trascrizione è vuota.",
+      "interrupted": "La trascrizione è stata interrotta. Ma Next Borno può ancora riprovare per te.",
       "retry": "Riprova",
       "copyTranscript": "Copia trascrizione",
       "downloadAudio": "Scarica audio",
@@ -1085,7 +1085,7 @@
     }
   },
   "account": {
-    "networkError": "Impossibile connettersi al cloud OpenTypeless. Controlla la connessione e riprova.",
+    "networkError": "Impossibile connettersi al cloud Next Borno. Controlla la connessione e riprova.",
     "verifyEmailDesc": "Abbiamo inviato un link di verifica alla tua email. Aprilo, poi torna per accedere.",
     "license": "Licenza",
     "lifetime": "A vita",
@@ -1269,7 +1269,7 @@
       "unknownUpstream": "Il limite del server personalizzato è sconosciuto; viene usato un valore prudente.",
       "unknownProvider": "Questo provider non è ancora riconosciuto; viene usato un limite sicuro.",
       "productSafety": "Un limite prudente dell’app per questo provider di streaming.",
-      "managedCapability": "Impostata automaticamente per OpenTypeless Cloud.",
+      "managedCapability": "Impostata automaticamente per Next Borno Cloud.",
       "encoderFallback": "Il codificatore audio gestito non era disponibile; questa sessione ha usato il limite WAV locale più breve.",
       "managedFallback": "La capacità Cloud non è disponibile o è obsoleta; viene usato il limite sicuro di 30 secondi."
     }
@@ -1286,7 +1286,7 @@
       "siliconflow": "SiliconFlow",
       "appleSpeech": "Apple Speech (locale)",
       "customWhisper": "Whisper locale / personalizzato",
-      "cloud": "Cloud di OpenTypeless"
+      "cloud": "Cloud di Next Borno"
     },
     "llm": {
       "zhipu": "Zhipu",
@@ -1301,7 +1301,7 @@
       "claude": "Claude",
       "ollama": "Ollama (Locale)",
       "openrouter": "OpenRouter",
-      "cloud": "Cloud di OpenTypeless"
+      "cloud": "Cloud di Next Borno"
     }
   },
   "shell": {
@@ -1340,13 +1340,13 @@
     "speechEndpointDesc": "Indirizzo ufficiale di sola lettura. Gli indirizzi autogestiti sono modificabili.",
     "recommended": "Consigliato",
     "cloudTitle": "Detta senza chiavi API",
-    "cloudDescription": "Scopri i piani OpenTypeless Cloud e i limiti dell'account.",
+    "cloudDescription": "Scopri i piani Next Borno Cloud e i limiti dell'account.",
     "translationLanguageDesc": "La scorciatoia di traduzione traduce la voce nella lingua selezionata.",
     "sttPresetDesc": "Scegli la preimpostazione del servizio vocale autogestito.",
     "sttModelDesc": "Il modello vocale del servizio autogestito.",
     "aiModel": "Modello IA",
     "textProcessing": "Elaborazione del testo",
-    "description": "Scegli i servizi di riconoscimento vocale e rifinitura IA usati da OpenTypeless: OpenTypeless Cloud o la tua chiave.",
+    "description": "Scegli i servizi di riconoscimento vocale e rifinitura IA usati da Next Borno: Next Borno Cloud o la tua chiave.",
     "speechDescription": "Trasforma la tua voce in testo.",
     "polishDescription": "Pulisce, formatta e traduce la trascrizione.",
     "providerDesc": "Il servizio che trasforma la tua voce in testo.",
@@ -1374,7 +1374,7 @@
     "errorAlphanumeric": "La scorciatoia non può contenere solo lettere e numeri",
     "errorTooMany": "La scorciatoia deve avere al massimo 3 tasti",
     "errorPlatform": "Questo tasto non è supportato dal sistema operativo in uso.",
-    "errorNativeCombination": "OpenTypeless non supporta ancora questa combinazione. Prova un’altra scorciatoia.",
+    "errorNativeCombination": "Next Borno non supporta ancora questa combinazione. Prova un’altra scorciatoia.",
     "errorReserved": "Questa scorciatoia è riservata al sistema",
     "errorConsecutiveLetters": "Non puoi usare lettere consecutive",
     "errorConsecutiveNumbers": "Non puoi usare numeri consecutivi",
@@ -1426,7 +1426,7 @@
     "hideCapsuleDesc": "Mostra la barra mobile solo durante la dettatura.",
     "tryAskDesc": "Apre Chiedi qualsiasi cosa senza la scorciatoia.",
     "autoLearnDictionary": "Impara parole dalle mie correzioni",
-    "autoLearnDictionaryDesc": "Se correggi un nome o un termine dettato subito dopo l’inserimento, OpenTypeless lo aggiunge al tuo dizionario. La casella di testo viene letta solo su questo dispositivo.",
+    "autoLearnDictionaryDesc": "Se correggi un nome o un termine dettato subito dopo l’inserimento, Next Borno lo aggiunge al tuo dizionario. La casella di testo viene letta solo su questo dispositivo.",
     "muteWindowsScope": "Disattiva l’audio del dispositivo predefinito dopo 0,5 secondi. Un nuovo dispositivo resta invariato; viene ripristinato solo quello originale.",
     "muteUnsupported": "Questa piattaforma non supporta la disattivazione dell’audio.",
     "muteChecking": "Verifica del supporto…",

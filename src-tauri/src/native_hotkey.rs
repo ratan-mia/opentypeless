@@ -1091,7 +1091,7 @@ mod platform {
             let thread_handles = Arc::clone(&handles);
             let (status_tx, status_rx) = mpsc::channel();
             thread::Builder::new()
-                .name("opentypeless-native-hotkey-mac".to_string())
+                .name("nextborno-native-hotkey-mac".to_string())
                 .spawn(move || {
                     run_event_tap_loop(
                         thread_handles.bindings.clone(),
@@ -1399,7 +1399,7 @@ mod platform {
                 let handler = Arc::clone(&context.handler);
                 let handles = Arc::clone(&context.handles);
                 if let Err(error) = thread::Builder::new()
-                    .name("opentypeless-fn-hold-delay".to_string())
+                    .name("nextborno-fn-hold-delay".to_string())
                     .spawn(move || {
                         thread::sleep(HOLD_COMBO_GRACE_PERIOD);
                         if handles.cancelled.load(Ordering::SeqCst) {
@@ -2207,7 +2207,7 @@ mod platform {
 
     const STARTUP_TIMEOUT: Duration = Duration::from_secs(3);
     const HOLD_COMBO_GRACE_PERIOD: Duration = Duration::from_millis(200);
-    const ACCEPT_SYNTHETIC_EVENTS_ENV: &str = "OPENTYPELESS_ACCEPT_SYNTHETIC_HOTKEY_EVENTS";
+    const ACCEPT_SYNTHETIC_EVENTS_ENV: &str = "NEXTBORNO_ACCEPT_SYNTHETIC_HOTKEY_EVENTS";
 
     const WM_KEYDOWN: usize = 0x0100;
     const WM_KEYUP: usize = 0x0101;
@@ -2275,7 +2275,7 @@ mod platform {
             let startup = Arc::new(WindowsStartupState::new());
             let thread_startup = Arc::clone(&startup);
             let thread = thread::Builder::new()
-                .name("opentypeless-native-hotkey-win".to_string())
+                .name("nextborno-native-hotkey-win".to_string())
                 .spawn(move || {
                     run_keyboard_hook_loop(bindings, mode, handler, thread_startup, status_tx)
                 })

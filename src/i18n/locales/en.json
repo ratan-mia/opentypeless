@@ -13,7 +13,7 @@
     "complete": "Done"
   },
   "app": {
-    "name": "OpenTypeless",
+    "name": "Next Borno",
     "tagline": "AI Voice Input"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "output_wayland_clipboard_copy_only": "Copied to clipboard. Paste manually on Wayland."
   },
   "cloudRecovery": {
-    "title": "OpenTypeless Cloud is temporarily unavailable",
+    "title": "Next Borno Cloud is temporarily unavailable",
     "sttBody": "Cloud speech is unavailable. Audio was not resent.",
     "llmBody": "AI polishing is unavailable. The original text was kept.",
     "tryAgain": "Try again",
@@ -196,9 +196,9 @@
         "activity": "My activity"
       },
       "previewTitle": {
-        "insights": "My OpenTypeless insights",
-        "highlights": "My OpenTypeless highlights",
-        "activity": "My OpenTypeless activity"
+        "insights": "My Next Borno insights",
+        "highlights": "My Next Borno highlights",
+        "activity": "My Next Borno activity"
       },
       "copyImage": "Copy image",
       "downloadImage": "Download image",
@@ -206,7 +206,7 @@
       "shareXPress": "Press",
       "shareXPaste": "to paste the image into your post",
       "more": "More sharing options",
-      "socialText": "Here are my OpenTypeless insights.",
+      "socialText": "Here are my Next Borno insights.",
       "dayUnit_one": "day",
       "dayUnit_other": "days",
       "dayUnit_few": "days",
@@ -270,11 +270,11 @@
     },
     "steps": {
       "welcome": "Welcome",
-      "welcomeSub": "Set up OpenTypeless in a few steps",
+      "welcomeSub": "Set up Next Borno in a few steps",
       "signIn": "Sign In",
       "signInSub": "Connect your account to get started",
       "chooseMode": "Choose Mode",
-      "chooseModeSub": "Select how you want to use OpenTypeless",
+      "chooseModeSub": "Select how you want to use Next Borno",
       "speechRecognition": "Speech Recognition",
       "speechRecognitionSub": "Configure your STT service",
       "aiPolish": "AI Polish",
@@ -339,7 +339,7 @@
       "appWritingModesSub": "Edit default email, chat, document, and other writing modes in Scenes."
     },
     "permissions": {
-      "subtitle": "OpenTypeless asks for access only when a feature needs it.",
+      "subtitle": "Next Borno asks for access only when a feature needs it.",
       "microphone": "Microphone",
       "microphoneDesc": "Capture your voice.",
       "textOutput": "Text output",
@@ -487,7 +487,7 @@
       "poorNetworkTitle": "Poor internet connection",
       "retryToContinue": "Couldn't finish writing. Click Retry to continue.",
       "sessionEndedTitle": "Transcription session ended",
-      "sessionEndedDesc": "OpenTypeless supports up to {{duration}} per take with the current speech service. Start a new take to continue."
+      "sessionEndedDesc": "Next Borno supports up to {{duration}} per take with the current speech service. Start a new take to continue."
     }
   },
   "settings": {
@@ -577,7 +577,7 @@
     "test": "Test",
     "connectionSuccess": "Connection successful",
     "connectionFailed": "Connection failed",
-    "storedLocally": "Stored locally on your device. Never sent to OpenTypeless servers.",
+    "storedLocally": "Stored locally on your device. Never sent to Next Borno servers.",
     "credentialSaveFailed": "Could not save API key to OS vault. {{details}}",
     "sttLanguage": "Language",
     "model": "Model",
@@ -762,11 +762,11 @@
     "search": "Search",
     "clearSearch": "Clear search",
     "emptyTitle": "No words yet",
-    "emptyAll": "OpenTypeless remembers your unique names and words, learned automatically from your edits or added manually by you.",
-    "emptyAuto": "OpenTypeless automatically learns your unique names and words from your edits and adds them to your personal dictionary.",
+    "emptyAll": "Next Borno remembers your unique names and words, learned automatically from your edits or added manually by you.",
+    "emptyAuto": "Next Borno automatically learns your unique names and words from your edits and adds them to your personal dictionary.",
     "emptyManual": "You can manually add your unique names and words to your personal dictionary.",
     "noResults": "No words found matching your search.",
-    "tooltipAuto": "Auto-added by OpenTypeless",
+    "tooltipAuto": "Auto-added by Next Borno",
     "tooltipManual": "Added manually",
     "moreActions": "Edit and delete",
     "edit": "Edit",
@@ -788,7 +788,7 @@
     "deleteDescription": "“{{term}}” will be deleted forever. This can’t be undone.",
     "deleteSuccess": "“{{term}}” deleted",
     "importCsv": "Import CSV",
-    "importCsvTooltip": "Use a one-column CSV file with one word per line. TXT and OpenTypeless JSON/CSV exports also work.",
+    "importCsvTooltip": "Use a one-column CSV file with one word per line. TXT and Next Borno JSON/CSV exports also work.",
     "importWordCount": "{{count}} valid words found in {{fileName}}",
     "importSkipped": "Skipped {{duplicates}} duplicates and {{invalid}} invalid rows.",
     "importEmpty": "No valid words found in {{fileName}}",
@@ -981,8 +981,8 @@
       "dismissed": "The transcription was dismissed.",
       "dismissedTooltip": "This transcription was cancelled. To recover it, click Retry.",
       "silent": "Audio is silent.",
-      "silentTooltip": "OpenTypeless didn't detect any words in the dictation, which is why this transcription is empty.",
-      "interrupted": "Your transcription was interrupted. But OpenTypeless can still retry it for you.",
+      "silentTooltip": "Next Borno didn't detect any words in the dictation, which is why this transcription is empty.",
+      "interrupted": "Your transcription was interrupted. But Next Borno can still retry it for you.",
       "retry": "Retry",
       "copyTranscript": "Copy transcript",
       "downloadAudio": "Download audio",
@@ -1085,7 +1085,7 @@
     }
   },
   "account": {
-    "networkError": "Could not reach OpenTypeless cloud. Check your connection and try again.",
+    "networkError": "Could not reach Next Borno cloud. Check your connection and try again.",
     "verifyEmailDesc": "We sent a verification link to your email. Open the link, then return to sign in.",
     "license": "License",
     "lifetime": "Lifetime",
@@ -1269,7 +1269,7 @@
       "unknownUpstream": "The custom server’s limit is unknown; a conservative default is used.",
       "unknownProvider": "This provider is not yet recognized; a safe fallback is used.",
       "productSafety": "A conservative app limit for this streaming provider.",
-      "managedCapability": "Set automatically for OpenTypeless Cloud.",
+      "managedCapability": "Set automatically for Next Borno Cloud.",
       "encoderFallback": "The managed audio encoder was unavailable, so this session used the shorter local WAV-safe limit.",
       "managedFallback": "Cloud capability is unavailable or stale, so the safe 30-second limit is used."
     }
@@ -1286,7 +1286,7 @@
       "siliconflow": "SiliconFlow",
       "appleSpeech": "Apple Speech (Local)",
       "customWhisper": "Local / Custom Whisper",
-      "cloud": "OpenTypeless Cloud"
+      "cloud": "Next Borno Cloud"
     },
     "llm": {
       "zhipu": "Zhipu",
@@ -1301,7 +1301,7 @@
       "claude": "Claude",
       "ollama": "Ollama (Local)",
       "openrouter": "OpenRouter",
-      "cloud": "OpenTypeless Cloud"
+      "cloud": "Next Borno Cloud"
     }
   },
   "shell": {
@@ -1340,13 +1340,13 @@
     "speechEndpointDesc": "Official endpoint; edit self-hosted addresses in connection settings.",
     "recommended": "Recommended",
     "cloudTitle": "Start speaking without API keys",
-    "cloudDescription": "Explore OpenTypeless Cloud plans and account allowances.",
+    "cloudDescription": "Explore Next Borno Cloud plans and account allowances.",
     "translationLanguageDesc": "Target language for the translation shortcut.",
     "sttPresetDesc": "Choose the preset for your self-hosted speech service.",
     "sttModelDesc": "The speech model provided by your self-hosted service.",
     "aiModel": "AI Model",
     "textProcessing": "Text Processing",
-    "description": "Choose the speech recognition and AI polish services OpenTypeless uses. Use OpenTypeless Cloud, or bring your own key.",
+    "description": "Choose the speech recognition and AI polish services Next Borno uses. Use Next Borno Cloud, or bring your own key.",
     "speechDescription": "Turns your voice into text.",
     "polishDescription": "Cleans up, formats and translates the transcript.",
     "providerDesc": "The service that turns your voice into text.",
@@ -1374,7 +1374,7 @@
     "errorAlphanumeric": "Shortcut cannot only contain alphanumeric characters",
     "errorTooMany": "Shortcut must contain 3 or fewer keys",
     "errorPlatform": "This key is not supported on this operating system.",
-    "errorNativeCombination": "OpenTypeless does not yet support this combination. Try another shortcut.",
+    "errorNativeCombination": "Next Borno does not yet support this combination. Try another shortcut.",
     "errorReserved": "This shortcut is reserved for system use",
     "errorConsecutiveLetters": "Cannot use consecutive letters",
     "errorConsecutiveNumbers": "Cannot use consecutive numbers",
@@ -1426,7 +1426,7 @@
     "hideCapsuleDesc": "Show the floating bar only while you dictate.",
     "tryAskDesc": "Open Ask anything without using the shortcut.",
     "autoLearnDictionary": "Learn words from my edits",
-    "autoLearnDictionaryDesc": "When you correct a dictated name or term right after it is typed, OpenTypeless adds it to your dictionary. The text box is read on this device only.",
+    "autoLearnDictionaryDesc": "When you correct a dictated name or term right after it is typed, Next Borno adds it to your dictionary. The text box is read on this device only.",
     "muteWindowsScope": "Mutes the default playback device after 0.5 seconds. If you switch devices during recording, the new device is not muted; only the original device is restored.",
     "muteUnsupported": "Output muting is not supported on this platform.",
     "muteChecking": "Checking output mute support…",

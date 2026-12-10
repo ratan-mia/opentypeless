@@ -28,7 +28,7 @@ const entry: HistoryEntry = {
   browser_access_status: 'not_applicable',
   provider_kind: 'local',
   raw_text: 'open type less',
-  polished_text: 'OpenTypeless rocks',
+  polished_text: 'Next Borno rocks',
   language: 'en',
   duration_ms: 1000,
   active_scene_id: null,
@@ -97,9 +97,7 @@ describe('HistoryFeedbackDialog', () => {
     const { textarea } = renderDialog()
     expect(screen.getByRole('dialog', { name: 'history.feedback.title' })).toBeInTheDocument()
     expect(screen.getByText('history.feedback.transcript')).toBeInTheDocument()
-    expect(screen.getByTestId('history-feedback-transcript')).toHaveTextContent(
-      'OpenTypeless rocks',
-    )
+    expect(screen.getByTestId('history-feedback-transcript')).toHaveTextContent('Next Borno rocks')
     expect(screen.getByRole('tooltip')).toHaveTextContent('history.feedback.includedTooltip')
     expect(textarea).toHaveFocus()
     expect(textarea).toHaveAttribute('placeholder', 'history.feedback.placeholder')
@@ -132,7 +130,7 @@ describe('HistoryFeedbackDialog', () => {
     const url = new URL(mocks.openUrl.mock.calls[0][0] as string)
     expect(url.pathname).toBe('/tover0314-w/opentypeless/issues/new')
     expect(url.searchParams.get('summary')).toBe('Brand name was split')
-    expect(url.searchParams.get('actual')).toContain('OpenTypeless rocks')
+    expect(url.searchParams.get('actual')).toContain('Next Borno rocks')
     expect(url.searchParams.get('version')).toBe('1.1.64')
     expect(url.toString()).not.toContain('sk-never-shared')
     expect(mocks.toastSuccess).toHaveBeenCalledWith('history.feedback.opened')

@@ -1451,14 +1451,14 @@ impl PipelineHandle {
     fn refresh_tray_state(&self) {
         if let Some(tray_handle) = self.app_handle.try_state::<crate::TrayHandle>() {
             let tooltip = match self.current_state() {
-                PipelineState::Preparing => "OpenTypeless - Preparing...",
-                PipelineState::Recording => "OpenTypeless - Recording...",
-                PipelineState::Transcribing => "OpenTypeless - Transcribing...",
-                PipelineState::Polishing => "OpenTypeless - Polishing...",
-                PipelineState::Outputting => "OpenTypeless - Outputting...",
-                PipelineState::AskRecording => "OpenTypeless - Ask...",
-                PipelineState::AskThinking => "OpenTypeless - Answering...",
-                PipelineState::Idle => "OpenTypeless",
+                PipelineState::Preparing => "Next Borno - Preparing...",
+                PipelineState::Recording => "Next Borno - Recording...",
+                PipelineState::Transcribing => "Next Borno - Transcribing...",
+                PipelineState::Polishing => "Next Borno - Polishing...",
+                PipelineState::Outputting => "Next Borno - Outputting...",
+                PipelineState::AskRecording => "Next Borno - Ask...",
+                PipelineState::AskThinking => "Next Borno - Answering...",
+                PipelineState::Idle => "Next Borno",
             };
             if let Ok(t) = tray_handle.tray.lock() {
                 let _ = t.set_tooltip(Some(tooltip));

@@ -4,7 +4,7 @@ Date: 2026-06-01
 
 ## Overview
 
-Add a first-class local/custom STT option for OpenAI-compatible transcription servers. The immediate driver is GitHub Discussion #41, where a user self-hosts Speaches on a LAN GPU and wants OpenTypeless to call its `/v1/audio/transcriptions` API instead of the currently hardcoded Whisper-compatible endpoints.
+Add a first-class local/custom STT option for OpenAI-compatible transcription servers. The immediate driver is GitHub Discussion #41, where a user self-hosts Speaches on a LAN GPU and wants Next Borno to call its `/v1/audio/transcriptions` API instead of the currently hardcoded Whisper-compatible endpoints.
 
 The feature should make local STT approachable without turning this MVP into a full model manager. Users who already run Speaches, LocalAI, or another OpenAI-compatible Whisper server can select a preset, adjust the base URL/model if needed, test the connection, and use the existing recording pipeline.
 
@@ -53,7 +53,7 @@ Selecting the Speaches preset fills:
 
 Selecting Custom OpenAI-compatible keeps the fields editable and does not assume a specific port. The placeholder should show the expected shape: `http://localhost:8000/v1`.
 
-The product stance is "helpful local setup, not managed local runtime." The UI should avoid suggesting that OpenTypeless will download a model or start a server in this MVP. It can mention that the local server must already be running.
+The product stance is "helpful local setup, not managed local runtime." The UI should avoid suggesting that Next Borno will download a model or start a server in this MVP. It can mention that the local server must already be running.
 
 ## URL Handling
 
@@ -192,4 +192,4 @@ This MVP intentionally leaves room for a larger "Managed Local STT" feature:
 - Detect available CPU/GPU acceleration.
 - Surface disk usage and model removal.
 
-That future feature should be designed separately because it changes OpenTypeless from a client of local STT services into a runtime manager.
+That future feature should be designed separately because it changes Next Borno from a client of local STT services into a runtime manager.

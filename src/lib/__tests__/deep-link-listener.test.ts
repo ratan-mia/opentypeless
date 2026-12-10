@@ -32,7 +32,7 @@ describe('desktop deep-link listener ownership', () => {
     stop()
     await new Promise((resolve) => setTimeout(resolve, 0))
     stop()
-    await handler(['opentypeless://checkout/success'])
+    await handler(['nextborno://checkout/success'])
     expect(unlisten).toHaveBeenCalledOnce()
     expect(mocks.refreshSubscription).not.toHaveBeenCalled()
     expect(window.location.hash).toBe('')
@@ -55,7 +55,7 @@ describe('desktop deep-link listener ownership', () => {
     finishRegistration?.(unlisten)
     await new Promise((resolve) => setTimeout(resolve, 0))
     stop()
-    await handler(['opentypeless://checkout/success'])
+    await handler(['nextborno://checkout/success'])
     expect(unlisten).toHaveBeenCalledOnce()
     expect(mocks.refreshSubscription).not.toHaveBeenCalled()
     expect(window.location.hash).toBe('')
@@ -71,7 +71,7 @@ describe('desktop deep-link listener ownership', () => {
     const handler = vi.mocked(onOpenUrl).mock.calls[0][0]
     expect(() => stop()).not.toThrow()
     expect(() => stop()).not.toThrow()
-    await handler(['opentypeless://checkout/success'])
+    await handler(['nextborno://checkout/success'])
     expect(unlisten).toHaveBeenCalledOnce()
     expect(mocks.refreshSubscription).not.toHaveBeenCalled()
     expect(window.location.hash).toBe('')
@@ -89,7 +89,7 @@ describe('desktop deep-link listener ownership', () => {
     const stop = initDeepLinkListener()
     await Promise.resolve()
     const handler = vi.mocked(onOpenUrl).mock.calls[0][0]
-    const pending = handler(['opentypeless://checkout/success'])
+    const pending = handler(['nextborno://checkout/success'])
     stop()
     finishRefresh?.()
     await pending
@@ -133,7 +133,7 @@ describe('desktop deep-link listener ownership', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch')
     try {
       stop()
-      await handler([`opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`])
+      await handler([`nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`])
       expect(fetchSpy).not.toHaveBeenCalled()
     } finally {
       fetchSpy.mockRestore()
@@ -160,9 +160,7 @@ describe('desktop deep-link listener ownership', () => {
     const handler = vi.mocked(onOpenUrl).mock.calls[0][0]
     try {
       await expect(
-        Promise.resolve(
-          handler(['opentypeless://checkout/success', 'opentypeless://checkout/success/']),
-        ),
+        Promise.resolve(handler(['nextborno://checkout/success', 'nextborno://checkout/success/'])),
       ).resolves.toBeUndefined()
       expect(mocks.refreshSubscription).toHaveBeenCalledTimes(2)
       expect(window.location.hash).toBe('#/upgrade')

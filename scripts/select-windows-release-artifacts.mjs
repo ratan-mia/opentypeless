@@ -6,8 +6,8 @@ export function selectWindowsReleaseArtifacts(directory, version) {
   const invalid = () => new Error('Windows installer selection failed')
   if (typeof version !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) throw invalid()
   const expected = new Map([
-    [`OpenTypeless_${version}_x64_en-US.msi`, 'msi'],
-    [`OpenTypeless_${version}_x64-setup.exe`, 'nsis'],
+    [`NextBorno_${version}_x64_en-US.msi`, 'msi'],
+    [`NextBorno_${version}_x64-setup.exe`, 'nsis'],
   ])
   const selected = {}
   let count = 0

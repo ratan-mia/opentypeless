@@ -63,7 +63,7 @@ pub fn sanitize_png_file_name(name: &str) -> String {
         .filter(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '-' | '_'))
         .collect();
     if cleaned.is_empty() {
-        "OpenTypeless-insights.png".to_string()
+        "NextBorno-insights.png".to_string()
     } else {
         format!("{cleaned}.png")
     }
@@ -154,11 +154,11 @@ mod tests {
     #[test]
     fn file_names_cannot_escape_the_chosen_directory() {
         assert_eq!(
-            sanitize_png_file_name("OpenTypeless-insights-2026-11-03.png"),
-            "OpenTypeless-insights-2026-11-03.png"
+            sanitize_png_file_name("NextBorno-insights-2026-11-03.png"),
+            "NextBorno-insights-2026-11-03.png"
         );
         assert_eq!(sanitize_png_file_name("../../etc/passwd"), "passwd.png");
         assert_eq!(sanitize_png_file_name("a b;c"), "abc.png");
-        assert_eq!(sanitize_png_file_name(""), "OpenTypeless-insights.png");
+        assert_eq!(sanitize_png_file_name(""), "NextBorno-insights.png");
     }
 }

@@ -18,7 +18,7 @@ vi.mock('react-i18next', () => ({
     t: (key: string) =>
       ({
         'onboarding.permissions.subtitle':
-          'OpenTypeless asks for access only when a feature needs it.',
+          'Next Borno asks for access only when a feature needs it.',
         'onboarding.permissions.microphone': 'Microphone',
         'onboarding.permissions.microphoneDesc': 'Capture your voice.',
         'onboarding.permissions.textOutput': 'Text output',

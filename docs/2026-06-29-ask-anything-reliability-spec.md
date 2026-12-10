@@ -2,7 +2,7 @@
 
 Date: 2026-06-29
 Status: implemented; automated release checks passed on 2026-06-30; post-release platform smoke test still required
-Scope: OpenTypeless desktop Ask Anything + talkmore cloud proxy
+Scope: Next Borno desktop Ask Anything + talkmore cloud proxy
 
 ## Executive Summary
 

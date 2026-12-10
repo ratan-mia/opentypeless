@@ -54,7 +54,7 @@ function accountErrorMessage(message: string | null, t: ReturnType<typeof useTra
   ) {
     return t(
       'account.networkError',
-      'Could not reach OpenTypeless cloud. Check your connection and try again.',
+      'Could not reach Next Borno cloud. Check your connection and try again.',
     )
   }
   return t('account.signInUnavailable')

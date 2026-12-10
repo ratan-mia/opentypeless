@@ -183,7 +183,7 @@ describe('desktop last-known subscription cache', () => {
         },
       },
     })
-    storage.setItem('opentypeless.desktop-subscription.v1:user-1', raw)
+    storage.setItem('nextborno.desktop-subscription.v1:user-1', raw)
     const restored = loadLastKnownSubscription(
       storage,
       'user-1',
@@ -191,7 +191,7 @@ describe('desktop last-known subscription cache', () => {
     )
     expect(restored?.snapshot.plan).toBe('pro')
     expect(JSON.stringify(restored)).not.toContain('synthetic-private-token')
-    expect(storage.getItem('opentypeless.desktop-subscription.v1:user-1')).toBe(raw)
+    expect(storage.getItem('nextborno.desktop-subscription.v1:user-1')).toBe(raw)
   })
 
   it('preserves managed recording limits while excluding nested unknown fields', () => {
@@ -222,7 +222,7 @@ describe('desktop last-known subscription cache', () => {
       { ...stripePro, accountSnapshot: account },
       account.generatedAt,
     )
-    const raw = storage.getItem('opentypeless.desktop-subscription.v1:user-1')
+    const raw = storage.getItem('nextborno.desktop-subscription.v1:user-1')
     expect(raw).not.toContain('synthetic-private-token')
     const restored = loadLastKnownSubscription(
       storage,
@@ -260,7 +260,7 @@ describe('desktop last-known subscription cache', () => {
       },
     }
     saveLastKnownSubscription(storage, 'user-1', snapshot, '2026-08-26T10:00:00.000Z')
-    expect(storage.getItem('opentypeless.desktop-subscription.v1:user-1')).not.toContain(
+    expect(storage.getItem('nextborno.desktop-subscription.v1:user-1')).not.toContain(
       'synthetic-private-token',
     )
     expect(snapshot.accessToken).toBe('synthetic-private-token')
@@ -304,7 +304,7 @@ describe('desktop last-known subscription cache', () => {
       },
     }
     storage.setItem(
-      'opentypeless.desktop-subscription.v1:user-1',
+      'nextborno.desktop-subscription.v1:user-1',
       JSON.stringify({
         version: 1,
         userId: 'user-1',
@@ -332,7 +332,7 @@ describe('desktop last-known subscription cache', () => {
   it('rejects malformed cache entries and clears valid ones', () => {
     const storage = memoryStorage()
     storage.setItem(
-      'opentypeless.desktop-subscription.v1:user-1',
+      'nextborno.desktop-subscription.v1:user-1',
       JSON.stringify({ version: 1, userId: 'user-1', verifiedAt: 'invalid', snapshot: stripePro }),
     )
     expect(

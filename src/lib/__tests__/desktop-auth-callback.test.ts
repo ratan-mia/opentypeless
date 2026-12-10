@@ -143,9 +143,7 @@ describe('createDesktopAuthCallbackURL', () => {
     vi.stubEnv('VITE_API_BASE_URL', 'https://www.opentypeless.com')
     clearOAuthState()
     const callback = await createDesktopAuthCallbackURL()
-    expect(fetchMock.mock.calls[0][0]).toBe(
-      '/__opentypeless_cloud/api/auth/desktop-handoff/initiate',
-    )
+    expect(fetchMock.mock.calls[0][0]).toBe('/__nextborno_cloud/api/auth/desktop-handoff/initiate')
     expect(callback).toMatch(/^https:\/\/www\.opentypeless\.com\/auth\/callback/)
     clearOAuthState()
   })

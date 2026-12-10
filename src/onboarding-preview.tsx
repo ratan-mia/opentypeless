@@ -84,7 +84,7 @@ export function Preview() {
   return (
     <div className={`${dark ? 'dark' : ''} min-h-screen bg-bg-secondary text-text-primary`}>
       <header className="flex flex-wrap items-center gap-3 border-b border-border bg-bg-primary px-5 py-3">
-        <strong className="text-[14px]">OpenTypeless · 真实组件预览</strong>
+        <strong className="text-[14px]">Next Borno · 真实组件预览</strong>
         <span className="text-[12px] text-text-secondary">
           真实组件与动画 · 仅本地预览 · 登录、录音、连接测试已拦截
         </span>

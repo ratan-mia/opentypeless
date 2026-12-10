@@ -1,6 +1,6 @@
 # Support
 
-Looking for help with OpenTypeless? Here's where to go:
+Looking for help with Next Borno? Here's where to go:
 
 ## Community
 

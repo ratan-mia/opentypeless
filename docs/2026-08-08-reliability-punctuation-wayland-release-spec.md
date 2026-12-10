@@ -1,4 +1,4 @@
-# OpenTypeless Reliability, Punctuation, and Wayland Release Specification
+# Next Borno Reliability, Punctuation, and Wayland Release Specification
 
 - Date: 2026-08-08
 - Status: Draft for user review; implementation has not started
@@ -77,9 +77,9 @@ The setting must be native and deterministic. Switching STT or LLM providers mus
 
 ### 2.5 Wayland Users Cannot Reliably Type Directly
 
-On Wayland, the existing keyboard path cannot always inject text into the foreground application. OpenTypeless falls back to the clipboard, requiring a manual paste. `wtype` can provide direct input on compatible compositors, but it is an external system package and is not universally installed or supported.
+On Wayland, the existing keyboard path cannot always inject text into the foreground application. Next Borno falls back to the clipboard, requiring a manual paste. `wtype` can provide direct input on compatible compositors, but it is an external system package and is not universally installed or supported.
 
-OpenTypeless must use it only when available and must never lose output when it is absent or fails.
+Next Borno must use it only when available and must never lose output when it is absent or fails.
 
 ## 3. Users and Jobs To Be Done
 
@@ -351,7 +351,7 @@ When Speech Recognition Language is Auto Detect, the parser considers both Engli
 
 Provider adapters that expose a stable automatic-punctuation option should disable that option in `command_only` and `disabled`. The local final filter remains authoritative because not every provider exposes such a switch.
 
-There is one unavoidable input limitation: if an STT provider converts the spoken word `comma` directly into `,` before OpenTypeless receives the transcript, the application cannot prove whether that mark came from a command or automatic punctuation. In that case command-only mode removes the mark. It never guesses that an unexplained provider mark was user-requested. The Settings helper copy must explain that spoken commands work when the recognition provider returns the command words.
+There is one unavoidable input limitation: if an STT provider converts the spoken word `comma` directly into `,` before Next Borno receives the transcript, the application cannot prove whether that mark came from a command or automatic punctuation. In that case command-only mode removes the mark. It never guesses that an unexplained provider mark was user-requested. The Settings helper copy must explain that spoken commands work when the recognition provider returns the command words.
 
 ### 10.3 Deterministic Pipeline
 
@@ -423,7 +423,7 @@ When `Type directly` is selected:
 | Linux Wayland without usable `wtype`        | copy text to clipboard and notify once                                 |
 | Linux Wayland where `wtype` execution fails | copy text to clipboard, retain the text, and expose the failure status |
 
-When `Paste from clipboard` is selected, OpenTypeless never invokes `wtype`.
+When `Paste from clipboard` is selected, Next Borno never invokes `wtype`.
 
 ### 11.2 Capability Detection
 
@@ -446,7 +446,7 @@ Detection runs:
 
 The status is not persisted as truth because packages, PATH, sessions, and compositors can change between launches.
 
-OpenTypeless does not invoke a shell, interpolate user text into command arguments, or write text to a temporary file. It spawns `wtype` directly, passes `-`, writes UTF-8 text to stdin, closes stdin, and waits with a bounded timeout.
+Next Borno does not invoke a shell, interpolate user text into command arguments, or write text to a temporary file. It spawns `wtype` directly, passes `-`, writes UTF-8 text to stdin, closes stdin, and waits with a bounded timeout.
 
 ### 11.3 Clipboard Fallback
 
@@ -458,7 +458,7 @@ Before attempting Wayland direct output, keep the final text available for fallb
 4. update the General settings status; and
 5. never include the output text in logs or error messages.
 
-If `wtype` may have emitted only part of the text before failing, the notification explicitly warns that partial text may already be present and that the full text is in the clipboard. OpenTypeless cannot safely erase unknown partial output from another application.
+If `wtype` may have emitted only part of the text before failing, the notification explicitly warns that partial text may already be present and that the full text is in the clipboard. Next Borno cannot safely erase unknown partial output from another application.
 
 ### 11.4 General Settings UI
 
@@ -475,7 +475,7 @@ The unavailable states include:
 - concise manual installation commands for Debian/Ubuntu and Arch/Manjaro behind a disclosure; and
 - a link to the project's Wayland documentation.
 
-OpenTypeless does not request administrator privileges and does not run package-manager commands.
+Next Borno does not request administrator privileges and does not run package-manager commands.
 
 Status is communicated with text, not only an icon or color. Refresh is keyboard accessible and exposes a loading state.
 
@@ -547,7 +547,7 @@ Each unit is independently testable and contains no UI concerns.
 - Never invoke `wtype` through a shell.
 - Do not automatically download binaries or run a package manager.
 - Punctuation markers are internal structured state. They are not user instructions and must be removed before any output or history write.
-- This release adds no telemetry and sends no additional data to OpenTypeless services.
+- This release adds no telemetry and sends no additional data to Next Borno services.
 
 ## 15. Testing and Verification
 

@@ -92,10 +92,10 @@ describe('share insights model', () => {
 
   it('names exports after the card kind and date and encodes the X post text', () => {
     expect(shareFileName('highlights', new Date(2026, 0, 5))).toBe(
-      'OpenTypeless-highlights-2026-01-05.png',
+      'NextBorno-highlights-2026-01-05.png',
     )
-    expect(xShareUrl('Here are my OpenTypeless insights.')).toBe(
-      'https://x.com/intent/post?text=Here%20are%20my%20OpenTypeless%20insights.',
+    expect(xShareUrl('Here are my Next Borno insights.')).toBe(
+      'https://x.com/intent/post?text=Here%20are%20my%20Next%20Borno%20insights.',
     )
   })
 })

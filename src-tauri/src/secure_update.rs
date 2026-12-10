@@ -275,7 +275,7 @@ pub(crate) async fn check_secure_update<R: tauri::Runtime>(
         let endpoint = update_endpoint(&endpoint, &version, target, arch, bundle)?;
         let response = match client
             .get(endpoint)
-            .header("User-Agent", "OpenTypeless-Updater")
+            .header("User-Agent", "Next Borno-Updater")
             .header("Accept", "application/json")
             .send()
             .await
@@ -623,7 +623,7 @@ mod tests {
         use std::time::{Duration, Instant};
 
         let directory =
-            std::env::temp_dir().join(format!("opentypeless-update-tls-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("nextborno-update-tls-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir(&directory).unwrap();
         {
             use std::os::unix::fs::PermissionsExt;

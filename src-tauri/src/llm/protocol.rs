@@ -246,6 +246,12 @@ pub fn apply_auth_headers(
             .header("x-api-key", api_key)
             .header("anthropic-version", ANTHROPIC_VERSION),
         LlmApiKind::OpenAiCompatible => {
+            let request = if is_openrouter_base_url(base_url) {
+                // OpenRouter app attribution: shows "Next Borno" in the user's OpenRouter activity.
+                request.header("X-Title", OPENROUTER_APP_TITLE)
+            } else {
+                request
+            };
             if super::provider_requires_api_key(provider) || !api_key.is_empty() {
                 request.header("Authorization", format!("Bearer {api_key}"))
             } else {
@@ -253,6 +259,15 @@ pub fn apply_auth_headers(
             }
         }
     }
+}
+
+pub const OPENROUTER_APP_TITLE: &str = "Next Borno";
+
+pub fn is_openrouter_base_url(base_url: &str) -> bool {
+    url::Url::parse(base_url.trim())
+        .ok()
+        .and_then(|url| url.host_str().map(|host| host.to_ascii_lowercase()))
+        .is_some_and(|host| host == "openrouter.ai" || host.ends_with(".openrouter.ai"))
 }
 
 pub fn response_text(kind: LlmApiKind, body: &Value) -> String {
@@ -532,6 +547,39 @@ mod tests {
             models_endpoint("claude", "https://api.anthropic.com/v1/messages").unwrap(),
             "https://api.anthropic.com/v1/models"
         );
+    }
+
+    #[test]
+    fn openrouter_base_url_detection_is_host_based() {
+        assert!(is_openrouter_base_url("https://openrouter.ai/api/v1"));
+        assert!(is_openrouter_base_url(" https://OpenRouter.ai/api/v1 "));
+        assert!(!is_openrouter_base_url("https://openrouter.ai.evil.example/api/v1"));
+        assert!(!is_openrouter_base_url("https://api.openai.com/v1"));
+        assert!(!is_openrouter_base_url("not a url"));
+    }
+
+    #[test]
+    fn openrouter_requests_carry_app_title() {
+        let client = reqwest::Client::new();
+        let request = apply_auth_headers(
+            client.post("https://openrouter.ai/api/v1/chat/completions"),
+            "openrouter",
+            "https://openrouter.ai/api/v1",
+            "key",
+        )
+        .build()
+        .unwrap();
+        assert_eq!(request.headers()["X-Title"], OPENROUTER_APP_TITLE);
+
+        let other = apply_auth_headers(
+            client.post("https://api.openai.com/v1/chat/completions"),
+            "openai",
+            "https://api.openai.com/v1",
+            "key",
+        )
+        .build()
+        .unwrap();
+        assert!(other.headers().get("X-Title").is_none());
     }
 
     #[test]

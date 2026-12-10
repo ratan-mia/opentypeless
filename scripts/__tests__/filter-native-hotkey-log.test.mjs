@@ -29,7 +29,7 @@ function filtered(input) {
 
 test('retains only fixed messages and validated native state fields', () => {
   const result = filtered(
-    '2026-11-15T10:00:00Z DEBUG opentypeless_lib::native_hotkey: Native Fn dispatch state pressed=true was_pressed=false awaiting_release=true held_combo_count=1 pending_base_press=false combo_used=false secret=synthetic-secret\n' +
+    '2026-11-15T10:00:00Z DEBUG nextborno_lib::native_hotkey: Native Fn dispatch state pressed=true was_pressed=false awaiting_release=true held_combo_count=1 pending_base_press=false combo_used=false secret=synthetic-secret\n' +
       'DEBUG Native Fn dispatch outcome pressed=true business_accepted=false consumed=true transcript=synthetic-private-text\n' +
       'DEBUG Native release barrier reconciled\n',
   )

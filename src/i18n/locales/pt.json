@@ -13,7 +13,7 @@
     "complete": "Concluído"
   },
   "app": {
-    "name": "OpenTypeless",
+    "name": "Next Borno",
     "tagline": "Entrada de Voz com IA"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "output_wayland_clipboard_copy_only": "Copiado para a área de transferência. Cole manualmente no Wayland."
   },
   "cloudRecovery": {
-    "title": "O OpenTypeless Cloud está temporariamente indisponível",
+    "title": "O Next Borno Cloud está temporariamente indisponível",
     "sttBody": "Voz na nuvem indisponível. O áudio não foi reenviado.",
     "llmBody": "Polimento por IA indisponível. O texto original foi mantido.",
     "tryAgain": "Tentar novamente",
@@ -196,9 +196,9 @@
         "activity": "Minha atividade"
       },
       "previewTitle": {
-        "insights": "Minhas estatísticas do OpenTypeless",
-        "highlights": "Meus destaques do OpenTypeless",
-        "activity": "Minha atividade no OpenTypeless"
+        "insights": "Minhas estatísticas do Next Borno",
+        "highlights": "Meus destaques do Next Borno",
+        "activity": "Minha atividade no Next Borno"
       },
       "copyImage": "Copiar imagem",
       "downloadImage": "Baixar imagem",
@@ -206,7 +206,7 @@
       "shareXPress": "Pressione",
       "shareXPaste": "para colar a imagem na sua publicação",
       "more": "Mais opções de compartilhamento",
-      "socialText": "Estas são minhas estatísticas do OpenTypeless.",
+      "socialText": "Estas são minhas estatísticas do Next Borno.",
       "dayUnit_one": "dia",
       "dayUnit_other": "dias",
       "dayUnit_few": "dias",
@@ -270,11 +270,11 @@
     },
     "steps": {
       "welcome": "Bem-vindo",
-      "welcomeSub": "Configure o OpenTypeless em alguns passos",
+      "welcomeSub": "Configure o Next Borno em alguns passos",
       "signIn": "Entrar",
       "signInSub": "Conecte sua conta para começar",
       "chooseMode": "Escolher Modo",
-      "chooseModeSub": "Selecione como deseja usar o OpenTypeless",
+      "chooseModeSub": "Selecione como deseja usar o Next Borno",
       "speechRecognition": "Reconhecimento de Fala",
       "speechRecognitionSub": "Configure seu serviço de STT",
       "aiPolish": "Polimento por IA",
@@ -339,7 +339,7 @@
       "appWritingModesSub": "Edite em Scenes os modos padrão para email, chat, documentos e outros formatos."
     },
     "permissions": {
-      "subtitle": "OpenTypeless só pede acesso quando um recurso precisa.",
+      "subtitle": "Next Borno só pede acesso quando um recurso precisa.",
       "microphone": "Microfone",
       "microphoneDesc": "Capture sua voz.",
       "textOutput": "Saída de texto",
@@ -579,7 +579,7 @@
     "test": "Testar",
     "connectionSuccess": "Conexão bem-sucedida",
     "connectionFailed": "Conexão falhou",
-    "storedLocally": "Armazenada localmente no seu dispositivo. Nunca enviada aos servidores do OpenTypeless.",
+    "storedLocally": "Armazenada localmente no seu dispositivo. Nunca enviada aos servidores do Next Borno.",
     "credentialSaveFailed": "Não foi possível salvar a chave de API no cofre do sistema. {{details}}",
     "sttLanguage": "Idioma",
     "model": "Modelo",
@@ -762,11 +762,11 @@
     "search": "Pesquisar",
     "clearSearch": "Limpar pesquisa",
     "emptyTitle": "Ainda não há palavras",
-    "emptyAll": "O OpenTypeless lembra seus nomes e palavras únicos, aprendidos automaticamente com suas edições ou adicionados manualmente.",
-    "emptyAuto": "O OpenTypeless aprende automaticamente seus nomes e palavras únicos com suas edições e os adiciona ao seu dicionário pessoal.",
+    "emptyAll": "O Next Borno lembra seus nomes e palavras únicos, aprendidos automaticamente com suas edições ou adicionados manualmente.",
+    "emptyAuto": "O Next Borno aprende automaticamente seus nomes e palavras únicos com suas edições e os adiciona ao seu dicionário pessoal.",
     "emptyManual": "Você pode adicionar manualmente seus nomes e palavras únicos ao seu dicionário pessoal.",
     "noResults": "Nenhuma palavra corresponde à sua pesquisa.",
-    "tooltipAuto": "Adicionada automaticamente pelo OpenTypeless",
+    "tooltipAuto": "Adicionada automaticamente pelo Next Borno",
     "tooltipManual": "Adicionada manualmente",
     "moreActions": "Editar e excluir",
     "edit": "Editar",
@@ -788,7 +788,7 @@
     "deleteDescription": "“{{term}}” será excluída para sempre. Isso não pode ser desfeito.",
     "deleteSuccess": "“{{term}}” excluída",
     "importCsv": "Importar CSV",
-    "importCsvTooltip": "Use um CSV de uma coluna com uma palavra por linha. TXT e exportações JSON/CSV do OpenTypeless também funcionam.",
+    "importCsvTooltip": "Use um CSV de uma coluna com uma palavra por linha. TXT e exportações JSON/CSV do Next Borno também funcionam.",
     "importWordCount": "{{count}} palavras válidas encontradas em {{fileName}}",
     "importSkipped": "{{duplicates}} duplicadas e {{invalid}} linhas inválidas foram ignoradas.",
     "importEmpty": "Nenhuma palavra válida encontrada em {{fileName}}",
@@ -981,8 +981,8 @@
       "dismissed": "A transcrição foi descartada.",
       "dismissedTooltip": "Esta transcrição foi cancelada. Para recuperá-la, clique em Tentar novamente.",
       "silent": "O áudio está em silêncio.",
-      "silentTooltip": "O OpenTypeless não detectou nenhuma palavra no ditado, por isso esta transcrição está vazia.",
-      "interrupted": "Sua transcrição foi interrompida. Mas o OpenTypeless ainda pode tentar novamente para você.",
+      "silentTooltip": "O Next Borno não detectou nenhuma palavra no ditado, por isso esta transcrição está vazia.",
+      "interrupted": "Sua transcrição foi interrompida. Mas o Next Borno ainda pode tentar novamente para você.",
       "retry": "Tentar novamente",
       "copyTranscript": "Copiar transcrição",
       "downloadAudio": "Baixar áudio",
@@ -1085,7 +1085,7 @@
     }
   },
   "account": {
-    "networkError": "Não foi possível conectar à nuvem do OpenTypeless. Verifique sua conexão e tente novamente.",
+    "networkError": "Não foi possível conectar à nuvem do Next Borno. Verifique sua conexão e tente novamente.",
     "verifyEmailDesc": "Enviamos um link de verificação por email. Abra o link e volte para entrar.",
     "license": "Licença",
     "lifetime": "Vitalício",
@@ -1269,7 +1269,7 @@
       "unknownUpstream": "O limite do servidor personalizado é desconhecido; é usado um valor prudente.",
       "unknownProvider": "Este fornecedor ainda não é reconhecido; é usado um limite seguro.",
       "productSafety": "Um limite prudente da aplicação para este fornecedor de streaming.",
-      "managedCapability": "Configurado automaticamente para o OpenTypeless Cloud.",
+      "managedCapability": "Configurado automaticamente para o Next Borno Cloud.",
       "encoderFallback": "O codificador de áudio gerido não estava disponível; esta sessão usou o limite WAV local mais curto.",
       "managedFallback": "A capacidade Cloud não está disponível ou está desatualizada; é usado o limite seguro de 30 segundos."
     }
@@ -1286,7 +1286,7 @@
       "siliconflow": "SiliconFlow",
       "appleSpeech": "Apple Speech (local)",
       "customWhisper": "Whisper local / personalizado",
-      "cloud": "Nuvem do OpenTypeless"
+      "cloud": "Nuvem do Next Borno"
     },
     "llm": {
       "zhipu": "Zhipu",
@@ -1301,7 +1301,7 @@
       "claude": "Claude",
       "ollama": "Ollama (local)",
       "openrouter": "OpenRouter",
-      "cloud": "Nuvem do OpenTypeless"
+      "cloud": "Nuvem do Next Borno"
     }
   },
   "shell": {
@@ -1340,13 +1340,13 @@
     "speechEndpointDesc": "Endereço oficial somente leitura. Endereços auto-hospedados podem ser alterados.",
     "recommended": "Recomendado",
     "cloudTitle": "Dite sem chaves de API",
-    "cloudDescription": "Veja os planos do OpenTypeless Cloud e as cotas da conta.",
+    "cloudDescription": "Veja os planos do Next Borno Cloud e as cotas da conta.",
     "translationLanguageDesc": "O atalho de tradução traduz a fala para o idioma selecionado.",
     "sttPresetDesc": "Selecione a predefinição do seu serviço de voz auto-hospedado.",
     "sttModelDesc": "O modelo de voz do seu serviço auto-hospedado.",
     "aiModel": "Modelo de IA",
     "textProcessing": "Processamento de texto",
-    "description": "Escolha os serviços de reconhecimento de voz e polimento com IA usados pelo OpenTypeless: OpenTypeless Cloud ou sua própria chave.",
+    "description": "Escolha os serviços de reconhecimento de voz e polimento com IA usados pelo Next Borno: Next Borno Cloud ou sua própria chave.",
     "speechDescription": "Transforma sua voz em texto.",
     "polishDescription": "Limpa, formata e traduz a transcrição.",
     "providerDesc": "O serviço que transforma sua voz em texto.",
@@ -1374,7 +1374,7 @@
     "errorAlphanumeric": "O atalho não pode ter apenas letras e números",
     "errorTooMany": "O atalho deve ter 3 teclas ou menos",
     "errorPlatform": "Esta tecla não é compatível com este sistema operacional.",
-    "errorNativeCombination": "O OpenTypeless ainda não oferece suporte a esta combinação. Tente outro atalho.",
+    "errorNativeCombination": "O Next Borno ainda não oferece suporte a esta combinação. Tente outro atalho.",
     "errorReserved": "Este atalho é reservado ao sistema",
     "errorConsecutiveLetters": "Não é possível usar letras consecutivas",
     "errorConsecutiveNumbers": "Não é possível usar números consecutivos",
@@ -1426,7 +1426,7 @@
     "hideCapsuleDesc": "Mostra a barra flutuante só durante o ditado.",
     "tryAskDesc": "Abre Pergunte qualquer coisa sem usar o atalho.",
     "autoLearnDictionary": "Aprender palavras com minhas correções",
-    "autoLearnDictionaryDesc": "Se você corrigir um nome ou termo ditado logo após ser digitado, o OpenTypeless o adiciona ao seu dicionário. A caixa de texto é lida apenas neste dispositivo.",
+    "autoLearnDictionaryDesc": "Se você corrigir um nome ou termo ditado logo após ser digitado, o Next Borno o adiciona ao seu dicionário. A caixa de texto é lida apenas neste dispositivo.",
     "muteWindowsScope": "Silencia o dispositivo padrão após 0,5 segundos. Um novo dispositivo não será silenciado; apenas o original será restaurado.",
     "muteUnsupported": "Esta plataforma não suporta silenciar a reprodução.",
     "muteChecking": "Verificando suporte…",

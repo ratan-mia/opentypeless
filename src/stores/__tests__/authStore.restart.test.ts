@@ -36,7 +36,7 @@ describe('authStore restart recovery', () => {
     })
     const state = generateOAuthState()
     const pending = handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+      `nextborno://auth/callback?code=synthetic-code&state=${state}`,
     )
     await vi.waitFor(() => expect(rejectCommit).toBeTypeOf('function'))
     clearOAuthState(state)
@@ -283,7 +283,7 @@ describe('authStore restart recovery', () => {
     expect(useAuthStore.getState().subscriptionRefreshState).toBe('unavailable')
     expect(useAuthStore.getState().plan).toBe('free')
     expect(hasManagedCloudAccess(useAuthStore.getState())).toBe(false)
-    expect(localStorage.getItem('opentypeless.desktop-subscription.v1:user-1')).toBeNull()
+    expect(localStorage.getItem('nextborno.desktop-subscription.v1:user-1')).toBeNull()
     expect(invoke).not.toHaveBeenCalledWith('cache_managed_stt_capability', expect.anything())
     expect(warning).toHaveBeenCalledExactlyOnceWith('Failed to refresh subscription status')
 
@@ -349,7 +349,7 @@ describe('authStore restart recovery', () => {
         useAuthStore.getState().changePassword(null, 'synthetic-password'),
       ).rejects.toThrow('Invalid account security response')
       expect(vi.mocked(fetch).mock.calls.map(([input]) => String(input))).not.toContain(
-        `${API_BASE_URL}/api/opentypeless/auth/set-password`,
+        `${API_BASE_URL}/api/nextborno/auth/set-password`,
       )
     },
   )

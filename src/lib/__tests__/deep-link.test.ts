@@ -39,7 +39,7 @@ describe('deep-link OAuth callback', () => {
     await vi.waitFor(() => expect(mocks.deepLinkHandler).toBeTypeOf('function'))
     const state = module.generateOAuthState()
     const callback = mocks.deepLinkHandler!([
-      `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+      `nextborno://auth/callback?code=synthetic-code&state=${state}`,
     ])
     await vi.waitFor(() => expect(finishValidation).toBeTypeOf('function'))
     const signal = mocks.handleDeepLinkToken.mock.calls[0][2] as AbortSignal
@@ -53,7 +53,7 @@ describe('deep-link OAuth callback', () => {
   it('does not authenticate a shared callback after all owners are released', async () => {
     const module = await import('../deep-link')
     const state = module.generateOAuthState()
-    const callback = `opentypeless://auth/callback?code=synthetic-code&state=${state}`
+    const callback = `nextborno://auth/callback?code=synthetic-code&state=${state}`
     let finish!: (response: Response) => void
     mocks.fetch.mockReturnValueOnce(
       new Promise<Response>((resolve) => {
@@ -76,7 +76,7 @@ describe('deep-link OAuth callback', () => {
   it('lets a current listener complete a shared callback after the original owner is released', async () => {
     const module = await import('../deep-link')
     const state = module.generateOAuthState()
-    const callback = `opentypeless://auth/callback?code=synthetic-code&state=${state}`
+    const callback = `nextborno://auth/callback?code=synthetic-code&state=${state}`
     let finish!: (response: Response) => void
     mocks.fetch.mockReturnValueOnce(
       new Promise<Response>((resolve) => {
@@ -110,7 +110,7 @@ describe('deep-link OAuth callback', () => {
     const stop = module.initDeepLinkListener()
     await Promise.resolve()
     const callback = mocks.deepLinkHandler!
-    const pending = callback([`opentypeless://auth/callback?code=synthetic-code&state=${state}`])
+    const pending = callback([`nextborno://auth/callback?code=synthetic-code&state=${state}`])
     stop()
     finish(Response.json({ token: 'valid-token-12345' }))
     await pending
@@ -129,7 +129,7 @@ describe('deep-link OAuth callback', () => {
       }),
     )
     const pending = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+      `nextborno://auth/callback?code=synthetic-code&state=${state}`,
       () => active,
     )
     await vi.waitFor(() => expect(mocks.handleDeepLinkToken).toHaveBeenCalledOnce())
@@ -150,7 +150,7 @@ describe('deep-link OAuth callback', () => {
     )
     let completed = false
     const pending = module
-      .handleDeepLinkUrl(`opentypeless://auth/callback?code=synthetic-code&state=${state}`)
+      .handleDeepLinkUrl(`nextborno://auth/callback?code=synthetic-code&state=${state}`)
       .then((result) => {
         completed = true
         return result
@@ -183,7 +183,7 @@ describe('deep-link OAuth callback', () => {
     mocks.fetch.mockResolvedValueOnce(new Response(stream))
     let completed = false
     const pending = module
-      .handleDeepLinkUrl(`opentypeless://auth/callback?code=synthetic-code&state=${state}`)
+      .handleDeepLinkUrl(`nextborno://auth/callback?code=synthetic-code&state=${state}`)
       .then((result) => {
         completed = true
         return result
@@ -230,7 +230,7 @@ describe('deep-link OAuth callback', () => {
     try {
       expect(
         await module.handleDeepLinkUrl(
-          `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+          `nextborno://auth/callback?code=synthetic-code&state=${state}`,
         ),
       ).toBe(false)
       expect(cancel).toHaveBeenCalledOnce()
@@ -246,7 +246,7 @@ describe('deep-link OAuth callback', () => {
     const state = module.generateOAuthState()
     expect(
       await module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=${encodeURIComponent(code)}&state=${state}`,
+        `nextborno://auth/callback?code=${encodeURIComponent(code)}&state=${state}`,
       ),
     ).toBe(false)
     expect(mocks.fetch).not.toHaveBeenCalled()
@@ -262,7 +262,7 @@ describe('deep-link OAuth callback', () => {
       mocks.fetch.mockResolvedValueOnce(Response.json(body))
       expect(
         await module.handleDeepLinkUrl(
-          `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+          `nextborno://auth/callback?code=synthetic-code&state=${state}`,
         ),
       ).toBe(false)
       expect(mocks.handleDeepLinkToken).not.toHaveBeenCalled()
@@ -288,7 +288,7 @@ describe('deep-link OAuth callback', () => {
     mocks.fetch.mockResolvedValueOnce(new Response(stream))
     expect(
       await module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+        `nextborno://auth/callback?code=synthetic-code&state=${state}`,
       ),
     ).toBe(true)
     expect(mocks.handleDeepLinkToken).toHaveBeenCalledExactlyOnceWith(
@@ -312,7 +312,7 @@ describe('deep-link OAuth callback', () => {
     mocks.fetch.mockResolvedValueOnce(new Response(stream))
     expect(
       await module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+        `nextborno://auth/callback?code=synthetic-code&state=${state}`,
       ),
     ).toBe(false)
     expect(cancel).toHaveBeenCalledOnce()
@@ -328,7 +328,7 @@ describe('deep-link OAuth callback', () => {
     )
     expect(
       await module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+        `nextborno://auth/callback?code=synthetic-code&state=${state}`,
       ),
     ).toBe(false)
     expect(mocks.handleDeepLinkToken).not.toHaveBeenCalled()
@@ -353,12 +353,12 @@ describe('deep-link OAuth callback', () => {
           }),
       )
     const old = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=old-synthetic-code&state=${oldState}`,
+      `nextborno://auth/callback?code=old-synthetic-code&state=${oldState}`,
     )
     vi.mocked(crypto.randomUUID).mockReturnValueOnce('22222222-2222-4222-8222-222222222222')
     const newState = module.generateOAuthState()
     const current = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=new-synthetic-code&state=${newState}`,
+      `nextborno://auth/callback?code=new-synthetic-code&state=${newState}`,
     )
     try {
       expect(mocks.fetch.mock.calls[0][1].signal.aborted).toBe(true)
@@ -393,7 +393,7 @@ describe('deep-link OAuth callback', () => {
       else mocks.fetch.mockResolvedValueOnce(new Response(new ReadableStream<Uint8Array>()))
       let completed = false
       const pending = module
-        .handleDeepLinkUrl(`opentypeless://auth/callback?code=synthetic-code&state=${state}`)
+        .handleDeepLinkUrl(`nextborno://auth/callback?code=synthetic-code&state=${state}`)
         .then((result) => {
           completed = true
           return result
@@ -436,7 +436,7 @@ describe('deep-link OAuth callback', () => {
       }),
     )
     const pending = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+      `nextborno://auth/callback?code=synthetic-code&state=${state}`,
     )
     try {
       await vi.advanceTimersByTimeAsync(30_000)
@@ -471,7 +471,7 @@ describe('deep-link OAuth callback', () => {
     try {
       expect(
         await module.handleDeepLinkUrl(
-          `opentypeless://auth/callback?code=synthetic-code&state=${state}`,
+          `nextborno://auth/callback?code=synthetic-code&state=${state}`,
         ),
       ).toBe(false)
       expect(cancel).toHaveBeenCalledOnce()
@@ -495,7 +495,7 @@ describe('deep-link OAuth callback', () => {
       else mocks.fetch.mockResolvedValueOnce(new Response(new ReadableStream<Uint8Array>()))
       let completed = false
       const pending = module
-        .handleDeepLinkUrl(`opentypeless://auth/callback?code=synthetic-code&state=${state}`)
+        .handleDeepLinkUrl(`nextborno://auth/callback?code=synthetic-code&state=${state}`)
         .then((result) => {
           completed = true
           return result
@@ -531,7 +531,7 @@ describe('deep-link OAuth callback', () => {
     try {
       expect(
         await module.handleDeepLinkUrl(
-          'opentypeless://unknown/synthetic-private-token?email=private@example.test',
+          'nextborno://unknown/synthetic-private-token?email=private@example.test',
         ),
       ).toBe(false)
       expect(log).not.toHaveBeenCalled()
@@ -558,10 +558,10 @@ describe('deep-link OAuth callback', () => {
     const verifier = module.getPendingOAuthVerifier(state)
     const code = 'c'.repeat(43)
     expect(
-      await module.handleDeepLinkUrl(`opentypeless://auth/callback?code=${code}&state=${state}`),
+      await module.handleDeepLinkUrl(`nextborno://auth/callback?code=${code}&state=${state}`),
     ).toBe(true)
     const [url, init] = mocks.fetch.mock.calls[0]
-    expect(url).toBe('/__opentypeless_cloud/api/auth/desktop-handoff/exchange')
+    expect(url).toBe('/__nextborno_cloud/api/auth/desktop-handoff/exchange')
     expect(JSON.parse(init.body)).toEqual({ code, verifier })
     expect(mocks.handleDeepLinkToken).toHaveBeenCalledWith(
       'valid-token-12345',
@@ -589,7 +589,7 @@ describe('deep-link OAuth callback', () => {
   it('ignores checkout callbacks when there is no signed-in user', async () => {
     mocks.user = null
     const module = await import('../deep-link')
-    expect(await module.handleDeepLinkUrl('opentypeless://checkout/success')).toBe(false)
+    expect(await module.handleDeepLinkUrl('nextborno://checkout/success')).toBe(false)
     expect(mocks.refreshSubscription).not.toHaveBeenCalled()
     expect(window.location.hash).toBe('')
   })
@@ -603,7 +603,7 @@ describe('deep-link OAuth callback', () => {
         }),
     )
     const module = await import('../deep-link')
-    const pending = module.handleDeepLinkUrl('opentypeless://checkout/success')
+    const pending = module.handleDeepLinkUrl('nextborno://checkout/success')
     mocks.user = { id: 'new-synthetic-user' }
     finishRefresh?.()
     expect(await pending).toBe(false)
@@ -612,7 +612,7 @@ describe('deep-link OAuth callback', () => {
 
   it('navigates after checkout refresh for the unchanged signed-in user', async () => {
     const module = await import('../deep-link')
-    expect(await module.handleDeepLinkUrl('opentypeless://checkout/success')).toBe(true)
+    expect(await module.handleDeepLinkUrl('nextborno://checkout/success')).toBe(true)
     expect(mocks.refreshSubscription).toHaveBeenCalledOnce()
     expect(window.location.hash).toBe('#/upgrade')
   })
@@ -625,7 +625,7 @@ describe('deep-link OAuth callback', () => {
     const secondModule = await import('../deep-link')
     await secondModule.initDeepLinkListener()
     await mocks.deepLinkHandler?.([
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
     ])
 
     expect(mocks.handleDeepLinkToken).not.toHaveBeenCalled()
@@ -648,7 +648,7 @@ describe('deep-link OAuth callback', () => {
     const state = module.generateOAuthState()
 
     const handled = await module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
     )
 
     expect(handled).toBe(true)
@@ -665,7 +665,7 @@ describe('deep-link OAuth callback', () => {
     const state = module.generateOAuthState()
     mocks.handleDeepLinkToken.mockRejectedValueOnce(new Error('Invalid session'))
     const handled = await module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
     )
     expect(handled).toBe(false)
     expect(window.location.hash).toBe('')
@@ -684,7 +684,7 @@ describe('deep-link OAuth callback', () => {
       )
       const state = module.generateOAuthState()
       const pending = module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+        `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
       )
       await vi.waitFor(() => expect(mocks.handleDeepLinkToken).toHaveBeenCalledOnce())
       module.clearOAuthState(scoped ? state : undefined)
@@ -715,7 +715,7 @@ describe('deep-link OAuth callback', () => {
       )
       const oldState = module.generateOAuthState()
       const pending = module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
+        `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
       )
       await vi.waitFor(() => expect(mocks.handleDeepLinkToken).toHaveBeenCalledOnce())
       const newState = module.generateOAuthState()
@@ -730,7 +730,7 @@ describe('deep-link OAuth callback', () => {
       mocks.fetch.mockResolvedValueOnce(Response.json({ token: 'valid-new-token-12345' }))
       await expect(
         module.handleDeepLinkUrl(
-          `opentypeless://auth/callback?code=${'d'.repeat(43)}&state=${newState}`,
+          `nextborno://auth/callback?code=${'d'.repeat(43)}&state=${newState}`,
         ),
       ).resolves.toBe(true)
       expect(mocks.handleDeepLinkToken).toHaveBeenCalledTimes(2)
@@ -750,7 +750,7 @@ describe('deep-link OAuth callback', () => {
     const oldState = module.generateOAuthState()
     const oldVerifier = module.getPendingOAuthVerifier(oldState)
     const pending = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
     )
     const newState = module.generateOAuthState()
     expect(newState).toBe(oldState)
@@ -780,7 +780,7 @@ describe('deep-link OAuth callback', () => {
     vi.useFakeTimers()
     const state = module.generateOAuthState(1_000)
     const pending = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
     )
     await started
     window.location.hash = '#/history'
@@ -804,7 +804,7 @@ describe('deep-link OAuth callback', () => {
     )
     const oldState = module.generateOAuthState()
     const oldPending = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
     )
     await vi.waitFor(() => expect(mocks.handleDeepLinkToken).toHaveBeenCalledOnce())
     const newState = module.generateOAuthState()
@@ -814,7 +814,7 @@ describe('deep-link OAuth callback', () => {
           finishExchange = resolve
         }),
     )
-    const newCallback = `opentypeless://auth/callback?code=${'d'.repeat(43)}&state=${newState}`
+    const newCallback = `nextborno://auth/callback?code=${'d'.repeat(43)}&state=${newState}`
     const newPending = module.handleDeepLinkUrl(newCallback)
     finishValidation()
     await expect(oldPending).resolves.toBe(false)
@@ -849,7 +849,7 @@ describe('deep-link OAuth callback', () => {
     const state = module.generateOAuthState()
 
     const handled = await module.handleDeepLinkUrl(
-      `opentypeless:/auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+      `nextborno:/auth/callback?code=${'c'.repeat(43)}&state=${state}`,
     )
 
     expect(handled).toBe(true)
@@ -870,7 +870,7 @@ describe('deep-link OAuth callback', () => {
       const module = await import('../deep-link')
       const state = module.generateOAuthState()
       const code = 'c'.repeat(43)
-      const callback = `opentypeless://${authority}/callback?code=${code}&state=${state}${extra}`
+      const callback = `nextborno://${authority}/callback?code=${code}&state=${state}${extra}`
 
       await expect(module.handleDeepLinkUrl(callback)).resolves.toBe(false)
       expect(mocks.fetch).not.toHaveBeenCalled()
@@ -884,7 +884,7 @@ describe('deep-link OAuth callback', () => {
     const state = module.generateOAuthState()
 
     const handled = await module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?token=stolen-session-token&state=${state}`,
+      `nextborno://auth/callback?token=stolen-session-token&state=${state}`,
     )
 
     expect(handled).toBe(false)
@@ -895,7 +895,7 @@ describe('deep-link OAuth callback', () => {
   it('keeps the local verifier private and sends it only to the HTTPS exchange', async () => {
     const module = await import('../deep-link')
     const state = module.generateOAuthState()
-    const url = `opentypeless://auth/callback?code=${'d'.repeat(43)}&state=${state}`
+    const url = `nextborno://auth/callback?code=${'d'.repeat(43)}&state=${state}`
 
     await module.handleDeepLinkUrl(url)
 
@@ -916,14 +916,14 @@ describe('deep-link OAuth callback', () => {
 
     await expect(
       module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
+        `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
       ),
     ).resolves.toBe(false)
     expect(mocks.fetch).not.toHaveBeenCalled()
     expect(module.getPendingOAuthVerifier(newState)).toBe(verifier)
     await expect(
       module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=${'d'.repeat(43)}&state=${newState}`,
+        `nextborno://auth/callback?code=${'d'.repeat(43)}&state=${newState}`,
       ),
     ).resolves.toBe(true)
     expect(mocks.handleDeepLinkToken).toHaveBeenCalledOnce()
@@ -940,7 +940,7 @@ describe('deep-link OAuth callback', () => {
     const module = await import('../deep-link')
     const oldState = module.generateOAuthState()
     const pending = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${oldState}`,
     )
     module.clearOAuthState()
     vi.mocked(crypto.randomUUID).mockReturnValueOnce('22222222-2222-4222-8222-222222222222')
@@ -964,7 +964,7 @@ describe('deep-link OAuth callback', () => {
     )
     const module = await import('../deep-link')
     const state = module.generateOAuthState()
-    const callback = `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`
+    const callback = `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`
     const first = module.handleDeepLinkUrl(callback)
     const second = module.handleDeepLinkUrl(callback)
     finish(Response.json({ token: 'valid-token-12345' }))
@@ -977,7 +977,7 @@ describe('deep-link OAuth callback', () => {
   it('rejects a successful callback replay without another exchange or navigation', async () => {
     const module = await import('../deep-link')
     const state = module.generateOAuthState()
-    const callback = `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`
+    const callback = `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`
     await expect(module.handleDeepLinkUrl(callback)).resolves.toBe(true)
     expect(module.getPendingOAuthVerifier(state)).toBeNull()
     window.location.hash = '#/history'
@@ -996,9 +996,7 @@ describe('deep-link OAuth callback', () => {
       await vi.advanceTimersByTimeAsync(1_000)
       expect(module.getPendingOAuthVerifier(state)).toBeNull()
       await expect(
-        module.handleDeepLinkUrl(
-          `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
-        ),
+        module.handleDeepLinkUrl(`nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`),
       ).resolves.toBe(false)
       expect(mocks.fetch).not.toHaveBeenCalled()
       expect(mocks.handleDeepLinkToken).not.toHaveBeenCalled()
@@ -1022,7 +1020,7 @@ describe('deep-link OAuth callback', () => {
     try {
       const state = module.generateOAuthState(1_000)
       const pending = module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+        `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
       )
       expect(mocks.fetch).toHaveBeenCalledOnce()
       await vi.advanceTimersByTimeAsync(1_000)
@@ -1048,12 +1046,10 @@ describe('deep-link OAuth callback', () => {
     const module = await import('../deep-link')
     const state = module.generateOAuthState()
     const pending = module.handleDeepLinkUrl(
-      `opentypeless://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
+      `nextborno://auth/callback?code=${'c'.repeat(43)}&state=${state}`,
     )
     await expect(
-      module.handleDeepLinkUrl(
-        `opentypeless://auth/callback?code=${'d'.repeat(43)}&state=${state}`,
-      ),
+      module.handleDeepLinkUrl(`nextborno://auth/callback?code=${'d'.repeat(43)}&state=${state}`),
     ).resolves.toBe(false)
     expect(mocks.fetch).toHaveBeenCalledOnce()
     finish(Response.json({ token: 'valid-token-12345' }))

@@ -14,9 +14,9 @@ export const UI_LANGUAGES = [
   { value: 'it', label: 'Italiano' },
 ] as const
 
-export const APP_NAME = 'OpenTypeless'
+export const APP_NAME = 'Next Borno'
 export const APP_VERSION = import.meta.env.VITE_APP_VERSION ?? `v${packageVersion}`
-export const CLIENT_VERSION_HEADER = 'X-OpenTypeless-Version'
+export const CLIENT_VERSION_HEADER = 'X-NextBorno-Version'
 export const APP_VERSION_HEADER_VALUE = APP_VERSION.replace(/^v/i, '')
 export const APP_REPO_URL = 'https://github.com/tover0314-w/opentypeless'
 export const APP_LICENSE_URL = 'https://github.com/tover0314-w/opentypeless/blob/main/LICENSE'
@@ -142,6 +142,7 @@ export const ONBOARDING_STT_PROVIDERS = STT_PROVIDERS.filter(
 )
 
 export const LLM_PROVIDERS: { value: string; labelKey: string }[] = [
+  { value: 'openrouter', labelKey: 'providers.llm.openrouter' },
   { value: 'zhipu', labelKey: 'providers.llm.zhipu' },
   { value: 'deepseek', labelKey: 'providers.llm.deepseek' },
   { value: 'siliconflow', labelKey: 'providers.llm.siliconflow' },
@@ -153,7 +154,6 @@ export const LLM_PROVIDERS: { value: string; labelKey: string }[] = [
   { value: 'groq', labelKey: 'providers.llm.groq' },
   { value: 'claude', labelKey: 'providers.llm.claude' },
   { value: 'ollama', labelKey: 'providers.llm.ollama' },
-  { value: 'openrouter', labelKey: 'providers.llm.openrouter' },
   { value: 'cloud', labelKey: 'providers.llm.cloud' },
 ] as const
 
@@ -179,7 +179,7 @@ export const LLM_DEFAULT_CONFIG: Record<string, { baseUrl: string; model: string
   groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
   claude: { baseUrl: 'https://api.anthropic.com/v1', model: 'claude-sonnet-4-0' },
   ollama: { baseUrl: 'http://localhost:11434/v1', model: 'llama3.2' },
-  openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini' },
+  openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'google/gemini-2.5-flash' },
   cloud: { baseUrl: `${API_BASE_URL}/api/proxy`, model: 'default' },
 }
 

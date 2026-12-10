@@ -1,10 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { invoke } from '@tauri-apps/api/core'
-import {
-  authClient,
-  requestOpenTypelessPasswordReset,
-  setOpenTypelessPassword,
-} from '../auth-client'
+import { authClient, requestNextBornoPasswordReset, setNextBornoPassword } from '../auth-client'
 import { resetCloudSessionCoordinatorForTests } from '../cloud-session'
 import { API_BASE_URL, APP_VERSION_HEADER_VALUE, CLIENT_VERSION_HEADER } from '../constants'
 
@@ -28,7 +24,7 @@ describe('auth client cloud session transport', () => {
   })
 
   it('adds the system-vault-backed bearer without persisting it in localStorage', async () => {
-    await requestOpenTypelessPasswordReset('person@example.com', 'en')
+    await requestNextBornoPasswordReset('person@example.com', 'en')
 
     const [, init] = vi.mocked(fetch).mock.calls[0]!
     const headers = new Headers(init?.headers)
@@ -184,7 +180,7 @@ describe('auth client cloud session transport', () => {
     )
     vi.mocked(fetch).mockResolvedValueOnce(new Response(new ReadableStream<Uint8Array>({ cancel })))
     try {
-      await expect(setOpenTypelessPassword('synthetic-password')).resolves.toBeUndefined()
+      await expect(setNextBornoPassword('synthetic-password')).resolves.toBeUndefined()
       expect(cancel).toHaveBeenCalledOnce()
     } finally {
       finishCancellation?.()
@@ -204,8 +200,8 @@ describe('auth client cloud session transport', () => {
       )
       const pending = (
         action === 'reset'
-          ? requestOpenTypelessPasswordReset('person@example.test', 'en')
-          : setOpenTypelessPassword('synthetic-password')
+          ? requestNextBornoPasswordReset('person@example.test', 'en')
+          : setNextBornoPassword('synthetic-password')
       ).catch((error: unknown) => error)
       try {
         await vi.advanceTimersByTimeAsync(30_000)
@@ -236,8 +232,8 @@ describe('auth client cloud session transport', () => {
       let completed = false
       const pending = (
         action === 'reset'
-          ? requestOpenTypelessPasswordReset('person@example.test', 'en')
-          : setOpenTypelessPassword('synthetic-password')
+          ? requestNextBornoPasswordReset('person@example.test', 'en')
+          : setNextBornoPassword('synthetic-password')
       )
         .catch((error: unknown) => error)
         .finally(() => {
@@ -272,7 +268,7 @@ describe('auth client cloud session transport', () => {
           finish = resolve
         }),
     )
-    const pending = setOpenTypelessPassword('synthetic-password').catch((error: unknown) => error)
+    const pending = setNextBornoPassword('synthetic-password').catch((error: unknown) => error)
     try {
       await vi.advanceTimersByTimeAsync(30_000)
       expect(await pending).toMatchObject({ message: 'Authentication request timed out' })
@@ -294,7 +290,7 @@ describe('auth client cloud session transport', () => {
       vi.mocked(fetch).mockResolvedValueOnce(
         Response.json({ error: { message } }, { status: 400, statusText: 'Bad Request' }),
       )
-      await expect(requestOpenTypelessPasswordReset('person@example.com', 'en')).rejects.toThrow(
+      await expect(requestNextBornoPasswordReset('person@example.com', 'en')).rejects.toThrow(
         'Bad Request',
       )
     },
@@ -304,7 +300,7 @@ describe('auth client cloud session transport', () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       Response.json({ error: { message: 'Synthetic request rejected' } }, { status: 400 }),
     )
-    await expect(requestOpenTypelessPasswordReset('person@example.com', 'en')).rejects.toThrow(
+    await expect(requestNextBornoPasswordReset('person@example.com', 'en')).rejects.toThrow(
       'Synthetic request rejected',
     )
   })
@@ -313,13 +309,13 @@ describe('auth client cloud session transport', () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       Response.json({ error: 's'.repeat(64 * 1024) }, { status: 400, statusText: 'Bad Request' }),
     )
-    await expect(setOpenTypelessPassword('synthetic-password')).rejects.toThrow('Bad Request')
+    await expect(setNextBornoPassword('synthetic-password')).rejects.toThrow('Bad Request')
   })
 
   it('accepts an error body exactly at the byte limit', async () => {
     const error = 's'.repeat(64 * 1024 - new TextEncoder().encode('{"error":""}').byteLength)
     vi.mocked(fetch).mockResolvedValueOnce(Response.json({ error }, { status: 400 }))
-    const result = await setOpenTypelessPassword('synthetic-password').catch(
+    const result = await setNextBornoPassword('synthetic-password').catch(
       (failure: unknown) => failure,
     )
     expect(result).toBeInstanceOf(Error)
@@ -330,7 +326,7 @@ describe('auth client cloud session transport', () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       Response.json({ error: '字'.repeat(22000) }, { status: 400, statusText: 'Bad Request' }),
     )
-    await expect(setOpenTypelessPassword('synthetic-password')).rejects.toThrow('Bad Request')
+    await expect(setNextBornoPassword('synthetic-password')).rejects.toThrow('Bad Request')
   })
 
   it('cancels a streamed error body once it exceeds the byte limit', async () => {
@@ -344,7 +340,7 @@ describe('auth client cloud session transport', () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       new Response(stream, { status: 400, statusText: 'Bad Request' }),
     )
-    await expect(setOpenTypelessPassword('synthetic-password')).rejects.toThrow('Bad Request')
+    await expect(setNextBornoPassword('synthetic-password')).rejects.toThrow('Bad Request')
     expect(cancel).toHaveBeenCalledOnce()
   })
 
@@ -366,7 +362,7 @@ describe('auth client cloud session transport', () => {
       new Response(stream, { status: 400, statusText: 'Bad Request' }),
     )
     let completed = false
-    const pending = setOpenTypelessPassword('synthetic-password').catch(() => {
+    const pending = setNextBornoPassword('synthetic-password').catch(() => {
       completed = true
     })
     try {
@@ -393,7 +389,7 @@ describe('auth client cloud session transport', () => {
       new Response(stream, { status: 503, statusText: 'Service Unavailable' }),
     )
     let message: string | null = null
-    const pending = setOpenTypelessPassword('synthetic-password').catch((error: Error) => {
+    const pending = setNextBornoPassword('synthetic-password').catch((error: Error) => {
       message = error.message
     })
     try {
@@ -424,7 +420,7 @@ describe('auth client cloud session transport', () => {
       new Response(stream, { status: 503, statusText: 'Service Unavailable' }),
     )
     let message: string | null = null
-    const pending = setOpenTypelessPassword('synthetic-password').catch((error: Error) => {
+    const pending = setNextBornoPassword('synthetic-password').catch((error: Error) => {
       message = error.message
     })
     try {
@@ -450,7 +446,7 @@ describe('auth client cloud session transport', () => {
       vi.mocked(fetch).mockResolvedValueOnce(
         Response.json({ error: 'Synthetic request rejected' }, { status: 400 }),
       )
-      await expect(setOpenTypelessPassword('synthetic-password')).rejects.toThrow(
+      await expect(setNextBornoPassword('synthetic-password')).rejects.toThrow(
         'Synthetic request rejected',
       )
       expect(vi.getTimerCount()).toBe(0)
@@ -461,9 +457,9 @@ describe('auth client cloud session transport', () => {
   })
 
   it('sends password setup through the authenticated custom endpoint', async () => {
-    await setOpenTypelessPassword('synthetic-password')
+    await setNextBornoPassword('synthetic-password')
     const [url, init] = vi.mocked(fetch).mock.calls[0]!
-    expect(String(url)).toBe(`${API_BASE_URL}/api/opentypeless/auth/set-password`)
+    expect(String(url)).toBe(`${API_BASE_URL}/api/nextborno/auth/set-password`)
     expect(init?.method).toBe('POST')
     expect(init?.credentials).toBe('include')
     expect(JSON.parse(String(init?.body))).toEqual({ newPassword: 'synthetic-password' })
@@ -482,7 +478,7 @@ describe('auth client cloud session transport', () => {
           { status: 400, statusText: source === 'statusText' ? message : 'Bad Request' },
         ),
       )
-      await expect(setOpenTypelessPassword(password)).rejects.toThrow(
+      await expect(setNextBornoPassword(password)).rejects.toThrow(
         'Rejected [redacted]; repeated [redacted]',
       )
     },
@@ -491,15 +487,13 @@ describe('auth client cloud session transport', () => {
   it('removes the submitted password from a transport rejection', async () => {
     const password = 'synthetic+$私密-password'
     vi.mocked(fetch).mockRejectedValueOnce(new Error(`Network failure for ${password}`))
-    await expect(setOpenTypelessPassword(password)).rejects.toThrow(
-      'Network failure for [redacted]',
-    )
+    await expect(setNextBornoPassword(password)).rejects.toThrow('Network failure for [redacted]')
   })
 
   it('preserves transport rejection identity for password reset', async () => {
     const failure = new Error('Synthetic network unavailable')
     vi.mocked(fetch).mockRejectedValueOnce(failure)
-    await expect(requestOpenTypelessPasswordReset('person@example.com', 'en')).rejects.toBe(failure)
+    await expect(requestNextBornoPasswordReset('person@example.com', 'en')).rejects.toBe(failure)
   })
 
   it.each([
@@ -510,21 +504,19 @@ describe('auth client cloud session transport', () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       Response.json({ error }, { status: 400, statusText: 'Bad Request' }),
     )
-    await expect(setOpenTypelessPassword('synthetic-password')).rejects.toThrow(expected)
+    await expect(setNextBornoPassword('synthetic-password')).rejects.toThrow(expected)
   })
 
   it('uses the HTTP fallback when a password setup response is not JSON', async () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       new Response('not-json', { status: 503, statusText: 'Service Unavailable' }),
     )
-    await expect(setOpenTypelessPassword('synthetic-password')).rejects.toThrow(
-      'Service Unavailable',
-    )
+    await expect(setNextBornoPassword('synthetic-password')).rejects.toThrow('Service Unavailable')
   })
 
   it('uses the generic fallback when the error and HTTP status text are empty', async () => {
     vi.mocked(fetch).mockResolvedValueOnce(Response.json({ error: '' }, { status: 400 }))
-    await expect(setOpenTypelessPassword('synthetic-password')).rejects.toThrow(
+    await expect(setNextBornoPassword('synthetic-password')).rejects.toThrow(
       'Authentication request failed',
     )
   })
@@ -535,8 +527,8 @@ describe('auth client cloud session transport', () => {
     { error: '   ', statusText: '   ', expected: 'Authentication request failed' },
   ])('uses a visible fallback for blank error text: $expected', async (scenario) => {
     for (const request of [
-      () => requestOpenTypelessPasswordReset('person@example.com', 'en'),
-      () => setOpenTypelessPassword('synthetic-password'),
+      () => requestNextBornoPasswordReset('person@example.com', 'en'),
+      () => setNextBornoPassword('synthetic-password'),
     ]) {
       vi.mocked(fetch).mockResolvedValueOnce(
         Response.json({ error: scenario.error }, { status: 400, statusText: scenario.statusText }),
@@ -546,8 +538,8 @@ describe('auth client cloud session transport', () => {
   })
 
   it('reuses one restored token without reading the vault on every request', async () => {
-    await requestOpenTypelessPasswordReset('person@example.com', 'en')
-    await requestOpenTypelessPasswordReset('person@example.com', 'en')
+    await requestNextBornoPasswordReset('person@example.com', 'en')
+    await requestNextBornoPasswordReset('person@example.com', 'en')
 
     expect(invoke).toHaveBeenCalledTimes(1)
     expect(invoke).toHaveBeenCalledWith('get_session_token')

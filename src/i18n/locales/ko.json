@@ -13,7 +13,7 @@
     "complete": "완료"
   },
   "app": {
-    "name": "OpenTypeless",
+    "name": "Next Borno",
     "tagline": "AI 음성 입력"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "output_wayland_clipboard_copy_only": "클립보드에 복사했습니다. Wayland에서는 직접 붙여넣으세요."
   },
   "cloudRecovery": {
-    "title": "OpenTypeless Cloud를 일시적으로 사용할 수 없습니다",
+    "title": "Next Borno Cloud를 일시적으로 사용할 수 없습니다",
     "sttBody": "클라우드 음성 인식을 사용할 수 없습니다. 오디오는 재전송하지 않았습니다.",
     "llmBody": "AI 다듬기를 사용할 수 없습니다. 원문은 유지됩니다.",
     "tryAgain": "다시 시도",
@@ -196,9 +196,9 @@
         "activity": "내 활동"
       },
       "previewTitle": {
-        "insights": "나의 OpenTypeless 인사이트",
-        "highlights": "나의 OpenTypeless 하이라이트",
-        "activity": "나의 OpenTypeless 활동"
+        "insights": "나의 Next Borno 인사이트",
+        "highlights": "나의 Next Borno 하이라이트",
+        "activity": "나의 Next Borno 활동"
       },
       "copyImage": "이미지 복사",
       "downloadImage": "이미지 다운로드",
@@ -206,7 +206,7 @@
       "shareXPress": "",
       "shareXPaste": "를 눌러 게시물에 이미지 붙여넣기",
       "more": "더 많은 공유 옵션",
-      "socialText": "나의 OpenTypeless 인사이트입니다.",
+      "socialText": "나의 Next Borno 인사이트입니다.",
       "dayUnit_one": "일",
       "dayUnit_other": "일",
       "dayUnit_few": "일",
@@ -270,11 +270,11 @@
     },
     "steps": {
       "welcome": "환영합니다",
-      "welcomeSub": "몇 단계만으로 OpenTypeless를 설정하세요",
+      "welcomeSub": "몇 단계만으로 Next Borno를 설정하세요",
       "signIn": "로그인",
       "signInSub": "계정을 연결하여 시작하세요",
       "chooseMode": "모드 선택",
-      "chooseModeSub": "OpenTypeless 사용 방식을 선택하세요",
+      "chooseModeSub": "Next Borno 사용 방식을 선택하세요",
       "speechRecognition": "음성 인식",
       "speechRecognitionSub": "STT 서비스를 설정하세요",
       "aiPolish": "AI 다듬기",
@@ -339,7 +339,7 @@
       "appWritingModesSub": "Scenes에서 이메일, 채팅, 문서 등 기본 글쓰기 방식을 편집하세요."
     },
     "permissions": {
-      "subtitle": "OpenTypeless는 기능에 필요할 때만 접근 권한을 요청합니다.",
+      "subtitle": "Next Borno는 기능에 필요할 때만 접근 권한을 요청합니다.",
       "microphone": "마이크",
       "microphoneDesc": "음성을 녹음합니다.",
       "textOutput": "텍스트 출력",
@@ -579,7 +579,7 @@
     "test": "테스트",
     "connectionSuccess": "연결에 성공했습니다",
     "connectionFailed": "연결에 실패했습니다",
-    "storedLocally": "기기에 로컬로 저장됩니다. OpenTypeless 서버로 전송되지 않습니다.",
+    "storedLocally": "기기에 로컬로 저장됩니다. Next Borno 서버로 전송되지 않습니다.",
     "credentialSaveFailed": "API 키를 OS 자격 증명 저장소에 저장하지 못했습니다. {{details}}",
     "sttLanguage": "언어",
     "model": "모델",
@@ -762,11 +762,11 @@
     "search": "검색",
     "clearSearch": "검색 지우기",
     "emptyTitle": "아직 단어가 없습니다",
-    "emptyAll": "OpenTypeless는 편집 내용에서 자동으로 학습하거나 직접 추가한 고유한 이름과 단어를 기억합니다.",
-    "emptyAuto": "OpenTypeless는 편집 내용에서 고유한 이름과 단어를 자동으로 학습해 개인 사전에 추가합니다.",
+    "emptyAll": "Next Borno는 편집 내용에서 자동으로 학습하거나 직접 추가한 고유한 이름과 단어를 기억합니다.",
+    "emptyAuto": "Next Borno는 편집 내용에서 고유한 이름과 단어를 자동으로 학습해 개인 사전에 추가합니다.",
     "emptyManual": "고유한 이름과 단어를 개인 사전에 직접 추가할 수 있습니다.",
     "noResults": "검색과 일치하는 단어가 없습니다.",
-    "tooltipAuto": "OpenTypeless가 자동 추가함",
+    "tooltipAuto": "Next Borno가 자동 추가함",
     "tooltipManual": "직접 추가함",
     "moreActions": "편집 및 삭제",
     "edit": "편집",
@@ -788,7 +788,7 @@
     "deleteDescription": "“{{term}}”이(가) 영구적으로 삭제되며 되돌릴 수 없습니다.",
     "deleteSuccess": "“{{term}}” 삭제됨",
     "importCsv": "CSV 가져오기",
-    "importCsvTooltip": "한 줄에 단어 하나씩 있는 1열 CSV 파일을 사용하세요. TXT와 OpenTypeless JSON/CSV 내보내기 파일도 지원합니다.",
+    "importCsvTooltip": "한 줄에 단어 하나씩 있는 1열 CSV 파일을 사용하세요. TXT와 Next Borno JSON/CSV 내보내기 파일도 지원합니다.",
     "importWordCount": "{{fileName}}에서 유효한 단어 {{count}}개를 찾았습니다",
     "importSkipped": "중복 {{duplicates}}개와 잘못된 행 {{invalid}}개를 건너뛰었습니다.",
     "importEmpty": "{{fileName}}에서 유효한 단어를 찾지 못했습니다",
@@ -981,8 +981,8 @@
       "dismissed": "받아쓰기가 취소되었습니다.",
       "dismissedTooltip": "이 받아쓰기는 취소되었습니다. 복구하려면 다시 시도를 클릭하세요.",
       "silent": "오디오에 소리가 없습니다.",
-      "silentTooltip": "OpenTypeless가 받아쓰기에서 단어를 감지하지 못해 이 기록이 비어 있습니다.",
-      "interrupted": "받아쓰기가 중단되었습니다. 하지만 OpenTypeless가 다시 시도할 수 있습니다.",
+      "silentTooltip": "Next Borno가 받아쓰기에서 단어를 감지하지 못해 이 기록이 비어 있습니다.",
+      "interrupted": "받아쓰기가 중단되었습니다. 하지만 Next Borno가 다시 시도할 수 있습니다.",
       "retry": "다시 시도",
       "copyTranscript": "기록 복사",
       "downloadAudio": "오디오 다운로드",
@@ -1085,7 +1085,7 @@
     }
   },
   "account": {
-    "networkError": "OpenTypeless 클라우드에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.",
+    "networkError": "Next Borno 클라우드에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.",
     "verifyEmailDesc": "이메일로 인증 링크를 보냈습니다. 링크를 열어 인증한 뒤 돌아와 로그인하세요.",
     "license": "라이선스",
     "lifetime": "평생",
@@ -1269,7 +1269,7 @@
       "unknownUpstream": "사용자 지정 서버의 제한을 알 수 없어 안전한 기본값을 사용합니다.",
       "unknownProvider": "아직 인식되지 않은 제공자이므로 안전한 제한을 사용합니다.",
       "productSafety": "스트리밍 제공자를 위한 보수적인 앱 제한입니다.",
-      "managedCapability": "OpenTypeless Cloud에 맞게 자동으로 설정되었습니다.",
+      "managedCapability": "Next Borno Cloud에 맞게 자동으로 설정되었습니다.",
       "encoderFallback": "관리형 오디오 인코더를 사용할 수 없어 이 세션에는 더 짧은 로컬 WAV 안전 제한을 사용했습니다.",
       "managedFallback": "클라우드 기능 정보가 없거나 오래되어 안전한 30초 제한을 사용합니다."
     }
@@ -1286,7 +1286,7 @@
       "siliconflow": "SiliconFlow",
       "appleSpeech": "Apple Speech(로컬)",
       "customWhisper": "로컬 / 사용자 지정 Whisper",
-      "cloud": "OpenTypeless 클라우드"
+      "cloud": "Next Borno 클라우드"
     },
     "llm": {
       "zhipu": "Zhipu",
@@ -1301,7 +1301,7 @@
       "claude": "Claude",
       "ollama": "Ollama (로컬)",
       "openrouter": "OpenRouter",
-      "cloud": "OpenTypeless 클라우드"
+      "cloud": "Next Borno 클라우드"
     }
   },
   "shell": {
@@ -1340,13 +1340,13 @@
     "speechEndpointDesc": "공식 API 주소는 읽기 전용입니다. 자체 호스팅 주소는 연결 설정에서 변경할 수 있습니다.",
     "recommended": "추천",
     "cloudTitle": "API 키 없이 바로 말하세요",
-    "cloudDescription": "OpenTypeless Cloud 요금제와 계정 사용량을 확인하세요.",
+    "cloudDescription": "Next Borno Cloud 요금제와 계정 사용량을 확인하세요.",
     "translationLanguageDesc": "번역 단축키를 사용하면 음성을 선택한 언어로 번역합니다.",
     "sttPresetDesc": "자체 호스팅 음성 서비스에 맞는 프리셋을 선택합니다.",
     "sttModelDesc": "자체 호스팅 서비스에서 제공하는 음성 인식 모델입니다.",
     "aiModel": "AI 모델",
     "textProcessing": "텍스트 처리",
-    "description": "OpenTypeless가 사용할 음성 인식과 AI 다듬기 서비스를 선택하세요. OpenTypeless 클라우드나 직접 발급한 키를 쓸 수 있어요.",
+    "description": "Next Borno가 사용할 음성 인식과 AI 다듬기 서비스를 선택하세요. Next Borno 클라우드나 직접 발급한 키를 쓸 수 있어요.",
     "speechDescription": "목소리를 텍스트로 바꿔요.",
     "polishDescription": "받아쓴 내용을 다듬고, 정리하고, 번역해요.",
     "providerDesc": "음성을 텍스트로 바꾸는 서비스입니다.",
@@ -1374,7 +1374,7 @@
     "errorAlphanumeric": "영문자와 숫자만으로는 단축키를 만들 수 없습니다",
     "errorTooMany": "단축키는 3개 이하의 키로 구성해야 합니다",
     "errorPlatform": "이 키는 현재 운영 체제에서 지원되지 않습니다.",
-    "errorNativeCombination": "OpenTypeless는 아직 이 조합을 지원하지 않습니다. 다른 단축키를 사용해 주세요.",
+    "errorNativeCombination": "Next Borno는 아직 이 조합을 지원하지 않습니다. 다른 단축키를 사용해 주세요.",
     "errorReserved": "시스템에서 예약한 단축키입니다",
     "errorConsecutiveLetters": "연속된 문자는 사용할 수 없습니다",
     "errorConsecutiveNumbers": "연속된 숫자는 사용할 수 없습니다",
@@ -1426,7 +1426,7 @@
     "hideCapsuleDesc": "받아쓰기 중에만 플로팅 막대를 표시합니다.",
     "tryAskDesc": "단축키 없이 무엇이든 물어보기를 엽니다.",
     "autoLearnDictionary": "편집에서 단어 학습",
-    "autoLearnDictionaryDesc": "받아쓴 이름이나 용어를 입력 직후 수정하면 OpenTypeless가 사전에 추가합니다. 입력란 내용은 이 기기에서만 읽습니다.",
+    "autoLearnDictionaryDesc": "받아쓴 이름이나 용어를 입력 직후 수정하면 Next Borno가 사전에 추가합니다. 입력란 내용은 이 기기에서만 읽습니다.",
     "muteWindowsScope": "0.5초 후 기본 재생 장치를 음소거합니다. 녹음 중 새 장치로 바꾸면 새 장치는 음소거하지 않고 원래 장치만 복원합니다.",
     "muteUnsupported": "이 플랫폼은 재생 음소거를 지원하지 않습니다.",
     "muteChecking": "음소거 지원 확인 중…",

@@ -3296,7 +3296,7 @@ mod tests {
     #[test]
     fn saved_answer_ipc_reads_sources_only_for_the_matching_history_record() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-source-ipc-{}.sqlite",
+            "nextborno-saved-source-ipc-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = storage::HistoryStore::new(path.clone()).unwrap();
@@ -3377,7 +3377,7 @@ mod tests {
     #[tokio::test(flavor = "current_thread")]
     async fn late_saved_answer_does_not_replace_a_newer_opened_answer() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-answer-order-{}.sqlite",
+            "nextborno-saved-answer-order-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let app = tauri::test::mock_builder()
@@ -3437,7 +3437,7 @@ mod tests {
     #[tokio::test(flavor = "current_thread")]
     async fn saved_answer_navigation_during_database_wait_prevents_publication() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-answer-navigation-{}.sqlite",
+            "nextborno-saved-answer-navigation-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let state = AskDictationState::default();
@@ -3496,7 +3496,7 @@ mod tests {
     #[tokio::test(flavor = "current_thread")]
     async fn saved_answer_database_wait_leaves_async_release_responsive() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-saved-answer-lock-{}.sqlite",
+            "nextborno-saved-answer-lock-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let app = tauri::test::mock_builder()
@@ -4459,7 +4459,7 @@ mod tests {
 
     #[test]
     fn ask_body_uses_low_output_cap_and_no_web_search() {
-        let body = build_byok_ask_body("What is OpenTypeless?", "test-model").unwrap();
+        let body = build_byok_ask_body("What is Next Borno?", "test-model").unwrap();
 
         assert_eq!(body["model"], "test-model");
         assert_eq!(body["max_tokens"], ASK_OUTPUT_TOKEN_LIMIT);
@@ -4636,7 +4636,7 @@ mod tests {
             VoiceIntentKind::AskSelection
         );
         assert_eq!(
-            route_ask_intent("What is OpenTypeless?", false, "en", flags).kind,
+            route_ask_intent("What is Next Borno?", false, "en", flags).kind,
             VoiceIntentKind::OpenQuestion
         );
     }
@@ -4831,7 +4831,7 @@ mod tests {
 
     #[test]
     fn byok_ask_body_enables_glm_thinking_mode() {
-        let body = build_byok_ask_body("What is OpenTypeless?", "glm-4.7").unwrap();
+        let body = build_byok_ask_body("What is Next Borno?", "glm-4.7").unwrap();
 
         assert_eq!(body["max_tokens"], ASK_OUTPUT_TOKEN_LIMIT);
         assert_eq!(body["thinking"]["type"], "enabled");
@@ -4848,7 +4848,7 @@ mod tests {
             ..storage::AppConfig::default()
         };
 
-        let body = build_byok_ask_body_for_config(&config, "What is OpenTypeless?", None).unwrap();
+        let body = build_byok_ask_body_for_config(&config, "What is Next Borno?", None).unwrap();
 
         assert_eq!(body["max_completion_tokens"], ASK_OUTPUT_TOKEN_LIMIT);
         assert!(body.get("max_tokens").is_none());
@@ -4859,7 +4859,7 @@ mod tests {
     fn byok_ask_versioned_gpt6_preserves_budget_and_selection_in_all_task_shapes() {
         for model in ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"] {
             for (question, budget) in [
-                ("What is OpenTypeless?", ASK_OUTPUT_TOKEN_LIMIT),
+                ("What is Next Borno?", ASK_OUTPUT_TOKEN_LIMIT),
                 (
                     "Rewrite this more clearly: synthetic text",
                     ASK_TRANSFORMATION_TOKEN_LIMIT,
@@ -4903,7 +4903,7 @@ mod tests {
             ..storage::AppConfig::default()
         };
 
-        let body = build_byok_ask_body_for_config(&config, "What is OpenTypeless?", None).unwrap();
+        let body = build_byok_ask_body_for_config(&config, "What is Next Borno?", None).unwrap();
 
         assert!(body["system"].as_str().unwrap().contains("40 words"));
         assert_eq!(body["messages"].as_array().unwrap().len(), 1);
@@ -5216,7 +5216,7 @@ mod tests {
     fn pending_ask_message_is_consumed_once() {
         let state = AskDictationState::default();
         state.set_pending_result(AskDictationResult::new(
-            "What is OpenTypeless?".to_string(),
+            "What is Next Borno?".to_string(),
             "A voice app.".to_string(),
             VoiceIntentKind::OpenQuestion,
             AskDictationResultMetadata::popup(false, false),

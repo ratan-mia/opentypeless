@@ -1716,12 +1716,12 @@ describe('AccountPage password controls', () => {
       cloudWordsLimit: 1000,
       licenseStatus: 'active',
     })
-    const dictionary = [{ id: 7, word: 'OpenTypeless', pronunciation: null }]
+    const dictionary = [{ id: 7, word: 'Next Borno', pronunciation: null }]
     const correctionRules = [
       {
         id: 9,
         pattern: 'open type less',
-        replacement: 'OpenTypeless',
+        replacement: 'Next Borno',
         enabled: true,
       },
     ]

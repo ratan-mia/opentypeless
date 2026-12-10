@@ -14477,7 +14477,7 @@ mod tests {
 
     fn temp_history_store(name: &str) -> HistoryStore {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-history-test-{}-{}.sqlite",
+            "nextborno-history-test-{}-{}.sqlite",
             name,
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -14489,7 +14489,7 @@ mod tests {
 
     fn temp_dictionary_store(name: &str) -> DictionaryStore {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-dictionary-test-{}-{}.sqlite",
+            "nextborno-dictionary-test-{}-{}.sqlite",
             name,
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -14501,7 +14501,7 @@ mod tests {
 
     fn temp_backup_stores(name: &str) -> (HistoryStore, DictionaryStore) {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-backup-test-{}-{}.sqlite",
+            "nextborno-backup-test-{}-{}.sqlite",
             name,
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -15054,7 +15054,7 @@ mod tests {
     #[test]
     fn saved_citation_supports_survive_database_reopening_and_reject_corruption() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-support-reopen-{}.sqlite",
+            "nextborno-support-reopen-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let url = "https://example.invalid/source";
@@ -15286,7 +15286,7 @@ mod tests {
     #[tokio::test]
     async fn history_citations_are_invalidated_by_content_changes_not_metadata_updates() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-citation-invalidation-{}.sqlite",
+            "nextborno-citation-invalidation-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let store = HistoryStore::new(path.clone()).unwrap();
@@ -15360,7 +15360,7 @@ mod tests {
     #[tokio::test]
     async fn history_citations_reopen_and_delete_with_their_owned_answer() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-citations-{}.sqlite",
+            "nextborno-citations-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let id = {
@@ -15404,7 +15404,7 @@ mod tests {
     #[tokio::test]
     async fn shared_database_reopen_preserves_history_audio_dictionary_and_corrections() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-shared-reopen-{}.sqlite",
+            "nextborno-shared-reopen-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let audio =
@@ -15470,7 +15470,7 @@ mod tests {
     #[tokio::test]
     async fn failed_dictionary_import_preserves_shared_database_after_reopen() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-import-reopen-{}.sqlite",
+            "nextborno-import-reopen-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let audio =
@@ -15860,7 +15860,7 @@ mod tests {
     #[tokio::test]
     async fn history_store_migrates_legacy_history_table_scene_columns() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-history-test-legacy-scene-{}.sqlite",
+            "nextborno-history-test-legacy-scene-{}.sqlite",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -15903,7 +15903,7 @@ mod tests {
     #[tokio::test]
     async fn history_context_migration_clears_raw_app_identity_and_uses_safe_profiles() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-history-test-legacy-context-{}.sqlite",
+            "nextborno-history-test-legacy-context-{}.sqlite",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -16034,7 +16034,7 @@ mod tests {
     #[tokio::test]
     async fn dictionary_store_migrates_legacy_rows_as_manual_and_tracks_auto_words() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-dictionary-legacy-{}.sqlite",
+            "nextborno-dictionary-legacy-{}.sqlite",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()

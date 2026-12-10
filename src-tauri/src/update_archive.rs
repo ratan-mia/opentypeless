@@ -485,7 +485,7 @@ mod tests {
 
     #[test]
     fn local_application_bundle_passes_archive_preflight_when_requested() {
-        let Ok(path) = std::env::var("OPENTYPELESS_ARCHIVE_TEST_BUNDLE") else {
+        let Ok(path) = std::env::var("NEXTBORNO_ARCHIVE_TEST_BUNDLE") else {
             return;
         };
         let path = Path::new(&path);

@@ -167,12 +167,12 @@ describe('LlmSetupStep', () => {
 
     render(<LlmSetupStep />)
 
-    expect(selectedValue(screen.getAllByRole('combobox')[0])).toBe('zhipu')
+    expect(selectedValue(screen.getAllByRole('combobox')[0])).toBe('openrouter')
     await waitFor(() => {
       expect(mockStore.updateConfig).toHaveBeenCalledWith({
-        llm_provider: 'zhipu',
-        llm_base_url: 'https://open.bigmodel.cn/api/paas/v4',
-        llm_model: 'glm-4-flash',
+        llm_provider: 'openrouter',
+        llm_base_url: 'https://openrouter.ai/api/v1',
+        llm_model: 'google/gemini-2.5-flash',
       })
     })
   })

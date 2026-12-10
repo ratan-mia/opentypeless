@@ -55,7 +55,7 @@ Signing and notarization do not certify feature parity, automatic text receipt,
 dependency security or cross-platform release readiness. Those gates remain
 independent.
 
-OpenTypeless releases are built in `toverwu-qaq/opentypeless` and published to
+Next Borno releases are built in `toverwu-qaq/nextborno` and published to
 `tover0314-w/opentypeless`.
 
 The legacy Release Drafter workflow is disabled in both repositories. If a
@@ -64,7 +64,7 @@ to mutate it automatically; inspect and remove the stale draft before retrying.
 
 ## Required GitHub Secrets
 
-Set these secrets on `toverwu-qaq/opentypeless`, because that repository runs
+Set these secrets on `toverwu-qaq/nextborno`, because that repository runs
 the GitHub Actions workflow.
 
 macOS:
@@ -122,7 +122,7 @@ Windows SignPath:
 - `WINDOWS_EXPECTED_SIGNER_THUMBPRINT`: thumbprint of the trusted production Authenticode leaf certificate
 
 The SignPath project and GitHub trusted build system must point to
-`toverwu-qaq/opentypeless`, because that repository runs the GitHub Actions
+`toverwu-qaq/nextborno`, because that repository runs the GitHub Actions
 workflow and owns the GitHub artifact submitted to SignPath. Signed Windows
 artifacts are still published to `tover0314-w/opentypeless`.
 
@@ -179,12 +179,12 @@ Generate a release-only GPG key, export it, and base64 encode it:
 
 ```bash
 gpg --full-gen-key
-gpg --armor --export-secret-keys "OpenTypeless Release" > opentypeless-linux-private.asc
-openssl base64 -A -in opentypeless-linux-private.asc -out opentypeless-linux-private.asc.base64
+gpg --armor --export-secret-keys "Next Borno Release" > nextborno-linux-private.asc
+openssl base64 -A -in nextborno-linux-private.asc -out nextborno-linux-private.asc.base64
 gpg --list-secret-keys --keyid-format LONG
 ```
 
-Save `opentypeless-linux-private.asc.base64` as `LINUX_GPG_PRIVATE_KEY`, the
+Save `nextborno-linux-private.asc.base64` as `LINUX_GPG_PRIVATE_KEY`, the
 fingerprint/key ID as `LINUX_GPG_KEY_ID`, and the passphrase as
 `LINUX_GPG_PASSPHRASE`.
 

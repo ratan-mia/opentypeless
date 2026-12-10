@@ -39,7 +39,7 @@ async fn active_waiter_receives_the_real_output_result() {
 async fn voice_cancellation_drops_the_waiter_before_queued_execution() {
     let (cancel, cancellation) = tokio::sync::watch::channel(false);
     let (sender, receiver) = tokio::sync::oneshot::channel::<()>();
-    let mut output = Box::pin(opentypeless_lib::retry_audio::cancellable_retry(
+    let mut output = Box::pin(nextborno_lib::retry_audio::cancellable_retry(
         cancellation,
         receiver,
     ));

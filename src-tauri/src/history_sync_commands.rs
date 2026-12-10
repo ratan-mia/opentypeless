@@ -1869,7 +1869,7 @@ mod tests {
 
     fn sync_history() -> crate::storage::HistoryStore {
         crate::storage::HistoryStore::new(std::env::temp_dir().join(format!(
-            "opentypeless-authorized-enqueue-{}.sqlite",
+            "nextborno-authorized-enqueue-{}.sqlite",
             uuid::Uuid::new_v4()
         )))
         .unwrap()

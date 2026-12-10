@@ -1,7 +1,7 @@
 #[path = "../src/voice_operation.rs"]
 mod voice_operation;
 
-pub use opentypeless_lib::retry_audio;
+pub use nextborno_lib::retry_audio;
 
 #[tokio::test]
 async fn normal_completion_wakes_idle_work_without_marking_the_operation_aborted() {

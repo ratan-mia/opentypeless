@@ -1,4 +1,4 @@
-# OpenTypeless 三阶段优化实施计划
+# Next Borno 三阶段优化实施计划
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -146,7 +146,7 @@ In `README.md`, after the Download section (after line 99) and before the **Gett
 ```markdown
 ## Installation Notes
 
-> **OpenTypeless is an unsigned open-source application.** You may see security warnings during installation — these are expected.
+> **Next Borno is an unsigned open-source application.** You may see security warnings during installation — these are expected.
 
 ### Windows
 
@@ -165,7 +165,7 @@ If you downloaded a `.msi` that shows a publisher validation error:
 macOS Gatekeeper may report the app is "damaged" because it lacks a Developer certificate:
 
 ```bash
-xattr -cr /Applications/OpenTypeless.app
+xattr -cr /Applications/Next Borno.app
 ```
 
 Then open the app normally.
@@ -174,18 +174,18 @@ Then open the app normally.
 
 **Ubuntu/Debian** — install the `.deb` package:
 ```bash
-sudo apt install ./OpenTypeless_x.x.x_amd64.deb
+sudo apt install ./NextBorno_x.x.x_amd64.deb
 ```
 
 **AppImage** — make it executable and run:
 ```bash
-chmod +x OpenTypeless_x.x.x_amd64.AppImage
-./OpenTypeless_x.x.x_amd64.AppImage
+chmod +x NextBorno_x.x.x_amd64.AppImage
+./NextBorno_x.x.x_amd64.AppImage
 ```
 
 **NVIDIA + Wayland users:** If the app crashes on startup, it should now auto-detect and work around the issue. If problems persist, run:
 ```bash
-WEBKIT_DISABLE_DMABUF_RENDERER=1 ./OpenTypeless
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Next Borno
 ```
 ```
 

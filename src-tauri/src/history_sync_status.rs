@@ -726,7 +726,7 @@ mod tests {
                 "get /api/history-sync/record?recordid={record_id} "
             )));
             assert!(headers.contains("authorization: bearer synthetic-token"));
-            assert!(headers.contains("x-opentypeless-version:"));
+            assert!(headers.contains("x-nextborno-version:"));
             assert!(!headers.contains("cookie:"));
             let body = serde_json::json!({
                 "version": 1, "accountId": "synthetic-account",
@@ -1926,7 +1926,7 @@ mod tests {
     #[test]
     fn authorized_page_rejects_revoked_consent_then_imports_with_current_generation() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-consent-page-{}.sqlite",
+            "nextborno-consent-page-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -1984,7 +1984,7 @@ mod tests {
     #[tokio::test]
     async fn authorized_ack_confirms_only_with_live_consent_and_preserves_revoked_queue() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-consent-ack-{}.sqlite",
+            "nextborno-consent-ack-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -2124,7 +2124,7 @@ mod tests {
             let consent = Arc::new(crate::history_sync_consent::ConsentStore::default());
             let server_consent = consent.clone();
             let path = std::env::temp_dir().join(format!(
-                "opentypeless-network-push-{}.sqlite",
+                "nextborno-network-push-{}.sqlite",
                 uuid::Uuid::new_v4()
             ));
             let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -2376,7 +2376,7 @@ mod tests {
                     .is_ok()
             });
             let path = std::env::temp_dir().join(format!(
-                "opentypeless-pull-open-body-{}.sqlite",
+                "nextborno-pull-open-body-{}.sqlite",
                 uuid::Uuid::new_v4()
             ));
             let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -2546,7 +2546,7 @@ mod tests {
             true
         });
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-network-pull-{}.sqlite",
+            "nextborno-network-pull-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -2650,7 +2650,7 @@ mod tests {
                 true
             });
             let path = std::env::temp_dir().join(format!(
-                "opentypeless-pull-failure-{}.sqlite",
+                "nextborno-pull-failure-{}.sqlite",
                 uuid::Uuid::new_v4()
             ));
             let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -2695,7 +2695,7 @@ mod tests {
     #[test]
     fn page_outcome_preserves_more_pages_and_terminal_tombstone_counts() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-page-outcome-{}.sqlite",
+            "nextborno-page-outcome-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -2775,7 +2775,7 @@ mod tests {
             let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
             listener.set_nonblocking(true).unwrap();
             let path = std::env::temp_dir().join(format!(
-                "opentypeless-pull-preflight-{}.sqlite",
+                "nextborno-pull-preflight-{}.sqlite",
                 uuid::Uuid::new_v4()
             ));
             let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -2887,7 +2887,7 @@ mod tests {
     #[tokio::test]
     async fn discovered_status_builds_only_for_bound_session_and_server_limits() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-discovery-{}.sqlite",
+            "nextborno-discovery-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = crate::storage::HistoryStore::new(path.clone()).unwrap();
@@ -3178,7 +3178,7 @@ mod tests {
     #[test]
     fn discovery_nonempty_page_limits_reject_without_writes_then_allow_import() {
         let path = std::env::temp_dir().join(format!(
-            "opentypeless-discovery-page-{}.sqlite",
+            "nextborno-discovery-page-{}.sqlite",
             uuid::Uuid::new_v4()
         ));
         let history = crate::storage::HistoryStore::new(path.clone()).unwrap();

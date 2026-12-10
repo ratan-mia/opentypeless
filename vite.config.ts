@@ -23,12 +23,12 @@ export default defineConfig(async ({ mode }) => {
       strictPort: true,
       host: host || false,
       proxy: {
-        '^/__opentypeless_cloud/api/': {
+        '^/__nextborno_cloud/api/': {
           target: target.origin,
           changeOrigin: true,
           cookieDomainRewrite: '',
           rewrite: (path) =>
-            `${target.pathname.replace(/\/$/, '')}${path.replace(/^\/__opentypeless_cloud/, '')}`,
+            `${target.pathname.replace(/\/$/, '')}${path.replace(/^\/__nextborno_cloud/, '')}`,
           configure: (proxy) => {
             proxy.on('proxyReq', (request) => {
               request.setHeader('Origin', 'tauri://localhost')

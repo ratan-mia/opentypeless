@@ -18,7 +18,7 @@ We will acknowledge your report within 72 hours and aim to release a fix within 
 
 ## Security Model
 
-OpenTypeless follows a **Bring Your Own Key (BYOK)** model:
+Next Borno follows a **Bring Your Own Key (BYOK)** model:
 
 - All API keys are stored locally on the user's machine via `tauri-plugin-store`
 - No cloud account or server-side storage is required for the core product

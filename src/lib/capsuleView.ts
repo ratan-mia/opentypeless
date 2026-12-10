@@ -22,7 +22,7 @@ export const CAPSULE_SIZES = {
 } satisfies Record<string, CapsuleSize>
 
 const COUNTDOWN_EXTRA_WIDTH = 40
-/** Room for the translation target chip, an OpenTypeless addition to the hands-free bar. */
+/** Room for the translation target chip, an Next Borno addition to the hands-free bar. */
 const TARGET_CHIP_EXTRA_WIDTH = 34
 
 export function getCapsuleView(pipelineState: PipelineState, hasError: boolean): CapsuleView {

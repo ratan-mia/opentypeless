@@ -2,16 +2,16 @@
 
 - Date: 2026-07-23
 - Status: Confirmed scope implemented; explicitly pending sections remain unchanged
-- Scope: OpenTypeless desktop app
+- Scope: Next Borno desktop app
 - Primary concern: explain provider-aware recording limits in plain language without changing Cloud latency, billing, quota, or recording behavior
 
 ## Confirmed Scope
 
 The owner has confirmed only the following desktop changes:
 
-1. Keep the existing OpenTypeless Cloud promotional/access card unchanged.
+1. Keep the existing Next Borno Cloud promotional/access card unchanged.
 2. Rename `最长录音` to `单次录音时长`.
-3. For normal OpenTypeless Cloud operation, show `自动（推荐，最长 10 分钟）`.
+3. For normal Next Borno Cloud operation, show `自动（推荐，最长 10 分钟）`.
 4. Replace the current mode + preset + always-visible numeric input with one duration dropdown.
 5. Put Auto, applicable presets, and `自定义时长…` in that dropdown.
 6. Show the numeric input and visible `秒` unit only after `自定义时长…` is selected.
@@ -40,11 +40,11 @@ This change should:
 
 It must not add a usage-summary feature, bundle Local Whisper, add background polling, or create additional routine Neon traffic.
 
-The existing OpenTypeless Cloud promotional/access card is explicitly unchanged.
+The existing Next Borno Cloud promotional/access card is explicitly unchanged.
 
 ## 2. Final User Experience
 
-### 2.1 Normal OpenTypeless Cloud state
+### 2.1 Normal Next Borno Cloud state
 
 For a signed-in user with Cloud access and a valid managed capability, Speech Recognition settings should read:
 
@@ -52,7 +52,7 @@ For a signed-in user with Cloud access and a valid managed capability, Speech Re
 语音识别
 
 服务商
-[ OpenTypeless 云端                         ▾ ]
+[ Next Borno 云端                         ▾ ]
 
 ✓ 云端语音识别已可用，无需配置 API Key。
 
@@ -61,7 +61,7 @@ For a signed-in user with Cloud access and a valid managed capability, Speech Re
 
 单次录音时长
 [ 自动（推荐，最长 10 分钟）                 ▾ ]
-已根据 OpenTypeless 云端服务自动设置。
+已根据 Next Borno 云端服务自动设置。
 ```
 
 Important behavior:
@@ -259,7 +259,7 @@ Keep the current title, signed-out copy, upgrade copy, active-state copy, Pro po
 | Unknown upstream   | `自定义服务的限制未知，因此使用保守的默认值。`                                  |
 | Unknown provider   | `暂未识别此服务商，因此使用安全的回退值。`                                      |
 | Product safety     | `这是应用为流式语音服务设置的保守安全上限。`                                    |
-| Managed capability | `已根据 OpenTypeless 云端服务自动设置。`                                        |
+| Managed capability | `已根据 Next Borno 云端服务自动设置。`                                        |
 | Encoder fallback   | `托管音频编码器不可用，本次录音已使用较短的本地 WAV 安全上限。`                 |
 | Managed fallback   | `云端能力信息不可用或已过期，因此使用安全的 30 秒限制。`                        |
 
@@ -288,8 +288,8 @@ Example:
 ```text
 当前配置
 
-语音识别服务        OpenTypeless 云端
-AI 润色服务         OpenTypeless 云端
+语音识别服务        Next Borno 云端
+AI 润色服务         Next Borno 云端
 AI 润色             已开启
 文字写入方式         直接打字
 ```
@@ -304,7 +304,7 @@ macOS only:
 
 ```text
 若要使用 Fn 快捷键或直接输入文字，请在“系统设置”中允许
-OpenTypeless 使用“辅助功能”。
+Next Borno 使用“辅助功能”。
 
 [ 去系统设置 ]
 ```
@@ -439,7 +439,7 @@ English source equivalents:
 | State              | English source copy                                                                                                                     |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Cloud active       | `Cloud speech recognition is ready. No API key required.`                                                                               |
-| Managed capability | `Set automatically for OpenTypeless Cloud.`                                                                                             |
+| Managed capability | `Set automatically for Next Borno Cloud.`                                                                                             |
 | Managed fallback   | `Cloud speech recognition still works. The recording limit could not be retrieved, so recordings are temporarily capped at 30 seconds.` |
 | Retry              | `Check again`                                                                                                                           |
 | Retry success      | `Automatic settings restored. You can record for up to {{duration}}.`                                                                   |

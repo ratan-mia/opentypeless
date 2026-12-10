@@ -467,7 +467,7 @@ mod tests {
 
     #[test]
     fn null_owned_resource_is_rejected_without_running_its_destructor() {
-        const CHILD_MARKER: &str = "OPENTYPELESS_NULL_CF_RESOURCE_TEST";
+        const CHILD_MARKER: &str = "NEXTBORNO_NULL_CF_RESOURCE_TEST";
         if std::env::var(CHILD_MARKER).as_deref() == Ok("1") {
             assert!(super::Owned::new(std::ptr::null()).is_none());
             return;
@@ -502,7 +502,7 @@ mod tests {
     fn missing_accessibility_attribute_does_not_construct_an_owned_resource() {
         let element = super::Owned::new(unsafe { super::AXUIElementCreateSystemWide() }).unwrap();
         assert!(
-            super::copy_attribute(element.as_ptr(), "OpenTypelessSyntheticMissingAttribute")
+            super::copy_attribute(element.as_ptr(), "NextBornoSyntheticMissingAttribute")
                 .is_none()
         );
     }

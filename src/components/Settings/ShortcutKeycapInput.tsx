@@ -19,7 +19,7 @@ import { ShortcutCaptureState } from '../../lib/shortcutCaptureState'
 import { useFnShortcutCapture } from '../../hooks/useFnShortcutCapture'
 
 const MAX_BINDINGS = 4
-const SHORTCUT_EDITOR_STARTED = 'opentypeless:shortcut-editor-started'
+const SHORTCUT_EDITOR_STARTED = 'nextborno:shortcut-editor-started'
 const MODIFIER_KEYS = ['Control', 'Shift', 'Alt', 'Meta']
 const NAMED_KEYS: Record<string, string> = {
   ' ': 'Space',
@@ -381,8 +381,8 @@ function ShortcutBox({
       if (detail.pressed) setPressed(chord)
       else submitChord(chord)
     }
-    window.addEventListener('opentypeless:captured-binding', onCapturedBinding)
-    return () => window.removeEventListener('opentypeless:captured-binding', onCapturedBinding)
+    window.addEventListener('nextborno:captured-binding', onCapturedBinding)
+    return () => window.removeEventListener('nextborno:captured-binding', onCapturedBinding)
   }, [editing, captureReady, submitChord])
 
   useLayoutEffect(() => {

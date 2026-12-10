@@ -8,12 +8,12 @@ for name in LINUX_GPG_PRIVATE_KEY LINUX_GPG_KEY_ID LINUX_GPG_PASSPHRASE; do
   fi
 done
 
-export GNUPGHOME="${RUNNER_TEMP}/opentypeless-gnupg"
+export GNUPGHOME="${RUNNER_TEMP}/nextborno-gnupg"
 mkdir -p "$GNUPGHOME"
 chmod 700 "$GNUPGHOME"
 echo "allow-loopback-pinentry" > "$GNUPGHOME/gpg-agent.conf"
 
-key_path="${RUNNER_TEMP}/opentypeless-linux-release-key.asc"
+key_path="${RUNNER_TEMP}/nextborno-linux-release-key.asc"
 if ! printf '%s' "$LINUX_GPG_PRIVATE_KEY" | base64 --decode > "$key_path" 2>/dev/null; then
   printf '%s' "$LINUX_GPG_PRIVATE_KEY" > "$key_path"
 fi
@@ -33,9 +33,9 @@ gpg --batch --list-secret-keys "$LINUX_GPG_KEY_ID" >/dev/null
   echo "SIGN=1"
   echo "SIGN_KEY=$LINUX_GPG_KEY_ID"
   echo "APPIMAGETOOL_FORCE_SIGN=1"
-  echo "TAURI_SIGNING_RPM_KEY<<__OPENTYPELESS_RPM_KEY__"
+  echo "TAURI_SIGNING_RPM_KEY<<__NEXTBORNO_RPM_KEY__"
   cat "$key_path"
-  echo "__OPENTYPELESS_RPM_KEY__"
+  echo "__NEXTBORNO_RPM_KEY__"
 } >> "$GITHUB_ENV"
 
 echo "Imported Linux GPG release key $LINUX_GPG_KEY_ID."

@@ -68,7 +68,7 @@ fn export_wav_with_sync(
     decode_archive_wav(audio)
         .map_err(|error| std::io::Error::new(std::io::ErrorKind::InvalidData, error))?;
     std::fs::create_dir_all(directory)?;
-    let name = format!("OpenTypeless-recording-{id}-{}.wav", uuid::Uuid::new_v4());
+    let name = format!("Next Borno-recording-{id}-{}.wav", uuid::Uuid::new_v4());
     let path = directory.join(name);
     let mut file = std::fs::OpenOptions::new()
         .write(true)
@@ -175,7 +175,7 @@ mod tests {
     #[test]
     fn exports_to_unique_paths_without_overwriting() {
         let dir =
-            std::env::temp_dir().join(format!("opentypeless-export-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("nextborno-export-{}", uuid::Uuid::new_v4()));
         let audio =
             crate::stt::whisper_compat::WhisperCompatProvider::build_wav(&[1, 0, 2, 0], 16000);
         let first = export_wav(&dir, 1, &audio).unwrap();
@@ -189,7 +189,7 @@ mod tests {
     #[test]
     fn invalid_recording_export_does_not_create_a_directory_or_file() {
         let directory = std::env::temp_dir().join(format!(
-            "opentypeless-invalid-export-{}",
+            "nextborno-invalid-export-{}",
             uuid::Uuid::new_v4()
         ));
         let result = export_wav(&directory, 1, b"synthetic invalid audio");

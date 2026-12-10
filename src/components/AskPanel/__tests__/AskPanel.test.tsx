@@ -96,7 +96,7 @@ function askResult(
   overrides: Partial<Awaited<ReturnType<typeof stopAskDictation>>> = {},
 ): AskDictationResult {
   return {
-    question: 'What is OpenTypeless?',
+    question: 'What is Next Borno?',
     answer: 'It turns speech into useful text.',
     intent: 'open_question' as const,
     output: 'popupAnswer' as const,
@@ -800,7 +800,7 @@ describe('AskPanel', () => {
 
     expect(await screen.findByTestId('ask-floating-note')).toBeDefined()
     expect(screen.getByRole('button', { name: 'Close' })).toBeDefined()
-    expect(screen.getByText('OpenTypeless')).toBeDefined()
+    expect(screen.getByText('Next Borno')).toBeDefined()
     expect(screen.queryByRole('button', { name: 'Record question' })).toBeNull()
     expect(screen.queryByText('Ready to ask')).toBeNull()
     expect(screen.queryByRole('textbox')).toBeNull()
@@ -827,7 +827,7 @@ describe('AskPanel', () => {
     )
 
     await waitFor(() => {
-      expect(screen.getByText('What is OpenTypeless?')).toBeDefined()
+      expect(screen.getByText('What is Next Borno?')).toBeDefined()
       expect(screen.getByText('Short version:').tagName).toBe('STRONG')
     })
     expect(screen.getByText('Answer')).toBeDefined()
@@ -1396,7 +1396,7 @@ describe('AskPanel', () => {
 
     expect(abortAskDictation).not.toHaveBeenCalled()
     resolveStop({
-      question: 'What is OpenTypeless?',
+      question: 'What is Next Borno?',
       answer: 'It turns speech into useful text.',
       intent: 'open_question',
       output: 'popupAnswer',

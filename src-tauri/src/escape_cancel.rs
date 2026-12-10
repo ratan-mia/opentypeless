@@ -81,7 +81,7 @@ pub fn install(app: &tauri::AppHandle) {
     });
     let app = app.clone();
     let spawned = std::thread::Builder::new()
-        .name("opentypeless-escape-cancel".to_string())
+        .name("nextborno-escape-cancel".to_string())
         .spawn(move || {
             while rx.recv().is_ok() {
                 while rx.try_recv().is_ok() {}

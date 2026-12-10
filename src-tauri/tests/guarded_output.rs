@@ -1,4 +1,4 @@
-pub use opentypeless_lib::{error, output};
+pub use nextborno_lib::{error, output};
 
 #[path = "../src/output/guarded.rs"]
 mod guarded;

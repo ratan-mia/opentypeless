@@ -129,13 +129,13 @@ export async function handleDeepLinkUrl(
   }
 
   // Only accept our custom scheme
-  if (url.protocol !== 'opentypeless:') return false
+  if (url.protocol !== 'nextborno:') return false
   if (url.username || url.password || url.port) return false
 
   const path = url.hostname ? url.hostname + url.pathname : url.pathname.replace(/^\/+/, '')
   const params = url.searchParams
 
-  // opentypeless://auth/callback?code=xxx&state=yyy
+  // nextborno://auth/callback?code=xxx&state=yyy
   if (path === 'auth/callback' || path === 'auth/callback/') {
     if (params.getAll('code').length !== 1 || params.getAll('state').length !== 1) return false
     const code = params.get('code')
@@ -174,7 +174,7 @@ export async function handleDeepLinkUrl(
     }
   }
 
-  // opentypeless://checkout/success
+  // nextborno://checkout/success
   if (path === 'checkout/success' || path === 'checkout/success/') {
     const user = useAuthStore.getState().user
     if (!user) return false

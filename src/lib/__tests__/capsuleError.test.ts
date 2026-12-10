@@ -46,7 +46,7 @@ describe('capsuleErrorKeyFromPayload', () => {
     expect(
       capsuleErrorKeyFromPayload({
         code: 'stt_failed',
-        details: 'Speech Recognition permission is denied for OpenTypeless',
+        details: 'Speech Recognition permission is denied for Next Borno',
       }),
     ).toBe('speech_permission_required')
     expect(capsuleErrorKeyFromPayload('Speech Recognition is restricted on this Mac')).toBe(

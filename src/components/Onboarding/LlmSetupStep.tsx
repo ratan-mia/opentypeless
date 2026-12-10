@@ -25,7 +25,7 @@ export function LlmSetupStep() {
   const testPending = useRef(false)
   const modelRequestId = useRef(0)
   const fallbackProvider =
-    (ONBOARDING_LLM_PROVIDERS[0]?.value as LlmProvider | undefined) ?? 'zhipu'
+    (ONBOARDING_LLM_PROVIDERS[0]?.value as LlmProvider | undefined) ?? 'openrouter'
   const selectedProvider: LlmProvider = ONBOARDING_LLM_PROVIDERS.some(
     (provider) => provider.value === config.llm_provider,
   )

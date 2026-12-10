@@ -1,4 +1,4 @@
-# Contributing to OpenTypeless
+# Contributing to Next Borno
 
 Thanks for your interest in contributing! This guide covers everything you need to get started.
 

@@ -54,7 +54,7 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en' },
     t: (key: string) =>
       ({
-        'app.name': 'OpenTypeless',
+        'app.name': 'Next Borno',
         'app.tagline': 'AI Voice Input',
         'nav.home': 'Home',
         'nav.ask': 'Ask',

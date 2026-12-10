@@ -622,7 +622,7 @@ mod tests {
             correction_rules: dictionary.correction_rules().await.unwrap(),
         };
         let actual = serde_json::to_value(response).unwrap();
-        if let Some(output) = std::env::var_os("OPENTYPELESS_RESTORE_FIXTURE_OUTPUT") {
+        if let Some(output) = std::env::var_os("NEXTBORNO_RESTORE_FIXTURE_OUTPUT") {
             use std::io::Write;
             let mut file = std::fs::OpenOptions::new()
                 .write(true)
@@ -933,10 +933,10 @@ mod tests {
     #[test]
     fn current_dictionary_payload_includes_correction_rules() {
         let payload: DictionaryBackupPayload = serde_json::from_value(serde_json::json!({
-            "entries": [{ "word": "OpenTypeless", "pronunciation": null }],
+            "entries": [{ "word": "Next Borno", "pronunciation": null }],
             "correction_rules": [{
                 "pattern": "open type less",
-                "replacement": "OpenTypeless",
+                "replacement": "Next Borno",
                 "enabled": false
             }]
         }))

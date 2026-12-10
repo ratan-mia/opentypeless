@@ -542,7 +542,7 @@ Export file shape:
 
 ```json
 {
-  "schema": "opentypeless.custom-scenes.v1",
+  "schema": "nextborno.custom-scenes.v1",
   "exportedAt": "2026-06-30T00:00:00.000Z",
   "scenes": [
     {
@@ -556,7 +556,7 @@ Export file shape:
 
 Import rules:
 
-- Require `schema === "opentypeless.custom-scenes.v1"`.
+- Require `schema === "nextborno.custom-scenes.v1"`.
 - Ignore unknown fields.
 - Validate each scene independently.
 - If some scenes are invalid, import valid scenes and show a partial success message.
@@ -663,7 +663,7 @@ Acceptance:
 - User can import valid scenes from JSON.
 - Invalid imports do not corrupt local settings.
 - Imported files do not silently change the active scene.
-- Exported files use `opentypeless.custom-scenes.v1`.
+- Exported files use `nextborno.custom-scenes.v1`.
 
 ### Milestone 3: Pro additive layer
 

@@ -13,7 +13,7 @@ vi.mock('../../toast-service', () => {
 })
 
 const words: DictionaryEntry[] = [
-  { id: 1, word: 'OpenTypeless', pronunciation: 'open typeless', auto: false },
+  { id: 1, word: 'Next Borno', pronunciation: 'open typeless', auto: false },
   { id: 2, word: 'Kubernetes', pronunciation: null, auto: true },
   { id: 3, word: 'MeloLab', pronunciation: 'mee-lo', auto: false },
 ]
@@ -72,7 +72,7 @@ describe('DictionaryPage', () => {
     expect(screen.getAllByTestId('dictionary-word')).toHaveLength(1)
     expect(screen.getByText('Kubernetes')).toBeInTheDocument()
     expect(within(chip('Kubernetes')).getByRole('tooltip')).toHaveTextContent(
-      'Auto-added by OpenTypeless',
+      'Auto-added by Next Borno',
     )
 
     fireEvent.click(screen.getByRole('tab', { name: 'Manually-added' }))
@@ -168,21 +168,17 @@ describe('DictionaryPage', () => {
   it('edits and deletes a word from its more menu', async () => {
     render(<DictionaryPage />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Edit and delete OpenTypeless' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Edit and delete Next Borno' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }))
     const dialog = screen.getByRole('dialog', { name: 'Edit word' })
     const input = within(dialog).getByPlaceholderText('Add a new word')
-    expect(input).toHaveValue('OpenTypeless')
+    expect(input).toHaveValue('Next Borno')
     expect(within(dialog).queryByText('Import CSV')).toBeNull()
-    fireEvent.change(input, { target: { value: 'OpenTypeless Pro' } })
+    fireEvent.change(input, { target: { value: 'Next Borno Pro' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await waitFor(() => {
-      expect(tauri.updateDictionaryEntry).toHaveBeenCalledWith(
-        1,
-        'OpenTypeless Pro',
-        'open typeless',
-      )
-      expect(toast.success).toHaveBeenCalledWith('Updated “OpenTypeless Pro”')
+      expect(tauri.updateDictionaryEntry).toHaveBeenCalledWith(1, 'Next Borno Pro', 'open typeless')
+      expect(toast.success).toHaveBeenCalledWith('Updated “Next Borno Pro”')
     })
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit and delete MeloLab' }))
@@ -199,7 +195,7 @@ describe('DictionaryPage', () => {
   it('multi-selects words, swaps the toolbar, and batch deletes', async () => {
     render(<DictionaryPage />)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Select word OpenTypeless' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Select word Next Borno' }))
     expect(screen.queryByRole('tablist')).toBeNull()
     expect(screen.getByText('1 word selected')).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: 'Clear selection' })).toHaveAttribute(
@@ -302,7 +298,7 @@ describe('DictionaryPage', () => {
   })
 
   it('keeps replacement rules in their own tab', async () => {
-    const rule = { id: 9, pattern: 'open type less', replacement: 'OpenTypeless', enabled: true }
+    const rule = { id: 9, pattern: 'open type less', replacement: 'Next Borno', enabled: true }
     useAppStore.setState({ correctionRules: [rule] })
     vi.mocked(tauri.getCorrectionRules).mockResolvedValue([rule])
     render(<DictionaryPage />)
@@ -324,14 +320,14 @@ describe('DictionaryPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Edit correction open type less' }))
     const dialog = screen.getByRole('dialog', { name: 'Edit correction' })
     fireEvent.change(within(dialog).getByLabelText('Correct phrase'), {
-      target: { value: 'OpenTypeless!' },
+      target: { value: 'Next Borno!' },
     })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await waitFor(() =>
       expect(tauri.updateCorrectionRule).toHaveBeenCalledWith(
         9,
         'open type less',
-        'OpenTypeless!',
+        'Next Borno!',
         true,
       ),
     )
@@ -361,7 +357,7 @@ describe('DictionaryPage', () => {
     render(<DictionaryPage />)
     expect(screen.getByRole('button', { name: '新词' })).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: '自动添加' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: '选择词汇 OpenTypeless' }))
+    fireEvent.click(screen.getByRole('button', { name: '选择词汇 Next Borno' }))
     fireEvent.click(screen.getByRole('button', { name: '选择词汇 MeloLab' }))
     expect(screen.getByText('已选择 2 个词')).toBeInTheDocument()
   })

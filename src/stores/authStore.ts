@@ -1,9 +1,5 @@
 import { create } from 'zustand'
-import {
-  authClient,
-  requestOpenTypelessPasswordReset,
-  setOpenTypelessPassword,
-} from '../lib/auth-client'
+import { authClient, requestNextBornoPasswordReset, setNextBornoPassword } from '../lib/auth-client'
 import {
   clearSessionTokenFromMemory,
   CloudSessionDisabledError,
@@ -494,7 +490,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     const generation = authenticationGeneration
     set({ loading: true, error: null })
     try {
-      await requestOpenTypelessPasswordReset(email, locale)
+      await requestNextBornoPasswordReset(email, locale)
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Failed to request password reset'
       if (generation === authenticationGeneration) set({ error: message })
@@ -546,7 +542,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           throw new Error('Verify your email in the secure browser before setting a password')
         }
 
-        await setOpenTypelessPassword(newPassword)
+        await setNextBornoPassword(newPassword)
         requireSameAccount()
         try {
           await get().refreshCredentialCapability()

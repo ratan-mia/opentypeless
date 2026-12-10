@@ -11,7 +11,7 @@ const fallback =
   '@supports not (container-type:inline-size){@media (min-width:988px){.onboarding-split-panel{width:55%}.onboarding-split-surface{display:flex}}}'
 
 function verify(css, extraCss = '') {
-  const directory = mkdtempSync(join(tmpdir(), 'opentypeless-css-'))
+  const directory = mkdtempSync(join(tmpdir(), 'nextborno-css-'))
   try {
     mkdirSync(join(directory, 'assets'))
     writeFileSync(

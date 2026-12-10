@@ -64,8 +64,8 @@ Local verification completed:
 11. `cargo test --manifest-path src-tauri/Cargo.toml`: pass, 110 Rust tests
 12. `git diff --check`: pass
 13. `npm run tauri -- build`: pass on local macOS aarch64, producing:
-    - `src-tauri/target/release/bundle/macos/OpenTypeless.app`
-    - `src-tauri/target/release/bundle/dmg/OpenTypeless_0.1.0_aarch64.dmg`
+    - `src-tauri/target/release/bundle/macos/Next Borno.app`
+    - `src-tauri/target/release/bundle/dmg/NextBorno_0.1.0_aarch64.dmg`
 
 Remaining release work:
 

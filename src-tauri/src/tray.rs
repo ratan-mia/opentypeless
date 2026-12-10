@@ -78,7 +78,7 @@ fn update_item(labels: &TrayLabels, status: TrayUpdateStatus) -> (&'static str, 
 fn get_tray_labels(lang: &str) -> TrayLabels {
     match lang {
         "zh" => TrayLabels {
-            open_home: "打开OpenTypeless主页",
+            open_home: "打开Next Borno主页",
             start_recording: "开始录音",
             stop_recording: "停止录音",
             hide_capsule_when_idle: "空闲时隐藏胶囊",
@@ -89,8 +89,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "选择麦克风",
             auto_detect: "自动检测",
             account: "账户",
-            about: "关于 OpenTypeless",
-            quit: "退出 OpenTypeless",
+            about: "关于 Next Borno",
+            quit: "退出 Next Borno",
             version: "版本",
             update_check: "检查更新...",
             update_checking: "检查更新中...",
@@ -98,7 +98,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "更新已准备好，立即重启吗？",
         },
         "ja" => TrayLabels {
-            open_home: "OpenTypelessのホームを開く",
+            open_home: "Next Bornoのホームを開く",
             start_recording: "録音を開始",
             stop_recording: "録音を停止",
             hide_capsule_when_idle: "待機中はカプセルを非表示",
@@ -109,8 +109,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "マイクを選択",
             auto_detect: "自動検出",
             account: "アカウント",
-            about: "OpenTypeless について",
-            quit: "OpenTypelessを終了",
+            about: "Next Borno について",
+            quit: "Next Bornoを終了",
             version: "バージョン",
             update_check: "アップデートを確認...",
             update_checking: "アップデートを確認中...",
@@ -118,7 +118,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "アップデートの準備ができました。今すぐ再起動しますか？",
         },
         "ko" => TrayLabels {
-            open_home: "OpenTypeless 홈 열기",
+            open_home: "Next Borno 홈 열기",
             start_recording: "녹음 시작",
             stop_recording: "녹음 중지",
             hide_capsule_when_idle: "유휴 시 캡슐 숨기기",
@@ -129,8 +129,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "마이크 선택",
             auto_detect: "자동 감지",
             account: "계정",
-            about: "OpenTypeless 정보",
-            quit: "OpenTypeless 종료",
+            about: "Next Borno 정보",
+            quit: "Next Borno 종료",
             version: "버전",
             update_check: "업데이트 확인...",
             update_checking: "업데이트 확인 중...",
@@ -138,7 +138,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "업데이트가 준비되었습니다. 지금 다시 시작할까요?",
         },
         "fr" => TrayLabels {
-            open_home: "Ouvrir l'accueil d'OpenTypeless",
+            open_home: "Ouvrir l'accueil d'Next Borno",
             start_recording: "Démarrer l'enregistrement",
             stop_recording: "Arrêter l'enregistrement",
             hide_capsule_when_idle: "Masquer la capsule au repos",
@@ -149,8 +149,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "Sélectionner le microphone",
             auto_detect: "Détection automatique",
             account: "Compte",
-            about: "À propos d'OpenTypeless",
-            quit: "Quitter OpenTypeless",
+            about: "À propos d'Next Borno",
+            quit: "Quitter Next Borno",
             version: "Version",
             update_check: "Rechercher des mises à jour...",
             update_checking: "Recherche de mises à jour...",
@@ -158,7 +158,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "Mise à jour prête, redémarrer maintenant ?",
         },
         "de" => TrayLabels {
-            open_home: "OpenTypeless-Startseite öffnen",
+            open_home: "Next Borno-Startseite öffnen",
             start_recording: "Aufnahme starten",
             stop_recording: "Aufnahme stoppen",
             hide_capsule_when_idle: "Kapsel im Leerlauf ausblenden",
@@ -169,8 +169,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "Mikrofon auswählen",
             auto_detect: "Automatische Erkennung",
             account: "Konto",
-            about: "Über OpenTypeless",
-            quit: "OpenTypeless beenden",
+            about: "Über Next Borno",
+            quit: "Next Borno beenden",
             version: "Version",
             update_check: "Nach Updates suchen...",
             update_checking: "Suche nach Updates...",
@@ -178,7 +178,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "Update bereit – jetzt neu starten?",
         },
         "es" => TrayLabels {
-            open_home: "Abrir inicio de OpenTypeless",
+            open_home: "Abrir inicio de Next Borno",
             start_recording: "Iniciar grabación",
             stop_recording: "Detener grabación",
             hide_capsule_when_idle: "Ocultar cápsula en reposo",
@@ -189,8 +189,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "Seleccionar micrófono",
             auto_detect: "Detección automática",
             account: "Cuenta",
-            about: "Acerca de OpenTypeless",
-            quit: "Salir de OpenTypeless",
+            about: "Acerca de Next Borno",
+            quit: "Salir de Next Borno",
             version: "Versión",
             update_check: "Buscar actualizaciones...",
             update_checking: "Buscando actualizaciones...",
@@ -198,7 +198,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "Actualización lista, ¿reiniciar ahora?",
         },
         "pt" => TrayLabels {
-            open_home: "Abrir página inicial do OpenTypeless",
+            open_home: "Abrir página inicial do Next Borno",
             start_recording: "Iniciar gravação",
             stop_recording: "Parar gravação",
             hide_capsule_when_idle: "Ocultar cápsula em repouso",
@@ -209,8 +209,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "Selecionar microfone",
             auto_detect: "Detecção automática",
             account: "Conta",
-            about: "Sobre o OpenTypeless",
-            quit: "Sair do OpenTypeless",
+            about: "Sobre o Next Borno",
+            quit: "Sair do Next Borno",
             version: "Versão",
             update_check: "Verificar atualizações...",
             update_checking: "Verificando atualizações...",
@@ -218,7 +218,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "Atualização pronta. Reiniciar agora?",
         },
         "ru" => TrayLabels {
-            open_home: "Открыть главную OpenTypeless",
+            open_home: "Открыть главную Next Borno",
             start_recording: "Начать запись",
             stop_recording: "Остановить запись",
             hide_capsule_when_idle: "Скрывать капсулу в простое",
@@ -229,8 +229,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "Выбрать микрофон",
             auto_detect: "Автоопределение",
             account: "Аккаунт",
-            about: "О программе OpenTypeless",
-            quit: "Выйти из OpenTypeless",
+            about: "О программе Next Borno",
+            quit: "Выйти из Next Borno",
             version: "Версия",
             update_check: "Проверить обновления...",
             update_checking: "Проверка обновлений...",
@@ -238,7 +238,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "Обновление готово. Перезапустить сейчас?",
         },
         "it" => TrayLabels {
-            open_home: "Apri la home di OpenTypeless",
+            open_home: "Apri la home di Next Borno",
             start_recording: "Inizia registrazione",
             stop_recording: "Ferma registrazione",
             hide_capsule_when_idle: "Nascondi capsula quando inattiva",
@@ -249,8 +249,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "Seleziona il microfono",
             auto_detect: "Rilevamento automatico",
             account: "Account",
-            about: "Informazioni su OpenTypeless",
-            quit: "Esci da OpenTypeless",
+            about: "Informazioni su Next Borno",
+            quit: "Esci da Next Borno",
             version: "Versione",
             update_check: "Controlla aggiornamenti...",
             update_checking: "Controllo aggiornamenti...",
@@ -258,7 +258,7 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             update_ready: "Aggiornamento pronto, riavviare ora?",
         },
         _ => TrayLabels {
-            open_home: "Open OpenTypeless home",
+            open_home: "Open Next Borno home",
             start_recording: "Start Recording",
             stop_recording: "Stop Recording",
             hide_capsule_when_idle: "Hide Capsule When Idle",
@@ -269,8 +269,8 @@ fn get_tray_labels(lang: &str) -> TrayLabels {
             select_microphone: "Select microphone",
             auto_detect: "Auto-detect",
             account: "Account",
-            about: "About OpenTypeless",
-            quit: "Quit OpenTypeless",
+            about: "About Next Borno",
+            quit: "Quit Next Borno",
             version: "Version",
             update_check: "Check for updates...",
             update_checking: "Checking for updates...",
@@ -730,10 +730,10 @@ mod tests {
         );
         assert_eq!(
             find("quit"),
-            ("退出 OpenTypeless".to_string(), true, Some("CmdOrCtrl+Q"))
+            ("退出 Next Borno".to_string(), true, Some("CmdOrCtrl+Q"))
         );
         assert_eq!(find("version"), ("版本 1.1.64".to_string(), false, None));
-        assert_eq!(find("open_home").0, "打开OpenTypeless主页");
+        assert_eq!(find("open_home").0, "打开Next Borno主页");
         assert_eq!(find("add_word").0, "将词汇添加到词典");
     }
 
@@ -799,8 +799,8 @@ mod tests {
             ] {
                 assert!(!label.is_empty(), "{lang} is missing a tray label");
             }
-            assert!(labels.open_home.contains("OpenTypeless"), "{lang}");
-            assert!(labels.quit.contains("OpenTypeless"), "{lang}");
+            assert!(labels.open_home.contains("Next Borno"), "{lang}");
+            assert!(labels.quit.contains("Next Borno"), "{lang}");
         }
     }
 

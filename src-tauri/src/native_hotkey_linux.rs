@@ -22,7 +22,7 @@ impl PlatformNativeMonitor {
         handler: NativeHotkeyHandler,
         dispatch_gate: Arc<crate::native_dispatch_gate::NativeDispatchGate>,
     ) -> Result<Self, String> {
-        if std::env::var("OPENTYPELESS_EXPERIMENTAL_X11_HOTKEYS").as_deref() != Ok("1") {
+        if std::env::var("NEXTBORNO_EXPERIMENTAL_X11_HOTKEYS").as_deref() != Ok("1") {
             return Err("X11 RightAlt shortcuts are awaiting event-consumption validation".into());
         }
         let session = crate::platform::current_session_type();
@@ -42,7 +42,7 @@ impl PlatformNativeMonitor {
         let worker_state = state.clone();
         let (ready, startup) = mpsc::channel();
         let worker = std::thread::Builder::new()
-            .name("opentypeless-x11-keyboard".into())
+            .name("nextborno-x11-keyboard".into())
             .spawn(move || {
                 let mut keyboard = match X11Keyboard::connect(&session) {
                     Ok(keyboard) => keyboard,

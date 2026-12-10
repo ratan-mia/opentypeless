@@ -1,4 +1,4 @@
-export const DEVELOPMENT_CLOUD_PREFIX = '/__opentypeless_cloud'
+export const DEVELOPMENT_CLOUD_PREFIX = '/__nextborno_cloud'
 
 export async function cloudFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const source = input instanceof Request ? input.url : String(input)

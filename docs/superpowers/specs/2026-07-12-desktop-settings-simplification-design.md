@@ -1,4 +1,4 @@
-# OpenTypeless Desktop Settings Simplification Design
+# Next Borno Desktop Settings Simplification Design
 
 Date: 2026-07-12
 Status: Approved for implementation
@@ -7,7 +7,7 @@ Scope: Existing desktop Settings and signed-in password dialog only
 
 ## 1. Goal
 
-Make the existing P0/P1 desktop capabilities feel quiet, obvious, and native to the current OpenTypeless UI. Preserve every shipped behavior while reducing default copy, duplicated status UI, disabled controls, and power-user management chrome.
+Make the existing P0/P1 desktop capabilities feel quiet, obvious, and native to the current Next Borno UI. Preserve every shipped behavior while reducing default copy, duplicated status UI, disabled controls, and power-user management chrome.
 
 ## 2. Product Principles
 

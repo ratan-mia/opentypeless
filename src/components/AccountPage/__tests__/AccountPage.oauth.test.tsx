@@ -93,12 +93,12 @@ describe('AccountPage cancelled OAuth requests', () => {
       const complete = screen.getByRole('button', { name: 'Complete from clipboard' })
       fireEvent.click(complete)
       expect(readText).toHaveBeenCalledTimes(2)
-      await act(async () => finishOld('opentypeless://auth/callback?code=old-synthetic'))
+      await act(async () => finishOld('nextborno://auth/callback?code=old-synthetic'))
       fireEvent.click(complete)
       expect(readText).toHaveBeenCalledTimes(2)
-      await act(async () => finishNew('opentypeless://auth/callback?code=new-synthetic'))
+      await act(async () => finishNew('nextborno://auth/callback?code=new-synthetic'))
       expect(handleDeepLinkUrl).toHaveBeenCalledExactlyOnceWith(
-        'opentypeless://auth/callback?code=new-synthetic',
+        'nextborno://auth/callback?code=new-synthetic',
         expect.any(Function),
       )
     } finally {
@@ -127,11 +127,11 @@ describe('AccountPage cancelled OAuth requests', () => {
       fireEvent.click(complete)
     })
     expect(readText).toHaveBeenCalledTimes(1)
-    await act(async () => finishRead('opentypeless://auth/callback?code=synthetic'))
+    await act(async () => finishRead('nextborno://auth/callback?code=synthetic'))
   })
 
   it('passes the active login owner when completing from clipboard', async () => {
-    vi.mocked(readText).mockResolvedValueOnce('  opentypeless://auth/callback?code=synthetic  ')
+    vi.mocked(readText).mockResolvedValueOnce('  nextborno://auth/callback?code=synthetic  ')
     vi.mocked(handleDeepLinkUrl).mockResolvedValueOnce(true)
     mocks.claimCallback.mockResolvedValue('https://example.test/oauth')
     render(<AccountPage />)
@@ -142,7 +142,7 @@ describe('AccountPage cancelled OAuth requests', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Complete from clipboard' }))
     })
     expect(handleDeepLinkUrl).toHaveBeenCalledWith(
-      'opentypeless://auth/callback?code=synthetic',
+      'nextborno://auth/callback?code=synthetic',
       expect.any(Function),
     )
     const owner = vi.mocked(handleDeepLinkUrl).mock.calls[0][1]!
@@ -156,7 +156,7 @@ describe('AccountPage cancelled OAuth requests', () => {
     async (outcome) => {
       let finish!: (result: boolean) => void
       let fail!: (error: Error) => void
-      vi.mocked(readText).mockResolvedValueOnce('opentypeless://auth/callback?code=synthetic')
+      vi.mocked(readText).mockResolvedValueOnce('nextborno://auth/callback?code=synthetic')
       vi.mocked(handleDeepLinkUrl).mockReturnValueOnce(
         new Promise<boolean>((resolve, reject) => {
           finish = resolve
@@ -194,7 +194,7 @@ describe('AccountPage cancelled OAuth requests', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: 'Complete from clipboard' }))
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-    await act(async () => finishRead('opentypeless://auth/callback?code=synthetic'))
+    await act(async () => finishRead('nextborno://auth/callback?code=synthetic'))
     expect(handleDeepLinkUrl).not.toHaveBeenCalled()
     expect(screen.queryByText(i18n.t('account.oauthClipboardInvalid'))).not.toBeInTheDocument()
   })

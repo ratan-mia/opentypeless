@@ -275,7 +275,7 @@ cargo test platform
 - `npm run build`（TypeScript + Vite + onboarding 样式检查）通过；变更前端文件 ESLint（`--max-warnings 0`）通过。
 - 本机完整 Rust 库测试（`cargo test --locked --lib`）：**1898 项通过、2 项原有测试忽略、0 失败**；其中静音相关 35 项通过，包含 Windows 策略状态机与 macOS 既有路径。
 - 完整库及测试的 `cargo clippy --locked --lib --tests -- -D warnings`、`cargo fmt --check` 通过。
-- 2026-12-08：`tauri build --debug --bundles app --no-sign --ci --config src-tauri/tauri.macos-arm64-dev.conf.json -- --locked --offline` 通过，完成前端构建、macOS 应用编译/链接与打包。输出为 `src-tauri/target/debug/bundle/macos/OpenTypeless.app`，供本地开发验证；这是未签名开发版，不是已发布安装包，也不证明 Windows 实机效果。
+- 2026-12-08：`tauri build --debug --bundles app --no-sign --ci --config src-tauri/tauri.macos-arm64-dev.conf.json -- --locked --offline` 通过，完成前端构建、macOS 应用编译/链接与打包。输出为 `src-tauri/target/debug/bundle/macos/Next Borno.app`，供本地开发验证；这是未签名开发版，不是已发布安装包，也不证明 Windows 实机效果。
 - 直接引用实际 Rust 状态机和协议源码的独立测试：**29 项全部通过**（静音策略 14 项、协议 15 项），覆盖延迟取消、设备切换/断开、标记失败、不覆盖旧记录、外部接管、关闭开关、明确恢复、损坏记录和 GPT-6 请求规则。
 - 实际 Windows worker（使用项目同版本 Tauri 依赖）、COM adapter、状态机和协议源码及其测试在 `x86_64-pc-windows-msvc` 下 **`cargo clippy --tests -- -D warnings` 通过**。检查曾发现缺少 `Win32_System_Variant` feature 和 UTF-16 错误类型转换，已修正并重跑通过。
 - 上述独立 harness 验证 Windows worker、状态机、COM adapter 和协议，**不能替代完整 Tauri Windows 构建、链接、运行或设备测试**。本地完整 Rust 测试首次因缺少 CMake 停在已有 Opus 依赖构建，补齐临时工具后已重跑通过。

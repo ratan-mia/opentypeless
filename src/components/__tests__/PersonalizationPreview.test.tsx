@@ -9,7 +9,7 @@ afterEach(() => {
 
 it('restores the full branded shell without activating sidebar actions', () => {
   render(<PersonalizationPreview />)
-  expect(screen.getByText('OpenTypeless')).toBeInTheDocument()
+  expect(screen.getByText('Next Borno')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: '个性化' })).toHaveAttribute('aria-current', 'page')
   expect(screen.getByRole('button', { name: '账户' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: '帮助' })).toBeInTheDocument()

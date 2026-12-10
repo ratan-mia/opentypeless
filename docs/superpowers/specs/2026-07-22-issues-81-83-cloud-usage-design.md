@@ -2,8 +2,8 @@
 
 - Date: 2026-07-22
 - Status: TalkMore compatibility server deployed to Production with capability v2 disabled; desktop/cross-platform rollout pending; atomic quota cutover deferred
-- Repositories: `opentypeless` desktop and `talkmore` cloud service
-- Issues: [OpenTypeless #81](https://github.com/tover0314-w/opentypeless/issues/81), [OpenTypeless #83](https://github.com/tover0314-w/opentypeless/issues/83)
+- Repositories: `nextborno` desktop and `talkmore` cloud service
+- Issues: [Next Borno #81](https://github.com/tover0314-w/opentypeless/issues/81), [Next Borno #83](https://github.com/tover0314-w/opentypeless/issues/83)
 
 ## 1. Executive Summary
 
@@ -96,8 +96,8 @@ The remaining release gates are an authenticated end-to-end managed long-form Og
 
 ### 2.5 Desktop Runtime Checkpoint (2026-07-22)
 
-- Apple Silicon macOS successfully compiled and bundled the debug Tauri app at `src-tauri/target/debug/bundle/macos/OpenTypeless.app`; the generated bundle is arm64, ad-hoc signed, and includes the microphone usage description.
-- The debug app launched as a real macOS process and rendered Home and Settings without a crash. Speech Recognition displayed `Auto (recommended) — 30 seconds` for OpenTypeless Cloud and the explicit stale/unavailable-capability warning, proving that Production's disabled capability does not expose the 10-minute path.
+- Apple Silicon macOS successfully compiled and bundled the debug Tauri app at `src-tauri/target/debug/bundle/macos/Next Borno.app`; the generated bundle is arm64, ad-hoc signed, and includes the microphone usage description.
+- The debug app launched as a real macOS process and rendered Home and Settings without a crash. Speech Recognition displayed `Auto (recommended) — 30 seconds` for Next Borno Cloud and the explicit stale/unavailable-capability warning, proving that Production's disabled capability does not expose the 10-minute path.
 - The packaging command subsequently failed only when signing the updater archive because `TAURI_SIGNING_PRIVATE_KEY` is unavailable. The local debug `.app` is usable for QA, but it is not a releasable signed updater artifact.
 - The owner explicitly approved macOS Accessibility and microphone access for the debug bundle. System Settings shows both permissions enabled, the restarted app no longer reports an Accessibility blocker, and the default input remains the built-in MacBook Air microphone.
 - A controlled authenticated managed-Cloud short-WAV run disabled AI Polish, started recording after a local countdown, recorded for eight seconds, and stopped automatically. Capture readiness completed in 107 ms and `stop_recording` completed after the managed STT result in 4,539 ms. The newest local history row records `provider_kind = managed_cloud`, equal raw/polished text, and no output error; the owner confirmed the observed first-audio experience passed. AI Polish was restored to its original enabled setting afterward.
@@ -787,13 +787,13 @@ Order:
 Conceptual event:
 
 ```text
-event: opentypeless_usage
+event: nextborno_usage
 data: {"usageSnapshot":{...}}
 
 data: [DONE]
 ```
 
-Existing desktop parsers ignore JSON events without an OpenRouter `choices[].delta.content` field. The new parser recognizes `opentypeless_usage`. Content streaming and first-token latency are unchanged because reserve already occurs before the upstream request and settlement remains at stream completion.
+Existing desktop parsers ignore JSON events without an OpenRouter `choices[].delta.content` field. The new parser recognizes `nextborno_usage`. Content streaming and first-token latency are unchanged because reserve already occurs before the upstream request and settlement remains at stream completion.
 
 If the client cancels a stream, TalkMore settles partial usage as it does today. Because the connection is gone, no usage event can be delivered; the next successful operation or explicit account refresh corrects the device snapshot.
 

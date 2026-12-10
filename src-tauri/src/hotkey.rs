@@ -288,7 +288,7 @@ pub fn native_trigger_supported_on_platform(trigger: NativeHotkeyTrigger, platfo
         ),
         "linux" => {
             cfg!(target_os = "linux")
-                && std::env::var("OPENTYPELESS_EXPERIMENTAL_X11_HOTKEYS").as_deref() == Ok("1")
+                && std::env::var("NEXTBORNO_EXPERIMENTAL_X11_HOTKEYS").as_deref() == Ok("1")
                 && matches!(
                     trigger,
                     NativeHotkeyTrigger::RightAlt

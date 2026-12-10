@@ -81,7 +81,7 @@ describe('answer card result changes', () => {
   it.each([
     'file:///private/document',
     'javascript:alert',
-    'opentypeless://auth',
+    'nextborno://auth',
     'https://user:secret@example.com/docs',
   ])('does not expose an actionable answer link for %s', (address) => {
     const onOpenLink = vi.fn()

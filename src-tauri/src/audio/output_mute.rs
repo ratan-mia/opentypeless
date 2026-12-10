@@ -465,7 +465,7 @@ mod tests {
     #[test]
     fn marker_cleanup_accepts_absence_but_rejects_directory() {
         let directory =
-            std::env::temp_dir().join(format!("opentypeless-mute-marker-{}", uuid::Uuid::new_v4()));
+            std::env::temp_dir().join(format!("nextborno-mute-marker-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir(&directory).unwrap();
         let marker = directory.join("marker");
         assert!(remove_restore_marker(&marker));

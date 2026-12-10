@@ -71,7 +71,7 @@ const entry: HistoryEntry = {
   browser_access_status: 'not_applicable',
   provider_kind: 'local',
   raw_text: 'open type less',
-  polished_text: 'OpenTypeless',
+  polished_text: 'Next Borno',
   language: 'en',
   duration_ms: 1000,
   active_scene_id: null,
@@ -290,7 +290,7 @@ describe('History page', () => {
     expect(screen.queryByText('history.noResults')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'common.retry' }))
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull())
-    expect(await screen.findByText('OpenTypeless')).toBeInTheDocument()
+    expect(await screen.findByText('Next Borno')).toBeInTheDocument()
   })
 
   afterEach(async () => {
@@ -448,15 +448,15 @@ describe('History page', () => {
 
   it('filters dictations and Ask anything entries with tabs', () => {
     render(<History />)
-    expect(screen.getByText('OpenTypeless')).toBeInTheDocument()
+    expect(screen.getByText('Next Borno')).toBeInTheDocument()
     expect(screen.getByText('What is the weather?')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('tab', { name: 'history.tabs.ask' }))
-    expect(screen.queryByText('OpenTypeless')).toBeNull()
+    expect(screen.queryByText('Next Borno')).toBeNull()
     expect(screen.getByText('What is the weather?')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('tab', { name: 'history.tabs.dictate' }))
-    expect(screen.getByText('OpenTypeless')).toBeInTheDocument()
+    expect(screen.getByText('Next Borno')).toBeInTheDocument()
     expect(screen.queryByText('What is the weather?')).toBeNull()
   })
 
@@ -840,7 +840,7 @@ describe('History correction creation', () => {
       fireEvent.keyDown(window, { key: 'Escape' })
       expect(screen.getByRole('dialog', { name: 'history.createCorrection' })).toBeInTheDocument()
       expect(addCorrectionRule).toHaveBeenCalledOnce()
-      expect(addCorrectionRule).toHaveBeenCalledWith('open type less', 'OpenTypeless')
+      expect(addCorrectionRule).toHaveBeenCalledWith('open type less', 'Next Borno')
     } finally {
       await act(async () => finishSave())
     }
@@ -891,7 +891,7 @@ describe('History correction creation', () => {
       expect(log).toHaveBeenCalledWith('Failed to create correction from history')
       expect(log.mock.calls.flat().join(' ')).not.toContain('synthetic-private-rule')
       expect(screen.getByLabelText('dictionary.wrongPhrase')).toHaveValue('open type less')
-      expect(screen.getByLabelText('dictionary.correctPhrase')).toHaveValue('OpenTypeless')
+      expect(screen.getByLabelText('dictionary.correctPhrase')).toHaveValue('Next Borno')
       expect(useAppStore.getState().correctionRules).toEqual([])
       expect(screen.getByRole('button', { name: 'history.saveCorrection' })).toBeEnabled()
       fireEvent.click(screen.getByRole('button', { name: 'history.saveCorrection' }))
@@ -907,7 +907,7 @@ describe('History correction creation', () => {
     vi.clearAllMocks()
     vi.mocked(addCorrectionRule).mockResolvedValue(undefined)
     vi.mocked(getCorrectionRules).mockResolvedValue([
-      { id: 2, pattern: 'open type less', replacement: 'OpenTypeless', enabled: true },
+      { id: 2, pattern: 'open type less', replacement: 'Next Borno', enabled: true },
     ])
   })
 
@@ -927,12 +927,12 @@ describe('History correction creation', () => {
     const dialog = screen.getByRole('dialog', { name: 'history.createCorrection' })
     expect(dialog).toBeInTheDocument()
     expect(screen.getByLabelText('dictionary.wrongPhrase')).toHaveValue('open type less')
-    expect(screen.getByLabelText('dictionary.correctPhrase')).toHaveValue('OpenTypeless')
+    expect(screen.getByLabelText('dictionary.correctPhrase')).toHaveValue('Next Borno')
     expect(addCorrectionRule).not.toHaveBeenCalled()
 
     fireEvent.click(screen.getByRole('button', { name: 'history.saveCorrection' }))
     await waitFor(() => {
-      expect(addCorrectionRule).toHaveBeenCalledWith('open type less', 'OpenTypeless')
+      expect(addCorrectionRule).toHaveBeenCalledWith('open type less', 'Next Borno')
       expect(getCorrectionRules).toHaveBeenCalled()
       expect(useAppStore.getState().correctionRules).toHaveLength(1)
     })

@@ -8,15 +8,15 @@ import { fileURLToPath } from 'node:url'
 import { validateReleaseVersion } from '../validate-release-version.mjs'
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), 'opentypeless-version-'))
+  const root = mkdtempSync(join(tmpdir(), 'nextborno-version-'))
   mkdirSync(join(root, 'src-tauri'))
   writeFileSync(join(root, 'package.json'), JSON.stringify({ version: '1.1.64' }))
   writeFileSync(join(root, 'package-lock.json'), JSON.stringify({
     version: '1.1.64', packages: { '': { version: '1.1.64' } },
   }))
-  writeFileSync(join(root, 'src-tauri/Cargo.lock'), 'version = 4\n\n[[package]]\nname = "opentypeless"\nversion = "1.1.64"\n')
+  writeFileSync(join(root, 'src-tauri/Cargo.lock'), 'version = 4\n\n[[package]]\nname = "nextborno"\nversion = "1.1.64"\n')
   writeFileSync(join(root, 'src-tauri/tauri.conf.json'), JSON.stringify({ version: '1.1.64' }))
-  writeFileSync(join(root, 'src-tauri/Cargo.toml'), '[package]\nname = "opentypeless"\nversion = "1.1.64"\n\n[dependencies]\n')
+  writeFileSync(join(root, 'src-tauri/Cargo.toml'), '[package]\nname = "nextborno"\nversion = "1.1.64"\n\n[dependencies]\n')
   return root
 }
 
@@ -49,8 +49,8 @@ test('rejects mismatched npm lock root and package versions', () => {
 test('rejects missing, duplicate, or mismatched application Cargo lock entries', () => {
   for (const lock of [
     'version = 4\n',
-    '[[package]]\nname = "opentypeless"\nversion = "1.1.65"\n',
-    '[[package]]\nname = "opentypeless"\nversion = "1.1.64"\n'.repeat(2),
+    '[[package]]\nname = "nextborno"\nversion = "1.1.65"\n',
+    '[[package]]\nname = "nextborno"\nversion = "1.1.64"\n'.repeat(2),
   ]) {
     const root = fixture()
     try {
@@ -80,7 +80,7 @@ test('ignores unrelated dependency versions in the Cargo lock', () => {
   try {
     writeFileSync(join(root, 'src-tauri/Cargo.lock'),
       'version = 4\n\n[[package]]\nname = "dependency"\nversion = "9.0.0"\n\n' +
-      '[[package]]\nname = "opentypeless"\nversion = "1.1.64"\n')
+      '[[package]]\nname = "nextborno"\nversion = "1.1.64"\n')
     assert.equal(validateReleaseVersion(root, 'v1.1.64'), '1.1.64')
   } finally {
     rmSync(root, { recursive: true, force: true })
@@ -93,7 +93,7 @@ test('the CLI emits no release version when either lockfile is inconsistent', ()
     try {
       writeFileSync(join(root, file), file.endsWith('.json')
         ? JSON.stringify({ version: '1.1.65', packages: { '': { version: '1.1.64' } } })
-        : '[[package]]\nname = "opentypeless"\nversion = "1.1.65"\n')
+        : '[[package]]\nname = "nextborno"\nversion = "1.1.65"\n')
       const result = spawnSync(process.execPath, [
         fileURLToPath(new URL('../validate-release-version.mjs', import.meta.url)),
         'v1.1.64',

@@ -184,7 +184,7 @@ export function useHotkeyCapture(enabled: boolean) {
       )
         return
       window.dispatchEvent(
-        new CustomEvent('opentypeless:captured-binding', {
+        new CustomEvent('nextborno:captured-binding', {
           detail: { shortcut: payload.shortcut, pressed: payload.pressed },
         }),
       )

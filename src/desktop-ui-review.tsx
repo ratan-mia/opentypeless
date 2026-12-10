@@ -148,7 +148,7 @@ function DesktopUiReview() {
                     {
                       id: 1,
                       pattern: 'Open Type Less',
-                      replacement: 'OpenTypeless',
+                      replacement: 'Next Borno',
                       enabled: true,
                     },
                     { id: 2, pattern: 'Git Hub', replacement: 'GitHub', enabled: true },

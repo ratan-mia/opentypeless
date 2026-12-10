@@ -13,7 +13,7 @@
     "complete": "Fertig"
   },
   "app": {
-    "name": "OpenTypeless",
+    "name": "Next Borno",
     "tagline": "AI-Spracheingabe"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "output_wayland_clipboard_copy_only": "In die Zwischenablage kopiert. Auf Wayland bitte manuell einfügen."
   },
   "cloudRecovery": {
-    "title": "OpenTypeless Cloud ist vorübergehend nicht verfügbar",
+    "title": "Next Borno Cloud ist vorübergehend nicht verfügbar",
     "sttBody": "Cloud-Spracherkennung nicht verfügbar. Audio wurde nicht erneut gesendet.",
     "llmBody": "KI-Überarbeitung nicht verfügbar. Originaltext wurde beibehalten.",
     "tryAgain": "Erneut versuchen",
@@ -196,9 +196,9 @@
         "activity": "Meine Aktivität"
       },
       "previewTitle": {
-        "insights": "Meine OpenTypeless-Einblicke",
-        "highlights": "Meine OpenTypeless-Highlights",
-        "activity": "Meine OpenTypeless-Aktivität"
+        "insights": "Meine Next Borno-Einblicke",
+        "highlights": "Meine Next Borno-Highlights",
+        "activity": "Meine Next Borno-Aktivität"
       },
       "copyImage": "Bild kopieren",
       "downloadImage": "Bild herunterladen",
@@ -206,7 +206,7 @@
       "shareXPress": "Drücke",
       "shareXPaste": "um das Bild in deinen Beitrag einzufügen",
       "more": "Weitere Optionen zum Teilen",
-      "socialText": "Hier sind meine OpenTypeless-Einblicke.",
+      "socialText": "Hier sind meine Next Borno-Einblicke.",
       "dayUnit_one": "Tag",
       "dayUnit_other": "Tage",
       "dayUnit_few": "Tage",
@@ -270,11 +270,11 @@
     },
     "steps": {
       "welcome": "Willkommen",
-      "welcomeSub": "Richten Sie OpenTypeless in wenigen Schritten ein",
+      "welcomeSub": "Richten Sie Next Borno in wenigen Schritten ein",
       "signIn": "Anmelden",
       "signInSub": "Verbinden Sie Ihr Konto, um loszulegen",
       "chooseMode": "Modus wählen",
-      "chooseModeSub": "Wählen Sie, wie Sie OpenTypeless verwenden möchten",
+      "chooseModeSub": "Wählen Sie, wie Sie Next Borno verwenden möchten",
       "speechRecognition": "Spracherkennung",
       "speechRecognitionSub": "Konfigurieren Sie Ihren STT-Dienst",
       "aiPolish": "KI-Glättung",
@@ -339,7 +339,7 @@
       "appWritingModesSub": "Bearbeite Standardmodi fuer E-Mail, Chat, Dokumente und weitere Schreibweisen in Szenen."
     },
     "permissions": {
-      "subtitle": "OpenTypeless fragt nur nach Zugriff, wenn eine Funktion ihn braucht.",
+      "subtitle": "Next Borno fragt nur nach Zugriff, wenn eine Funktion ihn braucht.",
       "microphone": "Mikrofon",
       "microphoneDesc": "Ihre Stimme aufnehmen.",
       "textOutput": "Textausgabe",
@@ -579,7 +579,7 @@
     "test": "Testen",
     "connectionSuccess": "Verbindung erfolgreich",
     "connectionFailed": "Verbindung fehlgeschlagen",
-    "storedLocally": "Lokal auf Ihrem Gerät gespeichert. Wird niemals an OpenTypeless-Server gesendet.",
+    "storedLocally": "Lokal auf Ihrem Gerät gespeichert. Wird niemals an Next Borno-Server gesendet.",
     "credentialSaveFailed": "API-Schlüssel konnte nicht im OS-Tresor gespeichert werden. {{details}}",
     "sttLanguage": "Sprache",
     "model": "Modell",
@@ -762,11 +762,11 @@
     "search": "Suchen",
     "clearSearch": "Suche löschen",
     "emptyTitle": "Noch keine Wörter",
-    "emptyAll": "OpenTypeless merkt sich Ihre eigenen Namen und Wörter – automatisch aus Ihren Korrekturen gelernt oder manuell hinzugefügt.",
-    "emptyAuto": "OpenTypeless lernt Ihre eigenen Namen und Wörter automatisch aus Ihren Korrekturen und fügt sie Ihrem Wörterbuch hinzu.",
+    "emptyAll": "Next Borno merkt sich Ihre eigenen Namen und Wörter – automatisch aus Ihren Korrekturen gelernt oder manuell hinzugefügt.",
+    "emptyAuto": "Next Borno lernt Ihre eigenen Namen und Wörter automatisch aus Ihren Korrekturen und fügt sie Ihrem Wörterbuch hinzu.",
     "emptyManual": "Sie können Ihre eigenen Namen und Wörter manuell zu Ihrem Wörterbuch hinzufügen.",
     "noResults": "Keine Wörter passen zu Ihrer Suche.",
-    "tooltipAuto": "Automatisch von OpenTypeless hinzugefügt",
+    "tooltipAuto": "Automatisch von Next Borno hinzugefügt",
     "tooltipManual": "Manuell hinzugefügt",
     "moreActions": "Bearbeiten und löschen",
     "edit": "Bearbeiten",
@@ -788,7 +788,7 @@
     "deleteDescription": "„{{term}}“ wird endgültig gelöscht. Das kann nicht rückgängig gemacht werden.",
     "deleteSuccess": "„{{term}}“ gelöscht",
     "importCsv": "CSV importieren",
-    "importCsvTooltip": "Verwenden Sie eine einspaltige CSV-Datei mit einem Wort pro Zeile. TXT sowie OpenTypeless-JSON/CSV-Exporte funktionieren ebenfalls.",
+    "importCsvTooltip": "Verwenden Sie eine einspaltige CSV-Datei mit einem Wort pro Zeile. TXT sowie Next Borno-JSON/CSV-Exporte funktionieren ebenfalls.",
     "importWordCount": "{{count}} gültige Wörter in {{fileName}} gefunden",
     "importSkipped": "{{duplicates}} Duplikate und {{invalid}} ungültige Zeilen übersprungen.",
     "importEmpty": "Keine gültigen Wörter in {{fileName}} gefunden",
@@ -981,8 +981,8 @@
       "dismissed": "Die Transkription wurde verworfen.",
       "dismissedTooltip": "Diese Transkription wurde abgebrochen. Klicke zum Wiederherstellen auf „Erneut versuchen“.",
       "silent": "Die Aufnahme ist stumm.",
-      "silentTooltip": "OpenTypeless hat in der Aufnahme keine Wörter erkannt, deshalb ist diese Transkription leer.",
-      "interrupted": "Deine Transkription wurde unterbrochen. OpenTypeless kann sie aber erneut versuchen.",
+      "silentTooltip": "Next Borno hat in der Aufnahme keine Wörter erkannt, deshalb ist diese Transkription leer.",
+      "interrupted": "Deine Transkription wurde unterbrochen. Next Borno kann sie aber erneut versuchen.",
       "retry": "Erneut versuchen",
       "copyTranscript": "Transkript kopieren",
       "downloadAudio": "Audio herunterladen",
@@ -1085,7 +1085,7 @@
     }
   },
   "account": {
-    "networkError": "Die OpenTypeless-Cloud ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "networkError": "Die Next Borno-Cloud ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
     "verifyEmailDesc": "Wir haben dir einen Bestätigungslink per E-Mail gesendet. Öffne ihn und kehre dann zur Anmeldung zurück.",
     "license": "Lizenz",
     "lifetime": "Lebenslang",
@@ -1269,7 +1269,7 @@
       "unknownUpstream": "Das Limit des eigenen Servers ist unbekannt; ein sicherer Standardwert wird verwendet.",
       "unknownProvider": "Dieser Anbieter ist noch unbekannt; ein sicheres Limit wird verwendet.",
       "productSafety": "Ein vorsichtiges App-Limit für diesen Streaming-Anbieter.",
-      "managedCapability": "Automatisch für OpenTypeless Cloud festgelegt.",
+      "managedCapability": "Automatisch für Next Borno Cloud festgelegt.",
       "encoderFallback": "Der verwaltete Audio-Encoder war nicht verfügbar; für diese Aufnahme galt das kürzere lokale WAV-Sicherheitslimit.",
       "managedFallback": "Cloud-Funktionsdaten fehlen oder sind veraltet; daher gilt das sichere 30-Sekunden-Limit."
     }
@@ -1286,7 +1286,7 @@
       "siliconflow": "SiliconFlow",
       "appleSpeech": "Apple Speech (lokal)",
       "customWhisper": "Lokal / eigener Whisper-Dienst",
-      "cloud": "OpenTypeless-Cloud-Dienst"
+      "cloud": "Next Borno-Cloud-Dienst"
     },
     "llm": {
       "zhipu": "Zhipu",
@@ -1301,7 +1301,7 @@
       "claude": "Claude",
       "ollama": "Ollama (lokal)",
       "openrouter": "OpenRouter",
-      "cloud": "OpenTypeless-Cloud-Dienst"
+      "cloud": "Next Borno-Cloud-Dienst"
     }
   },
   "shell": {
@@ -1340,13 +1340,13 @@
     "speechEndpointDesc": "Offizieller Endpunkt, nur lesbar. Selbst gehostete Adressen sind in den Verbindungseinstellungen änderbar.",
     "recommended": "Empfohlen",
     "cloudTitle": "Diktieren ohne API-Schlüssel",
-    "cloudDescription": "OpenTypeless Cloud-Tarife und Kontokontingente ansehen.",
+    "cloudDescription": "Next Borno Cloud-Tarife und Kontokontingente ansehen.",
     "translationLanguageDesc": "Der Übersetzungs-Shortcut übersetzt Sprache in die gewählte Sprache.",
     "sttPresetDesc": "Wählen Sie die Voreinstellung Ihres selbst gehosteten Sprachdienstes.",
     "sttModelDesc": "Das Spracherkennungsmodell Ihres selbst gehosteten Dienstes.",
     "aiModel": "KI-Modell",
     "textProcessing": "Textverarbeitung",
-    "description": "Wähle die Spracherkennungs- und KI-Dienste, die OpenTypeless nutzt – OpenTypeless Cloud oder dein eigener Schlüssel.",
+    "description": "Wähle die Spracherkennungs- und KI-Dienste, die Next Borno nutzt – Next Borno Cloud oder dein eigener Schlüssel.",
     "speechDescription": "Wandelt deine Stimme in Text um.",
     "polishDescription": "Bereinigt, formatiert und übersetzt das Transkript.",
     "providerDesc": "Der Dienst, der deine Stimme in Text umwandelt.",
@@ -1374,7 +1374,7 @@
     "errorAlphanumeric": "Kurzbefehle dürfen nicht nur aus Buchstaben und Ziffern bestehen",
     "errorTooMany": "Kurzbefehle dürfen höchstens 3 Tasten haben",
     "errorPlatform": "Diese Taste wird auf diesem Betriebssystem nicht unterstützt.",
-    "errorNativeCombination": "OpenTypeless unterstützt diese Kombination noch nicht. Versuche einen anderen Kurzbefehl.",
+    "errorNativeCombination": "Next Borno unterstützt diese Kombination noch nicht. Versuche einen anderen Kurzbefehl.",
     "errorReserved": "Dieser Kurzbefehl ist für das System reserviert",
     "errorConsecutiveLetters": "Aufeinanderfolgende Buchstaben sind nicht erlaubt",
     "errorConsecutiveNumbers": "Aufeinanderfolgende Ziffern sind nicht erlaubt",
@@ -1426,7 +1426,7 @@
     "hideCapsuleDesc": "Zeigt die schwebende Leiste nur beim Diktieren.",
     "tryAskDesc": "Öffnet „Frag alles“ ohne Kurzbefehl.",
     "autoLearnDictionary": "Wörter aus meinen Korrekturen lernen",
-    "autoLearnDictionaryDesc": "Wenn Sie einen diktierten Namen oder Begriff direkt nach der Eingabe korrigieren, fügt OpenTypeless ihn Ihrem Wörterbuch hinzu. Das Textfeld wird nur auf diesem Gerät gelesen.",
+    "autoLearnDictionaryDesc": "Wenn Sie einen diktierten Namen oder Begriff direkt nach der Eingabe korrigieren, fügt Next Borno ihn Ihrem Wörterbuch hinzu. Das Textfeld wird nur auf diesem Gerät gelesen.",
     "muteWindowsScope": "Schaltet nach 0,5 Sekunden das Standard-Wiedergabegerät stumm. Bei Gerätewechsel bleibt das neue Gerät unverändert; nur das ursprüngliche wird wiederhergestellt.",
     "muteUnsupported": "Ausgabe-Stummschaltung wird hier nicht unterstützt.",
     "muteChecking": "Stummschaltung wird geprüft…",

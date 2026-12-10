@@ -74,7 +74,7 @@ describe('development cloud transport', () => {
       signal: new AbortController().signal,
     }
     await cloudFetch('https://www.opentypeless.com/api/auth/get-session', options)
-    expect(fetchMock).toHaveBeenCalledWith('/__opentypeless_cloud/api/auth/get-session', {
+    expect(fetchMock).toHaveBeenCalledWith('/__nextborno_cloud/api/auth/get-session', {
       ...options,
       redirect: 'error',
     })
@@ -99,7 +99,7 @@ describe('development cloud transport', () => {
         'https://www.opentypeless.com',
         true,
       ),
-    ).toBe('/__opentypeless_cloud/api/auth/get-session?refresh=true')
+    ).toBe('/__nextborno_cloud/api/auth/get-session?refresh=true')
     expect(
       cloudRequestUrl(
         'https://elsewhere.example/api/auth/get-session',
@@ -123,7 +123,7 @@ describe('development cloud transport', () => {
         'https://example.test/cloud/',
         true,
       ),
-    ).toBe('/__opentypeless_cloud/api/subscription/status')
+    ).toBe('/__nextborno_cloud/api/subscription/status')
     expect(
       cloudRequestUrl(
         'https://example.test/cloud-other/api/status',

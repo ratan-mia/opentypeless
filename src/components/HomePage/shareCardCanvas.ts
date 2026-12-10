@@ -285,7 +285,7 @@ function drawFooter(ctx: Ctx, width: number, height: number) {
   ctx.font = font(600, 13)
   ctx.fillStyle = COLOR.text
   ctx.textBaseline = 'middle'
-  ctx.fillText('OpenTypeless', PADDING + 18, top + 9.6)
+  ctx.fillText('Next Borno', PADDING + 18, top + 9.6)
   ctx.font = font(400, 11.2)
   ctx.fillStyle = COLOR.tertiary
   ctx.textAlign = 'right'

@@ -37,10 +37,10 @@ describe('Ask Anything Tauri wrappers', () => {
   it('invokes the ask_anything command with the trimmed question', async () => {
     vi.mocked(invoke).mockResolvedValueOnce('A short answer.')
 
-    const answer = await askAnything('  What is OpenTypeless?  ')
+    const answer = await askAnything('  What is Next Borno?  ')
 
     expect(answer).toBe('A short answer.')
-    expect(invoke).toHaveBeenCalledWith('ask_anything', { question: 'What is OpenTypeless?' })
+    expect(invoke).toHaveBeenCalledWith('ask_anything', { question: 'What is Next Borno?' })
   })
 
   it('invokes the ask hotkey update command independently from dictation hotkey', async () => {

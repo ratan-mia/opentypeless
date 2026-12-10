@@ -1,13 +1,13 @@
-# OpenTypeless AppSumo Lifetime Cloud Client Spec
+# Next Borno AppSumo Lifetime Cloud Client Spec
 
 Date: 2026-06-20
-Project: `opentypeless`
+Project: `nextborno`
 Companion spec: `talkmore/docs/2026-06-20-appsumo-lifetime-cloud-api-spec.md`
 Status: proposed for implementation after AppSumo pricing approval
 
 ## 1. Executive Summary
 
-OpenTypeless needs a client-side AppSumo readiness pass so lifetime buyers understand their cloud benefit as monthly cloud words, not STT hours or LLM tokens. The desktop app should keep BYOK as the unlimited/private path, while the managed cloud path becomes a clear AppSumo entitlement with a single usage meter, predictable over-quota behavior, and wording that matches the AppSumo listing.
+Next Borno needs a client-side AppSumo readiness pass so lifetime buyers understand their cloud benefit as monthly cloud words, not STT hours or LLM tokens. The desktop app should keep BYOK as the unlimited/private path, while the managed cloud path becomes a clear AppSumo entitlement with a single usage meter, predictable over-quota behavior, and wording that matches the AppSumo listing.
 
 The launch-safe AppSumo offer is a lifetime deal with three license tiers:
 
@@ -17,7 +17,7 @@ The launch-safe AppSumo offer is a lifetime deal with three license tiers:
 | License Tier 2 |  $149 |               700,000 | Power users and heavy writing |
 | License Tier 3 |  $299 |             1,250,000 | Founder/operator heavy usage  |
 
-This is competitive with current AppSumo voice writing deals without overexposing cloud COGS. WriteVoice lists $59/$139/$249 for 200,000/500,000/1,250,000 monthly dictation words. AI Dictation stacks $49 codes with 200k/400k/800k/1.2m words across the first four code levels. VoiceDash listed $59/$149/$299/$499 with 200k/600k/1.4m/3m monthly words and team features. Letterly is the outlier with $89+ lifetime codes and no word caps, but its economics and positioning are different enough that OpenTypeless should not copy "unlimited cloud" without stronger local/offline cost controls. A stretch Tier 3 of $329-349 for 1,500,000 words can be tested only after payout and COGS are proven.
+This is competitive with current AppSumo voice writing deals without overexposing cloud COGS. WriteVoice lists $59/$139/$249 for 200,000/500,000/1,250,000 monthly dictation words. AI Dictation stacks $49 codes with 200k/400k/800k/1.2m words across the first four code levels. VoiceDash listed $59/$149/$299/$499 with 200k/600k/1.4m/3m monthly words and team features. Letterly is the outlier with $89+ lifetime codes and no word caps, but its economics and positioning are different enough that Next Borno should not copy "unlimited cloud" without stronger local/offline cost controls. A stretch Tier 3 of $329-349 for 1,500,000 words can be tested only after payout and COGS are proven.
 
 ## 2. Current Client Baseline
 
@@ -89,7 +89,7 @@ Client decision:
 1. Do not implement AppSumo license activation in the desktop app unless the web flow is unavailable. Activation should primarily happen on opentypeless.com.
 2. Do not remove BYOK providers.
 3. Do not expose model names, token counts, or provider internals to end users.
-4. Do not implement team seats in OpenTypeless for this release.
+4. Do not implement team seats in Next Borno for this release.
 5. Do not add offline/local model features as part of this AppSumo client pass.
 
 ## 6. Target Users
@@ -97,7 +97,7 @@ Client decision:
 Primary user:
 
 1. AppSumo buyer who wants "it just works" cloud dictation and AI polish after signing in.
-2. Uses OpenTypeless in normal desktop text fields across email, docs, chat, and browser apps.
+2. Uses Next Borno in normal desktop text fields across email, docs, chat, and browser apps.
 3. Thinks in words/month, not seconds, tokens, or provider models.
 
 Secondary user:
@@ -142,7 +142,7 @@ Acceptance criteria:
 
 ### Story 3: User understands BYOK is separate
 
-As a power user, I want BYOK to remain unlimited and private, so I can keep using OpenTypeless after managed cloud quota is used.
+As a power user, I want BYOK to remain unlimited and private, so I can keep using Next Borno after managed cloud quota is used.
 
 Acceptance criteria:
 
@@ -220,7 +220,7 @@ Acceptance criteria:
 
 ## 8. API Contract
 
-OpenTypeless should accept the new TalkMore status shape:
+Next Borno should accept the new TalkMore status shape:
 
 ```ts
 type SubscriptionStatus = {
@@ -420,7 +420,7 @@ Guardrail metrics:
 
 | Risk                                       | Impact                                     | Mitigation                                                                                               |
 | ------------------------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Users compare to unlimited Letterly        | OpenTypeless may look capped               | Position BYOK as unlimited and privacy-friendly; position managed cloud as fair monthly included usage.  |
+| Users compare to unlimited Letterly        | Next Borno may look capped               | Position BYOK as unlimited and privacy-friendly; position managed cloud as fair monthly included usage.  |
 | Lifetime heavy users max out quota forever | Negative unit economics                    | Enforce monthly reset, no rollover, request-level limits, abuse controls, and model routing in TalkMore. |
 | Old clients cannot parse AppSumo plans     | Paid users see wrong state                 | Keep old fields and add tolerant client parsing before TalkMore switches.                                |
 | Showing model names creates support burden | Users ask for provider-specific guarantees | Hide model names; state that managed cloud routes to suitable production models.                         |

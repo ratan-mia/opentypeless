@@ -16,7 +16,7 @@ export function validateReleaseVersion(root, tag) {
   const versions = [...(packageSection ?? '').matchAll(/^version\s*=\s*"([^"]+)"\s*$/gm)]
   const cargoLock = readFileSync(resolve(root, 'src-tauri/Cargo.lock'), 'utf8')
   const lockedPackages = cargoLock.split(/^\[\[package\]\]\s*$/m).slice(1)
-    .filter((section) => /^name\s*=\s*"opentypeless"\s*$/m.test(section))
+    .filter((section) => /^name\s*=\s*"nextborno"\s*$/m.test(section))
   const lockedVersions = [...(lockedPackages[0] ?? '').matchAll(/^version\s*=\s*"([^"]+)"\s*$/gm)]
   if (packageVersion !== version || tauriVersion !== version ||
       npmLock.version !== version || npmLock.packages?.['']?.version !== version ||

@@ -128,16 +128,12 @@ async function openTypelessAuthRequest(
   throw new Error(safeMessage.trim() ? safeMessage : 'Authentication request failed')
 }
 
-export function requestOpenTypelessPasswordReset(email: string, locale: string): Promise<void> {
-  return openTypelessAuthRequest('/api/opentypeless/auth/request-password-reset', { email, locale })
+export function requestNextBornoPasswordReset(email: string, locale: string): Promise<void> {
+  return openTypelessAuthRequest('/api/nextborno/auth/request-password-reset', { email, locale })
 }
 
-export function setOpenTypelessPassword(newPassword: string): Promise<void> {
-  return openTypelessAuthRequest(
-    '/api/opentypeless/auth/set-password',
-    { newPassword },
-    newPassword,
-  )
+export function setNextBornoPassword(newPassword: string): Promise<void> {
+  return openTypelessAuthRequest('/api/nextborno/auth/set-password', { newPassword }, newPassword)
 }
 
 export const authClient = createAuthClient({

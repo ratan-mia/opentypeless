@@ -358,7 +358,7 @@ mod tests {
     #[test]
     fn speech_permission_errors_keep_their_specific_reason() {
         assert_eq!(
-            AppError::Config("Speech Recognition permission is denied for OpenTypeless".into())
+            AppError::Config("Speech Recognition permission is denied for Next Borno".into())
                 .to_user_error()
                 .code,
             "speech_permission_required"

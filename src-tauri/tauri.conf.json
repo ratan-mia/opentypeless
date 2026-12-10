@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "OpenTypeless",
+  "productName": "Next Borno",
   "version": "1.1.97",
-  "identifier": "com.opentypeless.app",
+  "identifier": "com.redonext.nextborno",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "OpenTypeless",
+        "title": "Next Borno",
         "width": 1080,
         "height": 750,
         "minWidth": 988,
@@ -32,7 +32,7 @@
       },
       {
         "label": "capsule",
-        "title": "OpenTypeless Capsule",
+        "title": "Next Borno Capsule",
         "width": 80,
         "height": 80,
         "resizable": false,
@@ -49,7 +49,7 @@
       },
       {
         "label": "ask",
-        "title": "OpenTypeless Ask",
+        "title": "Next Borno Ask",
         "width": 800,
         "height": 560,
         "minWidth": 480,
@@ -66,7 +66,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.opentypeless.com https://accounts.google.com https://github.com"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://wdbfikgsalwazaqppkka.supabase.co https://*.opentypeless.com https://accounts.google.com https://github.com"
     }
   },
   "plugins": {
@@ -78,7 +78,7 @@
     },
     "deep-link": {
       "desktop": {
-        "schemes": ["opentypeless"]
+        "schemes": ["nextborno"]
       }
     }
   },
