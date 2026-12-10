@@ -132,6 +132,7 @@ mod tests {
             ("assemblyai", "AssemblyAI"),
             ("aliyun-qwen3-asr", "Aliyun Qwen3 Realtime ASR"),
             ("volcengine-doubao", "Volcengine Doubao Realtime ASR"),
+            ("openrouter", "openrouter"),
             ("glm-asr", "glm-asr"),
             ("openai-whisper", "openai-whisper"),
             ("groq-whisper", "groq-whisper"),

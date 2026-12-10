@@ -9,6 +9,7 @@ import { useInteractionSounds } from './hooks/useInteractionSounds'
 import { useTheme } from './hooks/useTheme'
 import { useAppStore } from './stores/appStore'
 import { useAuthStore } from './stores/authStore'
+import { startProfileSync } from './stores/profileStore'
 import { useRoute } from './lib/router'
 import {
   loadOnboardingCompleted,
@@ -158,7 +159,12 @@ function MainApp() {
 
   useEffect(() => {
     void useAuthStore.getState().initialize()
-    return initDeepLinkListener()
+    const stopProfileSync = startProfileSync()
+    const stopDeepLinks = initDeepLinkListener()
+    return () => {
+      stopProfileSync()
+      stopDeepLinks()
+    }
   }, [])
 
   const startupFailed = loadError || configSyncStatus === 'error'

@@ -17,6 +17,7 @@ vi.mock('../../hooks/useCapsulePractice', () => ({ useCapsulePractice: () => {} 
 vi.mock('../../hooks/useUpdateEvents', () => ({ useMainUpdateEvents: () => {} }))
 vi.mock('../../hooks/useInteractionSounds', () => ({ useInteractionSounds: () => {} }))
 vi.mock('../../lib/deep-link', () => ({ initDeepLinkListener: vi.fn(() => vi.fn()) }))
+vi.mock('../../stores/profileStore', () => ({ startProfileSync: vi.fn(() => vi.fn()) }))
 vi.mock('../../lib/router', () => ({
   useRoute: () => ({ page: 'home', route: 'home', navigate: vi.fn(), closeModal: vi.fn() }),
 }))

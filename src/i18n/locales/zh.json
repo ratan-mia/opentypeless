@@ -376,7 +376,22 @@
       "byok": "自带密钥",
       "byokDesc": "使用你自己的 API 密钥",
       "unlimitedUsage": "使用自己的密钥无限制",
-      "providersSupported": "支持多个服务商"
+      "providersSupported": "支持多个服务商",
+      "openrouterTitle": "使用 OpenRouter 和你自己的密钥",
+      "openrouterDesc": "一个 OpenRouter 密钥即可让 AI 写作使用数百个模型。再添加一个语音密钥，例如支持孟加拉语的 Groq Whisper。",
+      "openrouterOneKey": "一个密钥用所有 AI 模型",
+      "payAsYouGo": "按用量付费",
+      "keysInKeychain": "密钥保存在系统钥匙串中",
+      "localTitle": "在本机私密运行",
+      "localDescMac": "Apple 本机语音识别和 Ollama 模型在你的 Mac 上运行，数据不会离开电脑。",
+      "localDescOther": "语音使用你自己的 Whisper 服务器，写作使用 Ollama，数据不会离开你的网络。",
+      "worksOffline": "可离线使用",
+      "staysOnDevice": "你的内容留在本机",
+      "cloudTitle": "Next Borno Cloud",
+      "cloudDesc": "通过你的 Next Borno 账户使用语音和写作，无需管理密钥。",
+      "comingSoon": "即将推出",
+      "cloudAccountReady": "你的账户已就绪：{{email}}",
+      "cloudAccountNeeded": "使用你的 Next Borno 账户。现在登录，上线后即可使用。"
     },
     "layout": {
       "skip": "跳过",
@@ -397,6 +412,12 @@
       "privacy": "隐私与安全性",
       "privacyDesc": "允许 {{app}} 把文字输入到你正在使用的应用中，随时可以更改。",
       "sample": "大家好，同步一下：本周五的发布进度正常。"
+    },
+    "welcomeHero": {
+      "title": "欢迎使用 Next Borno",
+      "exampleLabel": "示例：把口述的 Banglish 写成孟加拉语",
+      "youSay": "你说",
+      "weWrite": "Next Borno 写出"
     }
   },
   "capsule": {
@@ -1216,7 +1237,30 @@
     "emailVerified": "邮箱已验证",
     "emailNotVerified": "邮箱未验证",
     "localFirstNote": "你的历史记录、词典和 API 密钥都保存在这台电脑上。",
-    "emailRateLimited": "过去一小时内发送的注册邮件过多，请稍后再试。"
+    "emailRateLimited": "过去一小时内发送的注册邮件过多，请稍后再试。",
+    "profile": {
+      "title": "个人资料",
+      "subtitle": "保存在你的 Next Borno 账户中，可在其他设备上使用。",
+      "fullName": "全名",
+      "preferredName": "称呼",
+      "designation": "职位",
+      "company": "公司",
+      "location": "所在地",
+      "language": "写作语言",
+      "linkedin": "LinkedIn 链接",
+      "portfolio": "作品集链接",
+      "summary": "职业简介",
+      "save": "保存资料",
+      "saved": "资料已保存",
+      "loadFailed": "无法加载你的资料。请检查网络后重新打开此页面。",
+      "saveFailed": "无法保存你的资料。请检查网络后重试。",
+      "invalidUrl": "链接必须以 https:// 或 http:// 开头。",
+      "languages": {
+        "en": "English",
+        "bn": "বাংলা (Bangla)",
+        "banglish": "Banglish"
+      }
+    }
   },
   "error": {
     "somethingWentWrong": "出了点问题",
@@ -1301,6 +1345,7 @@
   },
   "providers": {
     "stt": {
+      "openrouter": "OpenRouter",
       "deepgram": "Deepgram Nova-3",
       "assemblyai": "AssemblyAI",
       "aliyunQwen3Asr": "阿里云 Qwen3 实时语音识别",

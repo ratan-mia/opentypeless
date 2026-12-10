@@ -10,6 +10,11 @@ fn ensure_model_configuration_window(label: &str) -> Result<(), String> {
     }
 }
 
+/// OpenRouter/Anthropic and other modern chat models often emit no visible
+/// content at max_tokens=1 (finish_reason=length, content=null). Use a small
+/// budget so connection probes still validate a real completion shape.
+const MODEL_PROBE_MAX_TOKENS: u32 = 16;
+
 #[tauri::command]
 pub fn get_llm_model_capability(
     provider: String,
@@ -127,7 +132,7 @@ pub async fn test_llm_connection<R: tauri::Runtime>(
         &base_url,
         &model,
         vec![serde_json::json!({"role": "user", "content": "hi"})],
-        1,
+        MODEL_PROBE_MAX_TOKENS,
         0.3,
         false,
     );
@@ -143,7 +148,7 @@ pub async fn test_llm_connection<R: tauri::Runtime>(
         .map_err(crate::error::request_error_message)?;
 
     if !resp.status().is_success() {
-        return Ok(false);
+        return Err(benchmark_error_message(resp, &api_key).await);
     }
     validate_model_probe_response(resp).await?;
     Ok(true)
@@ -163,7 +168,13 @@ async fn validate_model_probe_response(response: reqwest::Response) -> Result<()
         .and_then(|choices| choices.first())
         .is_some_and(|choice| {
             let message = &choice["message"];
+            let has_finish_reason = choice
+                .get("finish_reason")
+                .is_some_and(|reason| reason.is_string() || reason.is_null());
+            // Token-limited OpenRouter/Anthropic replies can return content=null
+            // with finish_reason=length and no tool calls.
             message["content"].is_string()
+                || (message["content"].is_null() && has_finish_reason)
                 || message["reasoning_content"].is_string()
                 || message["tool_calls"]
                     .as_array()
@@ -370,6 +381,9 @@ mod tests {
             r#"{"error":null,"choices":[{"message":{"content":""}}]}"#,
             r#"{"choices":[{"message":{"reasoning_content":"Synthetic reasoning"}}]}"#,
             r#"{"choices":[{"message":{"content":null,"tool_calls":[{"id":"synthetic-call","type":"function","function":{"name":"synthetic","arguments":"{}"}}]}}]}"#,
+            // OpenRouter/Claude can exhaust a tiny token budget with null content.
+            r#"{"choices":[{"message":{"content":null,"role":"assistant"},"finish_reason":"length"}]}"#,
+            r#"{"choices":[{"message":{"content":null},"finish_reason":null}]}"#,
         ] {
             let response = benchmark_error_response("", body).await;
             validate_model_probe_response(response).await.unwrap();
@@ -554,7 +568,7 @@ mod tests {
                 let body: serde_json::Value =
                     serde_json::from_str(request.split("\r\n\r\n").nth(1).unwrap()).unwrap();
                 assert_eq!(body["model"], "synthetic-model");
-                assert_eq!(body["max_tokens"], 1);
+                assert_eq!(body["max_tokens"], MODEL_PROBE_MAX_TOKENS);
                 assert_eq!(body["stream"], false);
             }
             let authorization = request
@@ -1020,7 +1034,7 @@ pub async fn bench_llm_connection<R: tauri::Runtime>(
         &base_url,
         &model,
         vec![serde_json::json!({"role": "user", "content": "hi"})],
-        1,
+        MODEL_PROBE_MAX_TOKENS,
         0.3,
         false,
     );

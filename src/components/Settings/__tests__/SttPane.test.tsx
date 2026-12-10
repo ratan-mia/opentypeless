@@ -18,6 +18,11 @@ vi.mock('react-i18next', () => ({
         'settings.test': 'Test',
         'settings.enterApiKey': 'Enter API Key',
         'settings.connectionSuccess': 'Connection successful',
+        'settings.connectionSuccessDetail': 'Connected in {{ms}}ms. Your key is saved on this device.',
+        'settings.speechReadyNext': 'Speech is ready. Next, set up AI writing below.',
+        'settings.continueToAiWriting': 'Continue to AI writing',
+        'settings.aiWritingReadyNext': 'AI writing is ready. You can dictate from Home.',
+        'settings.tryDictation': 'Go to Home',
         'settings.connectionFailed': 'Connection failed',
         'settings.storedLocally': 'Stored locally',
         'settings.sttLanguage': 'STT Language',
@@ -82,6 +87,14 @@ vi.mock('react-i18next', () => ({
         'providers.stt.aliyunQwen3Asr': 'Aliyun Qwen3 Realtime ASR',
         'providers.stt.volcengineDoubao': 'Volcengine Doubao Realtime ASR',
         'providers.stt.appleSpeech': 'Apple Speech (Local)',
+        'providers.stt.openrouter': 'OpenRouter',
+        'modelsPage.moreProviders': 'All providers',
+        'modelsPage.pickProvider': 'Choose how Next Borno hears you',
+        'modelsPage.recommended': 'Recommended',
+        'modelsPage.openrouterSpeechHint':
+          'Uses Whisper Large V3 through OpenRouter. One key can also power AI writing.',
+        'modelsPage.openrouterSpeechModel': 'Speech model',
+        'modelsPage.useWritingKey': 'Use AI writing key',
       }
       return Object.entries(values ?? {}).reduce(
         (text, [name, value]) => text.replace(`{{${name}}}`, String(value)),
@@ -285,7 +298,7 @@ describe('SttPane', () => {
     mockAppStore.config.stt_api_key = 'test-key'
     render(<SttPane />)
     fireEvent.click(screen.getByRole('button', { name: 'Test' }))
-    chooseOption(screen.getByRole('combobox', { name: 'Provider' }), 'openai-whisper')
+    chooseOption(screen.getByRole('combobox', { name: 'All providers' }), 'openai-whisper')
     finish(100)
     await Promise.resolve()
     await Promise.resolve()
@@ -389,10 +402,14 @@ describe('SttPane', () => {
     const button = screen.getByRole('button', { name: 'Test' })
     fireEvent.click(button)
     fireEvent.click(button)
-    expect(tauri.benchSttConnection).toHaveBeenCalledTimes(1)
+    await waitFor(() => {
+      expect(tauri.benchSttConnection).toHaveBeenCalledTimes(1)
+    })
     await act(async () => finish(100))
     fireEvent.click(button)
-    expect(tauri.benchSttConnection).toHaveBeenCalledTimes(2)
+    await waitFor(() => {
+      expect(tauri.benchSttConnection).toHaveBeenCalledTimes(2)
+    })
   })
 
   describe('Provider selection', () => {
@@ -401,6 +418,17 @@ describe('SttPane', () => {
       const selects = screen.getAllByRole('combobox')
       const providerSelect = selects[0] // First select is provider
       expect(selectedValue(providerSelect)).toBe('deepgram')
+    })
+
+    it('lists OpenRouter speech as a featured STT provider', () => {
+      render(<SttPane />)
+      expect(selectOptions(screen.getByRole('combobox', { name: 'All providers' }))).toContainEqual(
+        {
+          label: 'OpenRouter · Recommended',
+          value: 'openrouter',
+        },
+      )
+      expect(screen.getByRole('radio', { name: /OpenRouter/i })).toBeInTheDocument()
     })
 
     it('lists Volcengine Doubao realtime ASR as an STT provider', () => {
@@ -1112,7 +1140,9 @@ describe('SttPane', () => {
       mockAppStore.sttLatencyMs = 234
 
       render(<SttPane />)
-      expect(screen.getByText('234ms')).toBeInTheDocument()
+      expect(
+        screen.getByText('Connected in 234ms. Your key is saved on this device.'),
+      ).toBeInTheDocument()
     })
 
     it('displays generic success message when latency is null', () => {
@@ -1187,7 +1217,9 @@ describe('SttPane', () => {
       const { container } = render(<SttPane />)
 
       // Verify latency is displayed
-      expect(screen.getByText('234ms')).toBeInTheDocument()
+      expect(
+        screen.getByText('Connected in 234ms. Your key is saved on this device.'),
+      ).toBeInTheDocument()
 
       // Change API key
       const input = container.querySelector(

@@ -4881,6 +4881,10 @@ impl PipelineHandle {
                 let base = crate::api_base_url();
                 Some((format!("{}/api/proxy/stt", base), true))
             }
+            "openrouter" => Some((
+                "https://openrouter.ai/api/v1/audio/transcriptions".to_string(),
+                false,
+            )),
             "glm-asr" => Some((
                 "https://open.bigmodel.cn/api/paas/v4/audio/transcriptions".to_string(),
                 false,

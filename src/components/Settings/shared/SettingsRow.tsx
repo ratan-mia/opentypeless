@@ -6,6 +6,7 @@ export function SettingsSection({
   action,
   children,
   label,
+  id,
 }: {
   icon?: LucideIcon
   title: string
@@ -13,9 +14,10 @@ export function SettingsSection({
   children: React.ReactNode
   /** Accessible name for the group; defaults to the title. */
   label?: string
+  id?: string
 }) {
   return (
-    <section aria-label={label ?? title} className="settings-section mb-8 last:mb-0">
+    <section id={id} aria-label={label ?? title} className="settings-section mb-8 last:mb-0">
       <div className="mb-1 flex items-center gap-2 border-b border-border-thin pb-4">
         <h3 className="m-0 flex min-w-0 flex-1 items-center gap-2 text-[16px] font-medium leading-6 text-text-tertiary">
           {Icon && <Icon size={18} strokeWidth={1.8} />}

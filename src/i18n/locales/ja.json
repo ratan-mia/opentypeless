@@ -376,7 +376,22 @@
       "byok": "独自キーを使用",
       "byokDesc": "独自のAPIキーを使用します",
       "unlimitedUsage": "独自キーで使い放題",
-      "providersSupported": "複数プロバイダー対応"
+      "providersSupported": "複数プロバイダー対応",
+      "openrouterTitle": "OpenRouter で自分のキーを使う",
+      "openrouterDesc": "OpenRouter のキー1つで、AI 文章作成に数百のモデルを使えます。ベンガル語に対応した Groq Whisper などの音声キーも追加してください。",
+      "openrouterOneKey": "すべての AI モデルにキー1つ",
+      "payAsYouGo": "使った分だけ支払い",
+      "keysInKeychain": "キーはシステムのキーチェーンに保存",
+      "localTitle": "このデバイスでプライベートに",
+      "localDescMac": "Apple のオンデバイス音声認識と Ollama モデルが Mac 上で動作します。データはコンピューターの外に出ません。",
+      "localDescOther": "音声には自分の Whisper サーバー、文章には Ollama を使います。データはネットワークの外に出ません。",
+      "worksOffline": "オフラインで動作",
+      "staysOnDevice": "言葉はこのデバイスに留まります",
+      "cloudTitle": "Next Borno Cloud",
+      "cloudDesc": "Next Borno アカウントで音声と文章作成。キーの管理は不要です。",
+      "comingSoon": "近日公開",
+      "cloudAccountReady": "アカウントの準備ができています：{{email}}",
+      "cloudAccountNeeded": "Next Borno アカウントを使います。公開時に備えてサインインしておきましょう。"
     },
     "layout": {
       "skip": "スキップ",
@@ -397,6 +412,12 @@
       "privacy": "プライバシーとセキュリティ",
       "privacyDesc": "{{app}} が使用中のアプリに入力できるよう許可します。いつでも変更できます。",
       "sample": "皆さん、共有です。金曜日のリリースは予定どおりです。"
+    },
+    "welcomeHero": {
+      "title": "Next Borno へようこそ",
+      "exampleLabel": "例：話したバングリッシュをベンガル語で入力",
+      "youSay": "あなたの発話",
+      "weWrite": "Next Borno の入力"
     }
   },
   "capsule": {
@@ -1216,7 +1237,30 @@
     "emailVerified": "メール確認済み",
     "emailNotVerified": "メール未確認",
     "localFirstNote": "履歴・辞書・API キーはこのコンピューターに保存されます。",
-    "emailRateLimited": "直近1時間に送信された登録メールが多すぎます。しばらく待ってから再試行してください。"
+    "emailRateLimited": "直近1時間に送信された登録メールが多すぎます。しばらく待ってから再試行してください。",
+    "profile": {
+      "title": "プロフィール",
+      "subtitle": "Next Borno アカウントに保存され、他のデバイスでも使えます。",
+      "fullName": "氏名",
+      "preferredName": "呼び名",
+      "designation": "役職",
+      "company": "会社",
+      "location": "所在地",
+      "language": "書く言語",
+      "linkedin": "LinkedIn の URL",
+      "portfolio": "ポートフォリオの URL",
+      "summary": "職務概要",
+      "save": "プロフィールを保存",
+      "saved": "プロフィールを保存しました",
+      "loadFailed": "プロフィールを読み込めませんでした。接続を確認してこのページを開き直してください。",
+      "saveFailed": "プロフィールを保存できませんでした。接続を確認して再試行してください。",
+      "invalidUrl": "リンクは https:// または http:// で始めてください。",
+      "languages": {
+        "en": "English",
+        "bn": "বাংলা (Bangla)",
+        "banglish": "Banglish"
+      }
+    }
   },
   "error": {
     "somethingWentWrong": "問題が発生しました",
@@ -1301,6 +1345,7 @@
   },
   "providers": {
     "stt": {
+      "openrouter": "OpenRouter",
       "deepgram": "Deepgram Nova-3",
       "assemblyai": "AssemblyAI",
       "aliyunQwen3Asr": "Aliyun Qwen3 リアルタイム ASR",

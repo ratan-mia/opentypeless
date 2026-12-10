@@ -376,7 +376,22 @@
       "byok": "직접 키 사용",
       "byokDesc": "자신의 API 키를 사용하세요",
       "unlimitedUsage": "자신의 키로 무제한 사용",
-      "providersSupported": "여러 제공자 지원"
+      "providersSupported": "여러 제공자 지원",
+      "openrouterTitle": "OpenRouter로 내 키 사용",
+      "openrouterDesc": "OpenRouter 키 하나로 AI 글쓰기에서 수백 개의 모델을 쓸 수 있습니다. 벵골어를 이해하는 Groq Whisper 같은 음성 키도 추가하세요.",
+      "openrouterOneKey": "모든 AI 모델에 키 하나",
+      "payAsYouGo": "사용한 만큼만 결제",
+      "keysInKeychain": "키는 시스템 키체인에 보관",
+      "localTitle": "이 기기에서 비공개로",
+      "localDescMac": "Apple 온디바이스 음성 인식과 Ollama 모델이 Mac에서 실행됩니다. 컴퓨터 밖으로 아무것도 나가지 않습니다.",
+      "localDescOther": "음성은 내 Whisper 서버, 글쓰기는 Ollama를 사용합니다. 네트워크 밖으로 아무것도 나가지 않습니다.",
+      "worksOffline": "오프라인에서 작동",
+      "staysOnDevice": "내 말은 이 기기에 남습니다",
+      "cloudTitle": "Next Borno Cloud",
+      "cloudDesc": "Next Borno 계정으로 음성과 글쓰기를 이용하세요. 키 관리가 필요 없습니다.",
+      "comingSoon": "곧 제공",
+      "cloudAccountReady": "계정이 준비되었습니다: {{email}}",
+      "cloudAccountNeeded": "Next Borno 계정을 사용합니다. 출시 때 바로 쓰려면 로그인해 두세요."
     },
     "layout": {
       "skip": "건너뛰기",
@@ -397,6 +412,12 @@
       "privacy": "개인정보 보호 및 보안",
       "privacyDesc": "{{app}}이(가) 사용 중인 앱에 입력할 수 있도록 허용하세요. 언제든 바꿀 수 있어요.",
       "sample": "안녕하세요, 금요일 배포는 일정대로 진행 중입니다."
+    },
+    "welcomeHero": {
+      "title": "Next Borno에 오신 것을 환영합니다",
+      "exampleLabel": "예: 말한 뱅글리시를 벵골어로 입력",
+      "youSay": "말한 내용",
+      "weWrite": "Next Borno가 쓴 내용"
     }
   },
   "capsule": {
@@ -1216,7 +1237,30 @@
     "emailVerified": "이메일 인증됨",
     "emailNotVerified": "이메일 미인증",
     "localFirstNote": "기록, 사전, API 키는 이 컴퓨터에만 저장됩니다.",
-    "emailRateLimited": "지난 1시간 동안 가입 이메일이 너무 많이 전송되었습니다. 잠시 후 다시 시도하세요."
+    "emailRateLimited": "지난 1시간 동안 가입 이메일이 너무 많이 전송되었습니다. 잠시 후 다시 시도하세요.",
+    "profile": {
+      "title": "프로필",
+      "subtitle": "Next Borno 계정에 저장되어 다른 기기에서도 사용할 수 있습니다.",
+      "fullName": "이름",
+      "preferredName": "부를 이름",
+      "designation": "직함",
+      "company": "회사",
+      "location": "지역",
+      "language": "작성 언어",
+      "linkedin": "LinkedIn URL",
+      "portfolio": "포트폴리오 URL",
+      "summary": "경력 요약",
+      "save": "프로필 저장",
+      "saved": "프로필을 저장했습니다",
+      "loadFailed": "프로필을 불러오지 못했습니다. 연결을 확인하고 이 페이지를 다시 여세요.",
+      "saveFailed": "프로필을 저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+      "invalidUrl": "링크는 https:// 또는 http://로 시작해야 합니다.",
+      "languages": {
+        "en": "English",
+        "bn": "বাংলা (Bangla)",
+        "banglish": "Banglish"
+      }
+    }
   },
   "error": {
     "somethingWentWrong": "문제가 발생했습니다",
@@ -1301,6 +1345,7 @@
   },
   "providers": {
     "stt": {
+      "openrouter": "OpenRouter",
       "deepgram": "Deepgram Nova-3",
       "assemblyai": "AssemblyAI",
       "aliyunQwen3Asr": "Aliyun Qwen3 실시간 ASR",

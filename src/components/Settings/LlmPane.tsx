@@ -51,6 +51,7 @@ function ModelGroup({
   if (!enabled) return <>{children}</>
   return (
     <SettingsSection
+      id={processing ? 'models-text-processing' : 'models-ai-writing'}
       icon={processing ? SlidersHorizontal : Sparkles}
       title={t(processing ? 'modelsPage.textProcessing' : 'modelsPage.aiModel')}
     >
@@ -332,6 +333,7 @@ export function LlmPane({
     setLlmLatencyMs(null)
     setTestErrorMessage(null)
     try {
+      await flushCredential()
       const ms = await benchLlmConnection(
         llmApiKey,
         config.llm_provider,
@@ -377,10 +379,32 @@ export function LlmPane({
   const connectionFeedback = (
     <>
       {llmTestStatus === 'success' && (
-        <p className="m-0 flex items-center gap-1 text-[12px] text-success">
-          <CheckCircle2 size={13} />{' '}
-          {llmLatencyMs !== null ? `${llmLatencyMs}ms` : t('settings.connectionSuccess')}
-        </p>
+        <div className="flex flex-col items-start gap-2 rounded-[10px] border border-success/25 bg-success/10 px-3 py-2.5">
+          <p className="m-0 flex items-start gap-1.5 text-[12px] leading-5 text-success">
+            <CheckCircle2 size={14} className="mt-[1px] shrink-0" />
+            <span>
+              {llmLatencyMs !== null
+                ? t('settings.connectionSuccessDetail', { ms: llmLatencyMs })
+                : t('settings.connectionSuccess')}
+            </span>
+          </p>
+          {grouped && (
+            <>
+              <p className="m-0 text-[12px] leading-5 text-text-secondary">
+                {t('settings.aiWritingReadyNext')}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.hash = '#/'
+                }}
+                className="btn-accent h-9 cursor-pointer px-3 text-[12px] font-medium"
+              >
+                {t('settings.tryDictation')}
+              </button>
+            </>
+          )}
+        </div>
       )}
       {(llmTestStatus === 'error' || testErrorMessage) && (
         <div className="flex items-start gap-1 text-[12px] text-error">

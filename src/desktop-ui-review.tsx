@@ -17,9 +17,11 @@ import { History } from './components/History'
 import { AskAnswerCard } from './components/AskPanel/AskAnswerCard'
 import { CorrectionsTab } from './components/Dictionary/CorrectionsTab'
 import { HomePage } from './components/HomePage'
+import { WelcomeStep } from './components/Onboarding/WelcomeStep'
 
 function DesktopUiReview() {
   const [page, setPage] = useState<
+    | 'welcome'
     | 'home'
     | 'account'
     | 'onboarding'
@@ -29,7 +31,7 @@ function DesktopUiReview() {
     | 'history'
     | 'ask'
     | 'corrections'
-  >('home')
+  >('welcome')
   const [dark, setDark] = useState(false)
   const [language, setLanguage] = useState('en')
   const [notice, setNotice] = useState('当前生产组件预览，不是重新设计稿。未连接账户或原生应用。')
@@ -40,6 +42,7 @@ function DesktopUiReview() {
           <strong>桌面 UI Review</strong>
           {(
             [
+              ['welcome', 'Welcome'],
               ['home', '首页 Home'],
               ['account', '账户登录 / 注册'],
               ['onboarding', '首次引导账户'],
@@ -105,6 +108,26 @@ function DesktopUiReview() {
             }
           }}
         >
+          {page === 'welcome' && (
+            <OnboardingLayout
+              step={0}
+              totalSteps={8}
+              layout="fullWidth"
+              title={i18n.t('onboarding.steps.welcome')}
+              subtitle={i18n.t('onboarding.steps.welcomeSub')}
+              showHeading={false}
+              nextLabel={i18n.t('onboarding.layout.next')}
+              canNext
+              canBack={false}
+              onNext={() => {}}
+              onBack={() => {}}
+              onClose={() => {}}
+            >
+              <div className="h-full">
+                <WelcomeStep />
+              </div>
+            </OnboardingLayout>
+          )}
           {page === 'home' && (
             <MainLayout onPreviewAction={() => {}} previewPage="home">
               <HomePage />

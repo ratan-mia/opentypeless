@@ -26,6 +26,12 @@ pub struct SttProviderConfig {
 /// Whisper-compatible STT provider.
 pub fn get_whisper_config(provider: &str) -> Option<SttProviderConfig> {
     match provider {
+        "openrouter" => Some(SttProviderConfig {
+            endpoint: "https://openrouter.ai/api/v1/audio/transcriptions",
+            // Confirmed via OpenRouter catalog: Whisper Large V3 on /audio/transcriptions.
+            model: "openai/whisper-large-v3",
+            extra_fields: &[],
+        }),
         "glm-asr" => Some(SttProviderConfig {
             endpoint: "https://open.bigmodel.cn/api/paas/v4/audio/transcriptions",
             model: "glm-asr-2512",
@@ -121,6 +127,14 @@ pub fn stt_provider_requires_api_key(provider: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_openrouter_stt_config() {
+        let cfg = get_whisper_config("openrouter").unwrap();
+        assert!(cfg.endpoint.contains("openrouter.ai"));
+        assert_eq!(cfg.model, "openai/whisper-large-v3");
+        assert!(cfg.extra_fields.is_empty());
+    }
 
     #[test]
     fn test_glm_asr_config() {

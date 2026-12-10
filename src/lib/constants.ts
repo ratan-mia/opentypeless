@@ -109,7 +109,11 @@ export const CUSTOM_STT_PRESETS = [
   },
 ] as const
 
+export const OPENROUTER_STT_MODEL = 'openai/whisper-large-v3'
+export const OPENROUTER_STT_ENDPOINT = 'https://openrouter.ai/api/v1/audio/transcriptions'
+
 export const STT_PROVIDERS: { value: string; labelKey: string }[] = [
+  { value: 'openrouter', labelKey: 'providers.stt.openrouter' },
   { value: 'deepgram', labelKey: 'providers.stt.deepgram' },
   { value: 'assemblyai', labelKey: 'providers.stt.assemblyai' },
   { value: 'aliyun-qwen3-asr', labelKey: 'providers.stt.aliyunQwen3Asr' },
@@ -121,6 +125,14 @@ export const STT_PROVIDERS: { value: string; labelKey: string }[] = [
   { value: APPLE_SPEECH_PROVIDER, labelKey: 'providers.stt.appleSpeech' },
   { value: CUSTOM_WHISPER_PROVIDER, labelKey: 'providers.stt.customWhisper' },
   { value: 'cloud', labelKey: 'providers.stt.cloud' },
+] as const
+
+/** Featured providers shown as quick picks on the Models speech pane. */
+export const STT_FEATURED_PROVIDERS = [
+  'openrouter',
+  'groq-whisper',
+  APPLE_SPEECH_PROVIDER,
+  'cloud',
 ] as const
 
 export const VOLCENGINE_STT_RESOURCES = [
@@ -179,7 +191,7 @@ export const LLM_DEFAULT_CONFIG: Record<string, { baseUrl: string; model: string
   groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
   claude: { baseUrl: 'https://api.anthropic.com/v1', model: 'claude-sonnet-4-0' },
   ollama: { baseUrl: 'http://localhost:11434/v1', model: 'llama3.2' },
-  openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'google/gemini-2.5-flash' },
+  openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'anthropic/claude-haiku-5.5' },
   cloud: { baseUrl: `${API_BASE_URL}/api/proxy`, model: 'default' },
 }
 

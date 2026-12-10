@@ -1,13 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAppStore, type AppConfig } from '../../stores/appStore'
+import { isMacPlatform, useAppStore, type AppConfig } from '../../stores/appStore'
 import { useAuthStore } from '../../stores/authStore'
-import { saveOnboardingCompleted, saveOnboardingConfig } from '../../lib/tauri'
+import {
+  configWithoutProviderSecrets,
+  saveOnboardingCompleted,
+  saveOnboardingConfig,
+} from '../../lib/tauri'
 import { OnboardingLayout } from './OnboardingLayout'
 import { WelcomeStep } from './WelcomeStep'
 import { AccountStep } from './AccountStep'
 import { ModeSelectStep } from './ModeSelectStep'
+import { presetForMode } from './modePresets'
 import { SttSetupStep } from './SttSetupStep'
 import { LlmSetupStep } from './LlmSetupStep'
 import { PermissionsStep } from './PermissionsStep'
@@ -63,15 +68,17 @@ export function Onboarding() {
   const config = useAppStore((s) => s.config)
   const navigationIdentity = useRef({ step, mode: onboardingMode, user, config })
   navigationIdentity.current = { step, mode: onboardingMode, user, config }
-  const isCurrentNavigation = (saved?: AppConfig) =>
-    mounted.current &&
-    navigationIdentity.current.step === step &&
-    navigationIdentity.current.mode === onboardingMode &&
-    navigationIdentity.current.user === user &&
-    (valuesEqual(navigationIdentity.current.config, config) ||
-      (saved !== undefined &&
-        useAppStore.getState().configCommit !== null &&
-        valuesEqual(navigationIdentity.current.config, saved)))
+  const isCurrentNavigation = (saved?: AppConfig) => {
+    if (!mounted.current) return false
+    if (navigationIdentity.current.step !== step) return false
+    if (navigationIdentity.current.mode !== onboardingMode) return false
+    if (navigationIdentity.current.user !== user) return false
+    // Saving strips API keys into the keychain; ignore those fields so Next
+    // still advances after a successful Test Connection.
+    const current = configWithoutProviderSecrets(navigationIdentity.current.config)
+    if (valuesEqual(current, configWithoutProviderSecrets(config))) return true
+    return saved !== undefined && valuesEqual(current, configWithoutProviderSecrets(saved))
+  }
 
   const canNext = (() => {
     switch (step) {
@@ -80,7 +87,8 @@ export function Onboarding() {
       case 1:
         return !!user // Account — need login to Next (Skip to bypass)
       case 2:
-        return onboardingMode !== null // Mode — need selection
+        // Mode — need a selection that this build can actually set up.
+        return onboardingMode === 'byok' || onboardingMode === 'local'
       case 3:
         return sttTestStatus === 'success' // STT must pass (BYOK only)
       case 4:
@@ -126,7 +134,20 @@ export function Onboarding() {
 
   const handleNext = async () => {
     if (!canNext || !isCurrentNavigation()) return
+    const fromStep = step
     if (step < TOTAL_STEPS - 1) {
+      if (step === 2 && (onboardingMode === 'byok' || onboardingMode === 'local')) {
+        const preset = presetForMode(onboardingMode, config, isMacPlatform())
+        const draft = { ...config, ...preset }
+        try {
+          await saveConfig(draft)
+        } catch {
+          return
+        }
+        updateConfig(preset)
+        setStep(3)
+        return
+      }
       if (step === 2 && onboardingMode === 'cloud') {
         try {
           await saveConfig({ ...config, stt_provider: 'cloud', llm_provider: 'cloud' })
@@ -144,8 +165,22 @@ export function Onboarding() {
         return
       }
 
-      if (!currentCanNext.current) return
-      setStep(step === 3 && !config.polish_enabled ? 5 : step + 1)
+      // Saving moves API keys into the keychain and clears them from memory. That
+      // can idle the connection status without the user failing the test. Only
+      // block advancement when a connection actually becomes invalid.
+      if (fromStep === 3) {
+        if (useAppStore.getState().sttTestStatus === 'error') return
+      } else if (fromStep === 4) {
+        if (
+          useAppStore.getState().config.polish_enabled &&
+          useAppStore.getState().llmTestStatus === 'error'
+        ) {
+          return
+        }
+      } else if (!currentCanNext.current) {
+        return
+      }
+      setStep(fromStep === 3 && !config.polish_enabled ? 5 : fromStep + 1)
     } else {
       try {
         const saved = await saveConfig(config)

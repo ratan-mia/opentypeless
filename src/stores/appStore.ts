@@ -27,6 +27,7 @@ export type PipelineState =
 export type VoiceMode = 'dictate' | 'ask' | 'translate'
 
 export type SttProvider =
+  | 'openrouter'
   | 'deepgram'
   | 'assemblyai'
   | 'aliyun-qwen3-asr'
@@ -345,8 +346,8 @@ interface AppState {
   setOnboardingCompleted: (done: boolean) => void
   onboardingStep: number
   setOnboardingStep: (step: number) => void
-  onboardingMode: 'cloud' | 'byok' | null
-  setOnboardingMode: (mode: 'cloud' | 'byok' | null) => void
+  onboardingMode: 'cloud' | 'byok' | 'local' | null
+  setOnboardingMode: (mode: 'cloud' | 'byok' | 'local' | null) => void
 
   // Capsule
   capsuleExpanded: boolean
@@ -858,7 +859,7 @@ const defaultConfig: AppConfig = {
   stt_language: 'multi',
   llm_provider: 'openrouter',
   llm_api_key: '',
-  llm_model: 'google/gemini-2.5-flash',
+  llm_model: 'anthropic/claude-haiku-5.5',
   llm_base_url: 'https://openrouter.ai/api/v1',
   polish_enabled: true,
   context_adaptation_enabled: true,

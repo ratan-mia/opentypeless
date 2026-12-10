@@ -179,7 +179,7 @@ fn static_provider_capability(provider_id: &str) -> SttRecordingCapability {
             RecordingLimitSource::Provider,
             "recordingLimits.reasons.appleSpeech",
         ),
-        "groq-whisper" | "openai-whisper" | "siliconflow" => capability(
+        "openrouter" | "groq-whisper" | "openai-whisper" | "siliconflow" => capability(
             provider_id,
             SttTransport::FileUpload,
             600,
@@ -399,6 +399,13 @@ mod tests {
     fn registry_matches_the_reviewed_provider_matrix() {
         let cases = [
             (
+                "openrouter",
+                SttTransport::FileUpload,
+                600,
+                720,
+                RecordingLimitSource::ClientBuffer,
+            ),
+            (
                 "glm-asr",
                 SttTransport::FileUpload,
                 30,
@@ -490,6 +497,7 @@ mod tests {
     #[test]
     fn file_upload_caps_are_bounded_by_the_existing_client_buffer() {
         for provider in [
+            "openrouter",
             "groq-whisper",
             "openai-whisper",
             "siliconflow",

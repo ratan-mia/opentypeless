@@ -172,7 +172,7 @@ describe('LlmSetupStep', () => {
       expect(mockStore.updateConfig).toHaveBeenCalledWith({
         llm_provider: 'openrouter',
         llm_base_url: 'https://openrouter.ai/api/v1',
-        llm_model: 'google/gemini-2.5-flash',
+        llm_model: 'anthropic/claude-haiku-5.5',
       })
     })
   })

@@ -4,17 +4,21 @@ import { isMacPlatform, useAppStore } from '../../stores/appStore'
 import { hasManagedCloudAccess, useAuthStore } from '../../stores/authStore'
 import {
   STT_PROVIDERS,
+  STT_FEATURED_PROVIDERS,
   LANGUAGES,
   APPLE_SPEECH_PROVIDER,
   CUSTOM_WHISPER_PROVIDER,
   CUSTOM_STT_DEFAULTS,
   CUSTOM_STT_PRESETS,
   VOLCENGINE_STT_RESOURCES,
+  OPENROUTER_STT_MODEL,
+  OPENROUTER_STT_ENDPOINT,
 } from '../../lib/constants'
 import {
   benchSttConnection,
   getSttRecordingCapability,
   getSttProviderDiagnostics,
+  readCredential,
   type ResolvedSttRecordingLimit,
   type SttProviderDiagnostics,
 } from '../../lib/tauri'
@@ -25,6 +29,7 @@ import { useProviderCredential } from '../../hooks/useProviderCredential'
 import { credentialErrorDetails } from '../../lib/credentialErrorDetails'
 import { providerErrorMessage } from '../../lib/providerErrorMessage'
 import { CheckCircle2, XCircle, Loader2, Crown } from 'lucide-react'
+import type { SttProvider } from '../../stores/appStore'
 
 const RECORDING_LIMIT_PRESETS = [30, 60, 120, 300, 600, 1800, 3600]
 const MIN_CUSTOM_RECORDING_SECONDS = 30
@@ -89,9 +94,11 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
   const isCloud = config.stt_provider === 'cloud'
   const isAppleSpeech = config.stt_provider === APPLE_SPEECH_PROVIDER
   const isCustomWhisper = config.stt_provider === CUSTOM_WHISPER_PROVIDER
+  const isOpenRouter = config.stt_provider === 'openrouter'
   const isVolcengineDoubao = config.stt_provider === 'volcengine-doubao'
   const isAliyunQwen3 = config.stt_provider === 'aliyun-qwen3-asr'
   const officialEndpoints: Record<string, string> = {
+    openrouter: OPENROUTER_STT_ENDPOINT,
     deepgram: 'wss://api.deepgram.com/v1/listen',
     assemblyai: 'wss://streaming.assemblyai.com/v3/ws',
     'volcengine-doubao': 'wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_async',
@@ -120,6 +127,9 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
     : isMacPlatform()
   const visibleSttProviders = STT_PROVIDERS.filter(
     (provider) => provider.value !== APPLE_SPEECH_PROVIDER || supportsAppleSpeech,
+  )
+  const featuredProviders = STT_FEATURED_PROVIDERS.filter(
+    (value) => value !== APPLE_SPEECH_PROVIDER || supportsAppleSpeech,
   )
   const appleSpeechReady = sttDiagnostics?.ready === true
   const appleSpeechUnavailable = sttDiagnostics?.ready === false
@@ -223,6 +233,7 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
     setSttLatencyMs(null)
     setTestErrorMessage(null)
     try {
+      await flushCredential()
       let ms: number
       if (isCustomWhisper) {
         ms = await benchSttConnection(
@@ -375,6 +386,37 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
     setTestErrorMessage(null)
   }
 
+  const selectProvider = (provider: SttProvider) => {
+    updateConfig({
+      stt_provider: provider,
+      ...(provider === CUSTOM_WHISPER_PROVIDER
+        ? {
+            stt_custom_preset: config.stt_custom_preset || CUSTOM_STT_DEFAULTS.preset,
+            stt_custom_base_url: config.stt_custom_base_url || CUSTOM_STT_DEFAULTS.baseUrl,
+            stt_custom_model: config.stt_custom_model || CUSTOM_STT_DEFAULTS.model,
+          }
+        : provider === 'volcengine-doubao' && !config.stt_volcengine_resource_id
+          ? {
+              stt_volcengine_resource_id: VOLCENGINE_STT_RESOURCES[0].value,
+            }
+          : {}),
+    })
+    resetTest()
+  }
+
+  const reuseOpenRouterWritingKey = async () => {
+    try {
+      const writingKey = await readCredential('llm', 'openrouter')
+      const key = (writingKey || config.llm_api_key || '').trim()
+      if (!key) return
+      editCredential(key)
+      resetTest()
+      await flushCredential()
+    } catch (error) {
+      console.error('[stt] failed to reuse OpenRouter writing key', error)
+    }
+  }
+
   const testButton = (
     <button
       type="button"
@@ -387,13 +429,58 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
     </button>
   )
 
+  const goToAiWriting = () => {
+    const section = document.getElementById('models-ai-writing')
+    if (section) {
+      const scroller = section.closest('main > div, [data-scroll-region], .overflow-y-auto')
+      if (scroller instanceof HTMLElement) {
+        const top =
+          section.getBoundingClientRect().top -
+          scroller.getBoundingClientRect().top +
+          scroller.scrollTop -
+          16
+        scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+      } else {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+      window.setTimeout(() => {
+        const focusable = section.querySelector<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        )
+        focusable?.focus({ preventScroll: true })
+      }, 250)
+      return
+    }
+    window.location.hash = '#/models'
+  }
+
   const testFeedback = (
     <>
       {sttTestStatus === 'success' && (
-        <p className="m-0 flex items-center gap-1 text-[12px] text-success">
-          <CheckCircle2 size={13} />{' '}
-          {sttLatencyMs !== null ? `${sttLatencyMs}ms` : t('settings.connectionSuccess')}
-        </p>
+        <div className="flex flex-col items-start gap-2 rounded-[10px] border border-success/25 bg-success/10 px-3 py-2.5">
+          <p className="m-0 flex items-start gap-1.5 text-[12px] leading-5 text-success">
+            <CheckCircle2 size={14} className="mt-[1px] shrink-0" />
+            <span>
+              {sttLatencyMs !== null
+                ? t('settings.connectionSuccessDetail', { ms: sttLatencyMs })
+                : t('settings.connectionSuccess')}
+            </span>
+          </p>
+          {grouped && (
+            <>
+              <p className="m-0 text-[12px] leading-5 text-text-secondary">
+                {t('settings.speechReadyNext')}
+              </p>
+              <button
+                type="button"
+                onClick={goToAiWriting}
+                className="btn-accent h-9 cursor-pointer px-3 text-[12px] font-medium"
+              >
+                {t('settings.continueToAiWriting')}
+              </button>
+            </>
+          )}
+        </div>
       )}
       {(sttTestStatus === 'error' || testErrorMessage) && (
         <div className="flex items-start gap-1 text-[12px] text-error">
@@ -406,39 +493,67 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
 
   return (
     <div>
-      <SettingsRow title={t('settings.provider')} description={t('modelsPage.providerDesc')}>
-        <Select
+      <SettingsRow
+        title={t('settings.provider')}
+        description={t('modelsPage.pickProvider')}
+        stacked
+      >
+        <div
+          role="radiogroup"
           aria-label={t('settings.provider')}
+          className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+        >
+          {featuredProviders.map((value) => {
+            const meta = visibleSttProviders.find((provider) => provider.value === value)
+            if (!meta) return null
+            const selected = config.stt_provider === value
+            return (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => selectProvider(value as SttProvider)}
+                className={`flex min-h-[72px] cursor-pointer flex-col items-start gap-2 rounded-[12px] border px-3 py-2.5 text-left transition-[border-color,background-color] ${
+                  selected
+                    ? 'border-accent bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)]'
+                    : 'border-border-thin bg-bg-elevated hover:border-border'
+                }`}
+              >
+                <ProviderLogo provider={value} />
+                <span className="text-[12px] font-medium leading-4 text-text-primary">
+                  {t(meta.labelKey)}
+                </span>
+                {value === 'openrouter' && (
+                  <span className="text-[10px] font-medium uppercase tracking-[0.04em] text-accent">
+                    {t('modelsPage.recommended')}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+
+        <Select
+          aria-label={t('modelsPage.moreProviders')}
           value={config.stt_provider}
-          options={[...visibleSttProviders]
-            .sort((left, right) => Number(right.value === 'cloud') - Number(left.value === 'cloud'))
-            .map((provider) => ({
-              value: provider.value,
-              label:
-                provider.value === 'cloud'
-                  ? `${t(provider.labelKey)} · ${t('modelsPage.recommended')}`
-                  : t(provider.labelKey),
-              leading: <ProviderLogo provider={provider.value} />,
-            }))}
-          onChange={(next) => {
-            const provider = next as typeof config.stt_provider
-            updateConfig({
-              stt_provider: provider,
-              ...(provider === CUSTOM_WHISPER_PROVIDER
-                ? {
-                    stt_custom_preset: config.stt_custom_preset || CUSTOM_STT_DEFAULTS.preset,
-                    stt_custom_base_url: config.stt_custom_base_url || CUSTOM_STT_DEFAULTS.baseUrl,
-                    stt_custom_model: config.stt_custom_model || CUSTOM_STT_DEFAULTS.model,
-                  }
-                : provider === 'volcengine-doubao' && !config.stt_volcengine_resource_id
-                  ? {
-                      stt_volcengine_resource_id: VOLCENGINE_STT_RESOURCES[0].value,
-                    }
-                  : {}),
-            })
-            resetTest()
-          }}
+          options={visibleSttProviders.map((provider) => ({
+            value: provider.value,
+            label:
+              provider.value === 'openrouter'
+                ? `${t(provider.labelKey)} · ${t('modelsPage.recommended')}`
+                : t(provider.labelKey),
+            leading: <ProviderLogo provider={provider.value} />,
+          }))}
+          onChange={(next) => selectProvider(next as SttProvider)}
         />
+
+        {isOpenRouter && (
+          <p className="m-0 text-[12px] leading-[18px] text-text-tertiary">
+            {t('modelsPage.openrouterSpeechHint')}
+          </p>
+        )}
+
         {isCloud && (
           <div className="flex flex-col items-start gap-1.5 text-[12px] leading-[18px]">
             <span className="flex items-center gap-1.5 font-medium text-text-primary">
@@ -490,6 +605,20 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
           </p>
         )}
       </SettingsRow>
+
+      {isOpenRouter && (
+        <SettingsRow
+          title={t('modelsPage.openrouterSpeechModel')}
+          description={t('modelsPage.openrouterSpeechHint')}
+        >
+          <input
+            aria-label={t('modelsPage.openrouterSpeechModel')}
+            value={OPENROUTER_STT_MODEL}
+            readOnly
+            className="field-control text-text-secondary"
+          />
+        </SettingsRow>
+      )}
 
       {isAppleSpeech && (
         <SettingsRow
@@ -626,7 +755,11 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
         <SettingsRow
           title={isCustomWhisper ? t('settings.customSttApiKeyOptional') : t('settings.apiKey')}
           description={
-            isVolcengineDoubao ? t('settings.volcengineSttKeyHint') : t('modelsPage.apiKeyDesc')
+            isVolcengineDoubao
+              ? t('settings.volcengineSttKeyHint')
+              : isOpenRouter
+                ? t('modelsPage.openrouterSpeechHint')
+                : t('modelsPage.apiKeyDesc')
           }
         >
           <SettingsControlGroup action={testButton}>
@@ -645,6 +778,15 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
               className="field-control"
             />
           </SettingsControlGroup>
+          {isOpenRouter && (
+            <button
+              type="button"
+              onClick={() => void reuseOpenRouterWritingKey()}
+              className="btn-outline h-9 w-fit cursor-pointer px-3 text-[12px]"
+            >
+              {t('modelsPage.useWritingKey')}
+            </button>
+          )}
           {testFeedback}
           {credentialErrorMessage && (
             <p className="m-0 text-[11px] text-error">

@@ -46,7 +46,11 @@ export function SttSetupStep() {
 
   useEffect(() => {
     if (previousTestIdentity.current === testIdentity) return
+    const previous = previousTestIdentity.current
     previousTestIdentity.current = testIdentity
+    // Onboarding save clears in-memory keys after writing them to the keychain.
+    // That must not undo a successful Test Connection.
+    if (onlyClearedSttSecrets(previous, testIdentity)) return
     testRequestId.current += 1
     testPending.current = false
     setSttTestStatus('idle')
@@ -213,13 +217,38 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
+function onlyClearedSttSecrets(previous: string, next: string): boolean {
+  try {
+    const before = JSON.parse(previous) as unknown[]
+    const after = JSON.parse(next) as unknown[]
+    if (!Array.isArray(before) || !Array.isArray(after) || before.length !== after.length) {
+      return false
+    }
+    return before.every((value, index) => {
+      if (Object.is(value, after[index])) return true
+      // Indices 1 and 2 are stt_api_key / stt_custom_api_key in testIdentity.
+      return (
+        (index === 1 || index === 2) &&
+        typeof value === 'string' &&
+        value.trim() !== '' &&
+        after[index] === ''
+      )
+    })
+  } catch {
+    return false
+  }
+}
+
 function TestStatusHint({ status }: { status: string }) {
   const { t } = useTranslation()
   if (status === 'success') {
     return (
-      <p className="flex items-center gap-1 text-[12px] text-success mt-2">
-        <CheckCircle2 size={13} /> {t('onboarding.stt.connectionOk')}
-      </p>
+      <div className="mt-2 flex flex-col items-start gap-1">
+        <p className="m-0 flex items-center gap-1 text-[12px] text-success">
+          <CheckCircle2 size={13} /> {t('onboarding.stt.connectionOk')}
+        </p>
+        <p className="m-0 text-[12px] text-text-secondary">{t('onboarding.stt.connectionNext')}</p>
+      </div>
     )
   }
   if (status === 'error') {

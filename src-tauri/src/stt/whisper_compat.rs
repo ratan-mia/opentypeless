@@ -177,6 +177,11 @@ impl SttProvider for WhisperCompatProvider {
             if !config.api_key.trim().is_empty() {
                 request = request.header("Authorization", format!("Bearer {}", config.api_key));
             }
+            if crate::llm::protocol::is_openrouter_base_url(&self.provider_config.endpoint)
+                || self.provider_config.provider_name == "openrouter"
+            {
+                request = request.header("X-Title", crate::llm::protocol::OPENROUTER_APP_TITLE);
+            }
 
             let resp_result = request.send().await;
 

@@ -376,7 +376,22 @@
       "byok": "Apportez votre propre clé",
       "byokDesc": "Utilisez vos propres clés API",
       "unlimitedUsage": "Utilisation illimitée avec vos clés",
-      "providersSupported": "Plusieurs fournisseurs pris en charge"
+      "providersSupported": "Plusieurs fournisseurs pris en charge",
+      "openrouterTitle": "Vos propres clés avec OpenRouter",
+      "openrouterDesc": "Une clé OpenRouter donne à l'écriture IA accès à des centaines de modèles. Ajoutez une clé vocale, comme Groq Whisper, qui comprend le bengali.",
+      "openrouterOneKey": "Une clé pour tous les modèles d'IA",
+      "payAsYouGo": "Payez uniquement ce que vous utilisez",
+      "keysInKeychain": "Les clés restent dans le trousseau du système",
+      "localTitle": "Privé sur cet appareil",
+      "localDescMac": "La reconnaissance vocale d'Apple sur l'appareil et les modèles Ollama tournent sur votre Mac. Rien ne quitte votre ordinateur.",
+      "localDescOther": "Utilisez votre propre serveur Whisper pour la voix et Ollama pour l'écriture. Rien ne quitte votre réseau.",
+      "worksOffline": "Fonctionne hors ligne",
+      "staysOnDevice": "Vos mots restent sur cet appareil",
+      "cloudTitle": "Next Borno Cloud",
+      "cloudDesc": "La voix et l'écriture via votre compte Next Borno, sans clé à gérer.",
+      "comingSoon": "Bientôt disponible",
+      "cloudAccountReady": "Votre compte est prêt : {{email}}",
+      "cloudAccountNeeded": "Utilise votre compte Next Borno. Connectez-vous pour être prêt au lancement."
     },
     "layout": {
       "skip": "Ignorer",
@@ -397,6 +412,12 @@
       "privacy": "Confidentialité et sécurité",
       "privacyDesc": "Autorisez {{app}} à écrire dans l'app que vous utilisez. Modifiable à tout moment.",
       "sample": "Bonjour à tous, point rapide : la sortie de vendredi est dans les temps."
+    },
+    "welcomeHero": {
+      "title": "Bienvenue dans Next Borno",
+      "exampleLabel": "Exemple : du banglish parlé écrit en bengali",
+      "youSay": "Vous dites",
+      "weWrite": "Next Borno écrit"
     }
   },
   "capsule": {
@@ -1216,7 +1237,30 @@
     "emailVerified": "E-mail vérifié",
     "emailNotVerified": "E-mail non vérifié",
     "localFirstNote": "Votre historique, votre dictionnaire et vos clés API restent sur cet ordinateur.",
-    "emailRateLimited": "Trop d'e-mails d'inscription ont été envoyés au cours de la dernière heure. Patientez un peu puis réessayez."
+    "emailRateLimited": "Trop d'e-mails d'inscription ont été envoyés au cours de la dernière heure. Patientez un peu puis réessayez.",
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Enregistré dans votre compte Next Borno pour vous suivre sur vos autres appareils.",
+      "fullName": "Nom complet",
+      "preferredName": "Nom d'usage",
+      "designation": "Poste",
+      "company": "Entreprise",
+      "location": "Lieu",
+      "language": "Langue d'écriture",
+      "linkedin": "URL LinkedIn",
+      "portfolio": "URL du portfolio",
+      "summary": "Résumé professionnel",
+      "save": "Enregistrer le profil",
+      "saved": "Profil enregistré",
+      "loadFailed": "Impossible de charger votre profil. Vérifiez votre connexion et rouvrez cette page.",
+      "saveFailed": "Impossible d'enregistrer votre profil. Vérifiez votre connexion et réessayez.",
+      "invalidUrl": "Les liens doivent commencer par https:// ou http://.",
+      "languages": {
+        "en": "English",
+        "bn": "বাংলা (Bangla)",
+        "banglish": "Banglish"
+      }
+    }
   },
   "error": {
     "somethingWentWrong": "Un problème est survenu",
@@ -1301,6 +1345,7 @@
   },
   "providers": {
     "stt": {
+      "openrouter": "OpenRouter",
       "deepgram": "Deepgram Nova-3",
       "assemblyai": "AssemblyAI",
       "aliyunQwen3Asr": "Aliyun Qwen3 ASR en temps réel",

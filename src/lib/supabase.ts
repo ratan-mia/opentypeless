@@ -1,4 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import type { Database } from './database.types'
+
+export type NextBornoClient = SupabaseClient<Database>
 
 /**
  * Next Borno cloud backend (Supabase).
@@ -24,16 +27,16 @@ export function isSupabaseConfigured(
   }
 }
 
-let client: SupabaseClient | null = null
+let client: NextBornoClient | null = null
 
 /** Returns the shared Supabase client, or null when the build has no Supabase configuration. */
-export function getSupabase(): SupabaseClient | null {
+export function getSupabase(): NextBornoClient | null {
   if (client) return client
   // Unit tests must never reach the real project: they would create accounts and use up
   // the project's email allowance. Tests that need a client inject one instead.
   if (import.meta.env.MODE === 'test') return null
   if (!isSupabaseConfigured()) return null
-  client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  client = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
       flowType: 'pkce',
       persistSession: true,
@@ -47,6 +50,6 @@ export function getSupabase(): SupabaseClient | null {
 }
 
 /** Test seam: replace or reset the shared client. */
-export function __setSupabaseClientForTests(next: SupabaseClient | null): void {
+export function __setSupabaseClientForTests(next: NextBornoClient | null): void {
   client = next
 }

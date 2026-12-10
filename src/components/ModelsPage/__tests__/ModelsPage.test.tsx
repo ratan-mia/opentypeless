@@ -20,6 +20,10 @@ vi.mock('../../../stores/authStore', () => ({
   hasManagedCloudAccess: () => false,
   useAuthStore: (selector: (state: { user: null }) => unknown) => selector({ user: null }),
 }))
+vi.mock('../../../stores/profileStore', () => ({
+  useProfileStore: (selector: (state: { profile: null; load: () => Promise<void> }) => unknown) =>
+    selector({ profile: null, load: async () => undefined }),
+}))
 vi.mock('../../Settings/shared/useAutoSaveConfig', () => ({
   useAutoSaveConfig: vi.fn(),
 }))

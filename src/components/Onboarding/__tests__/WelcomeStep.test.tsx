@@ -36,14 +36,17 @@ describe('welcome language selection', () => {
     expect(invoke).toHaveBeenCalledWith('refresh_tray_labels')
   })
 
-  it('uses a centered welcome heading and compact language choices without removing modes', () => {
+  it('pairs the welcome story with a language panel without removing modes', () => {
     const { container } = render(<WelcomeStep />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      i18n.t('onboarding.steps.welcome'),
+      i18n.t('onboarding.welcomeHero.title'),
     )
-    expect(container.firstElementChild?.className).toContain('max-w-[760px]')
+    expect(container.querySelector('[data-welcome-layout]')?.className).toContain('max-w-[880px]')
+    expect(
+      screen.getByRole('figure', { name: i18n.t('onboarding.welcomeHero.exampleLabel') }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'English' }).parentElement?.className).toContain(
-      'grid-cols-5',
+      'grid-cols-2',
     )
     for (const mode of ['dictate', 'translate', 'ask']) {
       expect(screen.getByText(i18n.t(`home.modes.${mode}.title`))).toBeInTheDocument()

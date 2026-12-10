@@ -4,6 +4,7 @@ import { BadgeCheck, KeyRound, Loader2, LogOut, MailWarning, ShieldCheck } from 
 import { useAuthStore } from '../../stores/authStore'
 import { PasswordRecoveryPanel, SignInPanel } from '../Auth/SignInPanel'
 import { PasswordDialog } from './PasswordDialog'
+import { ProfileSection } from './ProfileSection'
 import { toast } from '../toast-service'
 
 export function AccountPage({ embedded = false }: { embedded?: boolean } = {}) {
@@ -70,6 +71,8 @@ function AccountDetails() {
           </p>
         </div>
       </section>
+
+      <ProfileSection />
 
       <section className="space-y-3 rounded-[12px] border border-border p-4">
         <h3 className="m-0 flex items-center gap-2 text-[13px] font-semibold text-text-primary">

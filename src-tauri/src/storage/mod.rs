@@ -531,6 +531,11 @@ fn normalize_translation_code(value: &str) -> Option<String> {
         .then_some(normalized)
 }
 
+/// Default OpenRouter model for AI writing (fast, inexpensive, good with Bangla and Banglish).
+pub const OPENROUTER_DEFAULT_MODEL: &str = "anthropic/claude-haiku-5.5";
+/// OpenRouter models that are no longer served and are replaced on load.
+const RETIRED_OPENROUTER_MODELS: &[&str] = &["google/gemini-2.5-flash"];
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AppConfig {
@@ -613,7 +618,7 @@ impl Default for AppConfig {
                 crate::stt::aliyun_qwen3_asr::ALIYUN_QWEN3_ASR_REGION_CHINA_MAINLAND.to_string(),
             llm_provider: "openrouter".to_string(),
             llm_api_key: String::new(),
-            llm_model: "google/gemini-2.5-flash".to_string(),
+            llm_model: OPENROUTER_DEFAULT_MODEL.to_string(),
             llm_base_url: "https://openrouter.ai/api/v1".to_string(),
             polish_enabled: true,
             context_adaptation_enabled: true,
@@ -795,6 +800,12 @@ impl AppConfig {
     }
 
     pub(crate) fn normalize_values(&mut self) {
+        // OpenRouter stopped serving the first Next Borno default model; move saved configs on.
+        if self.llm_provider == "openrouter"
+            && RETIRED_OPENROUTER_MODELS.contains(&self.llm_model.as_str())
+        {
+            self.llm_model = OPENROUTER_DEFAULT_MODEL.to_string();
+        }
         if !matches!(
             self.stt_aliyun_qwen_region.as_str(),
             crate::stt::aliyun_qwen3_asr::ALIYUN_QWEN3_ASR_REGION_CHINA_MAINLAND
@@ -6571,6 +6582,25 @@ mod tests {
             unknown.stt_aliyun_qwen_region,
             crate::stt::aliyun_qwen3_asr::ALIYUN_QWEN3_ASR_REGION_CHINA_MAINLAND
         );
+    }
+
+    #[test]
+    fn replaces_retired_openrouter_default_model() {
+        let mut config = AppConfig {
+            llm_provider: "openrouter".to_string(),
+            llm_model: "google/gemini-2.5-flash".to_string(),
+            ..AppConfig::default()
+        };
+        config.normalize_values();
+        assert_eq!(config.llm_model, OPENROUTER_DEFAULT_MODEL);
+
+        let mut other = AppConfig {
+            llm_provider: "gemini".to_string(),
+            llm_model: "google/gemini-2.5-flash".to_string(),
+            ..AppConfig::default()
+        };
+        other.normalize_values();
+        assert_eq!(other.llm_model, "google/gemini-2.5-flash");
     }
 
     #[test]

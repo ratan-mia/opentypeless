@@ -20,6 +20,7 @@ import { buildHeatmap } from '../../lib/heatmap'
 import { LLM_PROVIDERS, STT_PROVIDERS } from '../../lib/constants'
 import { useRoute, type Page } from '../../lib/router'
 import { useAuthStore } from '../../stores/authStore'
+import { displayName, useProfileStore } from '../../stores/profileStore'
 import { AppLogo } from '../shared/AppLogo'
 import { useAppVersion } from '../../hooks/useAppVersion'
 import { CheckUpdateDialog } from '../Settings/CheckUpdateDialog'
@@ -168,7 +169,10 @@ function HomeHero({ stats }: { stats: UsageStats | null }) {
   const user = useAuthStore((s) => s.user)
   const now = new Date()
   const greeting = t(greetingKey(now.getHours()))
-  const firstName = user?.name?.trim().split(/\s+/)[0]
+  const profile = useProfileStore((s) => s.profile)
+  const name = user ? displayName(profile, user.name) : null
+  // A chosen preferred name is used as written; otherwise greet by first name.
+  const firstName = profile?.preferred_name?.trim() || name?.split(/\s+/)[0]
   const today = stats?.daily.find((day) => day.date === localDateKey(now))?.words ?? 0
   const number = new Intl.NumberFormat(i18n.language)
 

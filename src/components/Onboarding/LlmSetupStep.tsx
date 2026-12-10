@@ -6,6 +6,7 @@ import {
   ONBOARDING_LLM_PROVIDERS,
   llmProviderRequiresApiKey,
 } from '../../lib/constants'
+import { providerErrorMessage } from '../../lib/providerErrorMessage'
 import { testLlmConnection, fetchLlmModels } from '../../lib/tauri'
 import { Select } from '../shared/Select'
 import { ModelInput } from '../shared/ModelInput'
@@ -20,6 +21,8 @@ export function LlmSetupStep() {
 
   const [models, setModels] = useState<string[]>([])
   const [fetchingModels, setFetchingModels] = useState(false)
+  const [modelsError, setModelsError] = useState<string | null>(null)
+  const [testErrorMessage, setTestErrorMessage] = useState<string | null>(null)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const testRequestId = useRef(0)
   const testPending = useRef(false)
@@ -32,21 +35,28 @@ export function LlmSetupStep() {
     ? config.llm_provider
     : fallbackProvider
   const requiresApiKey = llmProviderRequiresApiKey(selectedProvider)
+  const providerDefaults = LLM_DEFAULT_CONFIG[selectedProvider]
+  const resolvedBaseUrl = config.llm_base_url.trim() || providerDefaults?.baseUrl || ''
+  const resolvedModel = config.llm_model.trim() || providerDefaults?.model || ''
   const endpointIdentity = JSON.stringify([
     selectedProvider,
     config.llm_api_key,
-    config.llm_base_url,
+    resolvedBaseUrl,
   ])
-  const testIdentity = JSON.stringify([endpointIdentity, config.llm_model])
+  const testIdentity = JSON.stringify([endpointIdentity, resolvedModel])
   const previousEndpointIdentity = useRef(endpointIdentity)
   const previousTestIdentity = useRef(testIdentity)
 
   useEffect(() => {
     if (previousTestIdentity.current === testIdentity) return
+    const previous = previousTestIdentity.current
     previousTestIdentity.current = testIdentity
+    // Onboarding save clears in-memory keys after writing them to the keychain.
+    if (onlyClearedLlmSecrets(previous, testIdentity)) return
     testRequestId.current += 1
     testPending.current = false
     setLlmTestStatus('idle')
+    setTestErrorMessage(null)
   }, [testIdentity, setLlmTestStatus])
 
   useEffect(() => {
@@ -54,6 +64,7 @@ export function LlmSetupStep() {
     previousEndpointIdentity.current = endpointIdentity
     modelRequestId.current += 1
     setModels([])
+    setModelsError(null)
     setFetchingModels(false)
   }, [endpointIdentity])
 
@@ -70,7 +81,17 @@ export function LlmSetupStep() {
   )
 
   useEffect(() => {
-    if (selectedProvider === config.llm_provider) return
+    if (selectedProvider === config.llm_provider) {
+      const patch: Partial<typeof config> = {}
+      if (!config.llm_base_url.trim() && providerDefaults?.baseUrl) {
+        patch.llm_base_url = providerDefaults.baseUrl
+      }
+      if (!config.llm_model.trim() && providerDefaults?.model) {
+        patch.llm_model = providerDefaults.model
+      }
+      if (Object.keys(patch).length > 0) updateConfig(patch)
+      return
+    }
     const defaults = LLM_DEFAULT_CONFIG[selectedProvider]
     updateConfig({
       llm_provider: selectedProvider,
@@ -78,57 +99,105 @@ export function LlmSetupStep() {
       llm_model: defaults?.model ?? config.llm_model,
     })
     setLlmTestStatus('idle')
+    setTestErrorMessage(null)
     setModels([])
+    setModelsError(null)
   }, [
     config.llm_base_url,
     config.llm_model,
     config.llm_provider,
+    providerDefaults?.baseUrl,
+    providerDefaults?.model,
     selectedProvider,
     setLlmTestStatus,
     updateConfig,
   ])
 
   const doFetchModels = useCallback(async (apiKey: string, provider: string, baseUrl: string) => {
-    if (!baseUrl) return
+    if (!baseUrl.trim()) return
     const requestId = ++modelRequestId.current
     setFetchingModels(true)
+    setModelsError(null)
     try {
       const list = await fetchLlmModels(apiKey, provider, baseUrl)
-      if (requestId === modelRequestId.current) setModels(list)
-    } catch {
-      if (requestId === modelRequestId.current) setModels([])
+      if (requestId !== modelRequestId.current) return
+      setModels(list)
+      if (list.length === 0) {
+        setModelsError(t('onboarding.llm.modelsEmpty'))
+      }
+    } catch (err) {
+      if (requestId !== modelRequestId.current) return
+      setModels([])
+      setModelsError(
+        providerErrorMessage(err, apiKey, t('onboarding.llm.modelsFetchFail')) ??
+          t('onboarding.llm.modelsFetchFail'),
+      )
     } finally {
       if (requestId === modelRequestId.current) setFetchingModels(false)
     }
-  }, [])
+  }, [t])
 
   // Auto-fetch when API key changes (debounced)
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current)
-    if ((requiresApiKey && !config.llm_api_key) || !config.llm_base_url) return
+    if ((requiresApiKey && !config.llm_api_key) || !resolvedBaseUrl) return
     debounceRef.current = setTimeout(() => {
-      doFetchModels(config.llm_api_key, selectedProvider, config.llm_base_url)
+      doFetchModels(config.llm_api_key, selectedProvider, resolvedBaseUrl)
     }, 500)
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current)
     }
-  }, [config.llm_api_key, config.llm_base_url, doFetchModels, requiresApiKey, selectedProvider])
+  }, [
+    config.llm_api_key,
+    doFetchModels,
+    requiresApiKey,
+    resolvedBaseUrl,
+    selectedProvider,
+  ])
 
   const handleTest = async () => {
     if (testPending.current) return
+    const baseUrl = resolvedBaseUrl
+    const model = resolvedModel
+    if (!baseUrl || (requiresApiKey && !config.llm_api_key.trim()) || !model) {
+      setTestErrorMessage(t('onboarding.llm.connectionFail'))
+      setLlmTestStatus('error')
+      return
+    }
+    if (baseUrl !== config.llm_base_url || model !== config.llm_model) {
+      updateConfig({
+        ...(baseUrl !== config.llm_base_url ? { llm_base_url: baseUrl } : {}),
+        ...(model !== config.llm_model ? { llm_model: model } : {}),
+      })
+    }
     const requestId = ++testRequestId.current
     testPending.current = true
     setLlmTestStatus('testing')
+    setTestErrorMessage(null)
     try {
       const ok = await testLlmConnection(
         config.llm_api_key,
         selectedProvider,
-        config.llm_base_url,
-        config.llm_model,
+        baseUrl,
+        model,
       )
-      if (requestId === testRequestId.current) setLlmTestStatus(ok ? 'success' : 'error')
-    } catch {
-      if (requestId === testRequestId.current) setLlmTestStatus('error')
+      if (requestId !== testRequestId.current) return
+      if (ok) {
+        setLlmTestStatus('success')
+        setTestErrorMessage(null)
+        // Refresh model list after a successful probe so the picker is populated.
+        void doFetchModels(config.llm_api_key, selectedProvider, baseUrl)
+      } else {
+        setLlmTestStatus('error')
+        setTestErrorMessage(t('onboarding.llm.connectionFail'))
+      }
+    } catch (err) {
+      if (requestId !== testRequestId.current) return
+      setLlmTestStatus('error')
+      setTestErrorMessage(
+        providerErrorMessage(err, config.llm_api_key, t('onboarding.llm.connectionFail')) ??
+          t('onboarding.llm.connectionFail'),
+      )
     } finally {
       if (requestId === testRequestId.current) testPending.current = false
     }
@@ -149,7 +218,9 @@ export function LlmSetupStep() {
               llm_model: defaults?.model ?? config.llm_model,
             })
             setLlmTestStatus('idle')
+            setTestErrorMessage(null)
             setModels([])
+            setModelsError(null)
           }}
           options={ONBOARDING_LLM_PROVIDERS.map((p) => ({ value: p.value, label: t(p.labelKey) }))}
         />
@@ -165,6 +236,7 @@ export function LlmSetupStep() {
               onChange={(e) => {
                 updateConfig({ llm_api_key: e.target.value })
                 setLlmTestStatus('idle')
+                setTestErrorMessage(null)
               }}
               placeholder={t('onboarding.llm.apiKeyPlaceholder')}
               className="field-control min-w-0 flex-1"
@@ -179,7 +251,7 @@ export function LlmSetupStep() {
               {t('onboarding.llm.testButton')}
             </button>
           </div>
-          <TestStatusHint status={llmTestStatus} />
+          <TestStatusHint status={llmTestStatus} errorMessage={testErrorMessage} />
         </Field>
       )}
 
@@ -188,17 +260,23 @@ export function LlmSetupStep() {
           <div className="relative min-w-0 flex-1">
             <ModelInput
               label={t('onboarding.llm.modelLabel')}
-              value={config.llm_model}
+              value={config.llm_model || resolvedModel}
               models={models}
-              onChange={(model) => updateConfig({ llm_model: model })}
-              placeholder={t('onboarding.llm.modelPlaceholder')}
+              onChange={(model) => {
+                updateConfig({ llm_model: model })
+                setLlmTestStatus('idle')
+                setTestErrorMessage(null)
+              }}
+              placeholder={
+                providerDefaults?.model ?? t('onboarding.llm.modelPlaceholder')
+              }
             />
           </div>
           <button
             type="button"
-            onClick={() => doFetchModels(config.llm_api_key, selectedProvider, config.llm_base_url)}
+            onClick={() => doFetchModels(config.llm_api_key, selectedProvider, resolvedBaseUrl)}
             disabled={
-              fetchingModels || !config.llm_base_url || (requiresApiKey && !config.llm_api_key)
+              fetchingModels || !resolvedBaseUrl || (requiresApiKey && !config.llm_api_key)
             }
             className="btn-outline grid h-10 w-10 shrink-0 cursor-pointer place-items-center disabled:cursor-not-allowed disabled:opacity-40"
             title={t('onboarding.llm.fetchModelsTitle')}
@@ -211,16 +289,26 @@ export function LlmSetupStep() {
             {t('onboarding.llm.modelsAvailable', { count: models.length })}
           </p>
         )}
+        {modelsError && models.length === 0 && (
+          <p className="mt-1 flex items-start gap-1 text-[11px] text-error">
+            <XCircle size={12} className="mt-[1px] shrink-0" />
+            <span>{modelsError}</span>
+          </p>
+        )}
       </Field>
 
       <Field label={t('onboarding.llm.baseUrlLabel')}>
         <div className="flex gap-2">
           <input
             aria-label={t('onboarding.llm.baseUrlLabel')}
-            value={config.llm_base_url}
-            onChange={(e) => updateConfig({ llm_base_url: e.target.value })}
+            value={config.llm_base_url || resolvedBaseUrl}
+            onChange={(e) => {
+              updateConfig({ llm_base_url: e.target.value })
+              setLlmTestStatus('idle')
+              setTestErrorMessage(null)
+            }}
             placeholder={
-              LLM_DEFAULT_CONFIG[selectedProvider]?.baseUrl ?? 'https://api.openai.com/v1'
+              providerDefaults?.baseUrl ?? 'https://openrouter.ai/api/v1'
             }
             className="field-control min-w-0 flex-1"
           />
@@ -228,7 +316,7 @@ export function LlmSetupStep() {
             <button
               type="button"
               onClick={handleTest}
-              disabled={!config.llm_base_url || llmTestStatus === 'testing'}
+              disabled={!resolvedBaseUrl || llmTestStatus === 'testing'}
               className="btn-outline flex h-10 shrink-0 cursor-pointer items-center gap-1.5 px-4 text-[13px] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {llmTestStatus === 'testing' && <Loader2 size={14} className="animate-spin" />}
@@ -236,7 +324,9 @@ export function LlmSetupStep() {
             </button>
           )}
         </div>
-        {!requiresApiKey && <TestStatusHint status={llmTestStatus} />}
+        {!requiresApiKey && (
+          <TestStatusHint status={llmTestStatus} errorMessage={testErrorMessage} />
+        )}
       </Field>
     </div>
   )
@@ -251,19 +341,61 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
-function TestStatusHint({ status }: { status: string }) {
+function onlyClearedLlmSecrets(previous: string, next: string): boolean {
+  try {
+    const before = JSON.parse(previous) as unknown[]
+    const after = JSON.parse(next) as unknown[]
+    if (!Array.isArray(before) || !Array.isArray(after) || before.length !== 2 || after.length !== 2) {
+      return false
+    }
+    if (!Object.is(before[1], after[1])) return false
+    if (typeof before[0] !== 'string' || typeof after[0] !== 'string') return false
+    const beforeEndpoint = JSON.parse(before[0]) as unknown[]
+    const afterEndpoint = JSON.parse(after[0]) as unknown[]
+    if (
+      !Array.isArray(beforeEndpoint) ||
+      !Array.isArray(afterEndpoint) ||
+      beforeEndpoint.length !== 3 ||
+      afterEndpoint.length !== 3
+    ) {
+      return false
+    }
+    // endpointIdentity: [provider, api_key, base_url]
+    return (
+      Object.is(beforeEndpoint[0], afterEndpoint[0]) &&
+      Object.is(beforeEndpoint[2], afterEndpoint[2]) &&
+      typeof beforeEndpoint[1] === 'string' &&
+      beforeEndpoint[1].trim() !== '' &&
+      afterEndpoint[1] === ''
+    )
+  } catch {
+    return false
+  }
+}
+
+function TestStatusHint({
+  status,
+  errorMessage,
+}: {
+  status: string
+  errorMessage: string | null
+}) {
   const { t } = useTranslation()
   if (status === 'success') {
     return (
-      <p className="flex items-center gap-1 text-[12px] text-success mt-2">
-        <CheckCircle2 size={13} /> {t('onboarding.llm.connectionOk')}
-      </p>
+      <div className="mt-2 flex flex-col items-start gap-1">
+        <p className="m-0 flex items-center gap-1 text-[12px] text-success">
+          <CheckCircle2 size={13} /> {t('onboarding.llm.connectionOk')}
+        </p>
+        <p className="m-0 text-[12px] text-text-secondary">{t('onboarding.llm.connectionNext')}</p>
+      </div>
     )
   }
-  if (status === 'error') {
+  if (status === 'error' || errorMessage) {
     return (
-      <p className="flex items-center gap-1 text-[12px] text-error mt-2">
-        <XCircle size={13} /> {t('onboarding.llm.connectionFail')}
+      <p className="mt-2 flex items-start gap-1 text-[12px] text-error">
+        <XCircle size={13} className="mt-[1px] shrink-0" />
+        <span>{errorMessage || t('onboarding.llm.connectionFail')}</span>
       </p>
     )
   }

@@ -13,7 +13,7 @@ const mockStore = {
   setOnboardingCompleted: vi.fn(),
   sttTestStatus: 'idle',
   llmTestStatus: 'idle',
-  onboardingMode: 'cloud',
+  onboardingMode: 'byok',
   setOnboardingMode: vi.fn(),
   updateConfig: vi.fn(),
   setConfig: vi.fn(),
@@ -81,6 +81,7 @@ vi.mock('../../../stores/appStore', () => ({
     (selector: (state: typeof mockStore) => unknown) => selector(mockStore),
     { getState: () => mockStore },
   ),
+  isMacPlatform: () => true,
 }))
 
 vi.mock('../../../stores/authStore', () => ({
@@ -91,12 +92,18 @@ vi.mock('../../../stores/authStore', () => ({
 vi.mock('../../../lib/tauri', () => ({
   saveOnboardingConfig: vi.fn().mockResolvedValue({}),
   saveOnboardingCompleted: vi.fn().mockResolvedValue(undefined),
+  configWithoutProviderSecrets: (config: Record<string, unknown>) => ({
+    ...config,
+    stt_api_key: '',
+    stt_custom_api_key: '',
+    llm_api_key: '',
+  }),
 }))
 
 beforeEach(() => {
   vi.clearAllMocks()
   mockStore.onboardingStep = 5
-  mockStore.onboardingMode = 'cloud'
+  mockStore.onboardingMode = 'byok'
   mockStore.config = { polish_enabled: true }
   mockStore.configCommit = null
   mockStore.sttTestStatus = 'idle'
@@ -216,6 +223,27 @@ describe('Onboarding cloud navigation', () => {
     },
   )
 
+  it('still advances after STT success when saving clears in-memory API keys', async () => {
+    let finishSave: ((config: unknown) => void) | undefined
+    vi.mocked(saveOnboardingConfig).mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishSave = resolve
+      }) as never,
+    )
+    mockStore.onboardingStep = 3
+    mockStore.onboardingMode = 'byok'
+    mockStore.config.stt_api_key = 'sk-test'
+    mockStore.sttTestStatus = 'success'
+    const { rerender } = render(<Onboarding />)
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    // Mimic keychain save: secrets leave memory, connection status goes idle.
+    mockStore.config = { ...mockStore.config, stt_api_key: '' }
+    mockStore.sttTestStatus = 'idle'
+    rerender(<Onboarding />)
+    await act(async () => finishSave?.({ ...mockStore.config, stt_api_key: '' }))
+    await waitFor(() => expect(mockStore.setOnboardingStep).toHaveBeenCalledWith(4))
+  })
+
   it.each([
     { step: 2, mode: null },
     { step: 3, mode: 'byok' },
@@ -231,7 +259,7 @@ describe('Onboarding cloud navigation', () => {
     expect(mockStore.setOnboardingStep).not.toHaveBeenCalled()
   })
 
-  it('does not change provider drafts before Cloud settings have been saved', async () => {
+  it('does not apply the OpenRouter preset before its settings have been saved', async () => {
     let finishSave: ((config: unknown) => void) | undefined
     vi.mocked(saveOnboardingConfig).mockReturnValueOnce(
       new Promise((resolve) => {
@@ -243,12 +271,36 @@ describe('Onboarding cloud navigation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(mockStore.updateConfig).not.toHaveBeenCalled()
     expect(mockStore.setOnboardingStep).not.toHaveBeenCalled()
-    await act(async () => finishSave?.({ stt_provider: 'cloud', llm_provider: 'cloud' }))
-    expect(mockStore.updateConfig).toHaveBeenCalledWith({
-      stt_provider: 'cloud',
-      llm_provider: 'cloud',
+    expect(vi.mocked(saveOnboardingConfig).mock.calls[0][0]).toMatchObject({
+      llm_provider: 'openrouter',
+      polish_enabled: true,
     })
-    expect(mockStore.setOnboardingStep).toHaveBeenCalledWith(5)
+    await act(async () => finishSave?.({}))
+    expect(mockStore.updateConfig).toHaveBeenCalledWith(
+      expect.objectContaining({ llm_provider: 'openrouter' }),
+    )
+    expect(mockStore.setOnboardingStep).toHaveBeenCalledWith(3)
+  })
+
+  it('applies on-device presets for the private mode', async () => {
+    mockStore.onboardingStep = 2
+    mockStore.onboardingMode = 'local'
+    render(<Onboarding />)
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    await waitFor(() => expect(mockStore.setOnboardingStep).toHaveBeenCalledWith(3))
+    expect(mockStore.updateConfig).toHaveBeenCalledWith(
+      expect.objectContaining({ llm_provider: 'ollama' }),
+    )
+  })
+
+  it('cannot continue with Next Borno Cloud until it exists', async () => {
+    mockStore.onboardingStep = 2
+    mockStore.onboardingMode = 'cloud'
+    render(<Onboarding />)
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    await act(async () => {})
+    expect(saveOnboardingConfig).not.toHaveBeenCalled()
+    expect(mockStore.setOnboardingStep).not.toHaveBeenCalled()
   })
 
   it('saves before switching to BYOK so skip-login preserves navigation ownership', async () => {
@@ -407,6 +459,7 @@ describe('Onboarding cloud navigation', () => {
     expect(mockStore.setSavedConfig).toHaveBeenCalledWith(saved)
   })
   it('returns from Permissions to Mode Select because cloud skips provider setup', async () => {
+    mockStore.onboardingMode = 'cloud'
     render(<Onboarding />)
 
     fireEvent.click(screen.getByRole('button', { name: 'Back' }))

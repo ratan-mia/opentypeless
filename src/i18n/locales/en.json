@@ -263,6 +263,7 @@
       "apiKeyPlaceholder": "Enter your API key",
       "testButton": "Test Connection",
       "connectionOk": "Connection successful",
+      "connectionNext": "Click Next below to continue setup.",
       "connectionFail": "Connection failed",
       "customWhisperConfigured": "Custom Whisper"
     },
@@ -274,9 +275,12 @@
       "modelLabel": "Model",
       "modelPlaceholder": "Select a model",
       "fetchModelsTitle": "Fetch Models",
-      "modelsAvailable": "models available",
+      "modelsAvailable": "{{count}} models available",
+      "modelsEmpty": "No models returned. Check the API key and Base URL.",
+      "modelsFetchFail": "Could not load models",
       "baseUrlLabel": "Base URL",
       "connectionOk": "Connection successful",
+      "connectionNext": "Click Next below to continue setup.",
       "connectionFail": "Connection failed"
     },
     "steps": {
@@ -376,7 +380,22 @@
       "byok": "Bring Your Own Key",
       "byokDesc": "Use your own API keys",
       "unlimitedUsage": "Unlimited usage with your keys",
-      "providersSupported": "Multiple providers supported"
+      "providersSupported": "Multiple providers supported",
+      "openrouterTitle": "Your own keys with OpenRouter",
+      "openrouterDesc": "One OpenRouter key gives AI writing access to hundreds of models. Add a speech key such as Groq Whisper, which understands Bangla.",
+      "openrouterOneKey": "One key for every AI model",
+      "payAsYouGo": "Pay only for what you use",
+      "keysInKeychain": "Keys stay in your system keychain",
+      "localTitle": "Private on this device",
+      "localDescMac": "Apple's on-device speech and Ollama models run on your Mac. Nothing leaves your computer.",
+      "localDescOther": "Use your own Whisper server for speech and Ollama for writing. Nothing leaves your network.",
+      "worksOffline": "Works offline",
+      "staysOnDevice": "Your words stay on this device",
+      "cloudTitle": "Next Borno Cloud",
+      "cloudDesc": "Speech and writing through your Next Borno account, with no keys to manage.",
+      "comingSoon": "Coming soon",
+      "cloudAccountReady": "Your account is ready: {{email}}",
+      "cloudAccountNeeded": "Uses your Next Borno account. Sign in to be ready when it launches."
     },
     "layout": {
       "skip": "Skip",
@@ -397,6 +416,12 @@
       "privacy": "Privacy & Security",
       "privacyDesc": "Allow {{app}} to type into the app you are using. You can change this any time.",
       "sample": "Hi team, quick update: the release is on track for Friday."
+    },
+    "welcomeHero": {
+      "title": "Welcome to Next Borno",
+      "exampleLabel": "Example: Banglish speech written as Bangla",
+      "youSay": "You say",
+      "weWrite": "Next Borno writes"
     }
   },
   "capsule": {
@@ -587,6 +612,11 @@
     "enterApiKey": "Enter API Key...",
     "test": "Test",
     "connectionSuccess": "Connection successful",
+    "connectionSuccessDetail": "Connected in {{ms}}ms. Your key is saved on this device.",
+    "speechReadyNext": "Speech is ready. Next, set up AI writing below.",
+    "continueToAiWriting": "Continue to AI writing",
+    "aiWritingReadyNext": "AI writing is ready. You can dictate from Home.",
+    "tryDictation": "Go to Home",
     "connectionFailed": "Connection failed",
     "storedLocally": "Stored locally on your device. Never sent to Next Borno servers.",
     "credentialSaveFailed": "Could not save API key to OS vault. {{details}}",
@@ -1216,7 +1246,30 @@
     "emailVerified": "Email verified",
     "emailNotVerified": "Email not verified",
     "localFirstNote": "Your history, dictionary and API keys stay on this computer.",
-    "emailRateLimited": "Too many sign-up emails were sent in the last hour. Wait a while and try again."
+    "emailRateLimited": "Too many sign-up emails were sent in the last hour. Wait a while and try again.",
+    "profile": {
+      "title": "Profile",
+      "subtitle": "Saved to your Next Borno account so it follows you to other devices.",
+      "fullName": "Full name",
+      "preferredName": "Preferred name",
+      "designation": "Job title",
+      "company": "Company",
+      "location": "Location",
+      "language": "Writing language",
+      "linkedin": "LinkedIn URL",
+      "portfolio": "Portfolio URL",
+      "summary": "Professional summary",
+      "save": "Save profile",
+      "saved": "Profile saved",
+      "loadFailed": "Couldn't load your profile. Check your connection and reopen this page.",
+      "saveFailed": "Couldn't save your profile. Check your connection and try again.",
+      "invalidUrl": "Links must start with https:// or http://.",
+      "languages": {
+        "en": "English",
+        "bn": "বাংলা (Bangla)",
+        "banglish": "Banglish"
+      }
+    }
   },
   "error": {
     "somethingWentWrong": "Something went wrong",
@@ -1301,6 +1354,7 @@
   },
   "providers": {
     "stt": {
+      "openrouter": "OpenRouter",
       "deepgram": "Deepgram Nova-3",
       "assemblyai": "AssemblyAI",
       "aliyunQwen3Asr": "Aliyun Qwen3 Realtime ASR",
@@ -1366,6 +1420,14 @@
     "recommended": "Recommended",
     "cloudTitle": "Start speaking without API keys",
     "cloudDescription": "Explore Next Borno Cloud plans and account allowances.",
+    "accountSignedIn": "Signed in as {{name}}",
+    "accountSignedOut": "Sign in to sync your Next Borno profile",
+    "accountOpen": "Account",
+    "openrouterSpeechHint": "Uses Whisper Large V3 through OpenRouter. One key can also power AI writing.",
+    "openrouterSpeechModel": "Speech model",
+    "useWritingKey": "Use AI writing key",
+    "moreProviders": "All providers",
+    "pickProvider": "Choose how Next Borno hears you",
     "translationLanguageDesc": "Target language for the translation shortcut.",
     "sttPresetDesc": "Choose the preset for your self-hosted speech service.",
     "sttModelDesc": "The speech model provided by your self-hosted service.",
