@@ -174,8 +174,7 @@ mod tests {
 
     #[test]
     fn exports_to_unique_paths_without_overwriting() {
-        let dir =
-            std::env::temp_dir().join(format!("nextborno-export-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("nextborno-export-{}", uuid::Uuid::new_v4()));
         let audio =
             crate::stt::whisper_compat::WhisperCompatProvider::build_wav(&[1, 0, 2, 0], 16000);
         let first = export_wav(&dir, 1, &audio).unwrap();
@@ -188,10 +187,8 @@ mod tests {
 
     #[test]
     fn invalid_recording_export_does_not_create_a_directory_or_file() {
-        let directory = std::env::temp_dir().join(format!(
-            "nextborno-invalid-export-{}",
-            uuid::Uuid::new_v4()
-        ));
+        let directory =
+            std::env::temp_dir().join(format!("nextborno-invalid-export-{}", uuid::Uuid::new_v4()));
         let result = export_wav(&directory, 1, b"synthetic invalid audio");
         let created_directory = directory.exists();
         if created_directory {

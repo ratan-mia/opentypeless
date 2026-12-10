@@ -502,8 +502,7 @@ mod tests {
     fn missing_accessibility_attribute_does_not_construct_an_owned_resource() {
         let element = super::Owned::new(unsafe { super::AXUIElementCreateSystemWide() }).unwrap();
         assert!(
-            super::copy_attribute(element.as_ptr(), "NextBornoSyntheticMissingAttribute")
-                .is_none()
+            super::copy_attribute(element.as_ptr(), "NextBornoSyntheticMissingAttribute").is_none()
         );
     }
 

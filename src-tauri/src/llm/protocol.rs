@@ -553,7 +553,9 @@ mod tests {
     fn openrouter_base_url_detection_is_host_based() {
         assert!(is_openrouter_base_url("https://openrouter.ai/api/v1"));
         assert!(is_openrouter_base_url(" https://OpenRouter.ai/api/v1 "));
-        assert!(!is_openrouter_base_url("https://openrouter.ai.evil.example/api/v1"));
+        assert!(!is_openrouter_base_url(
+            "https://openrouter.ai.evil.example/api/v1"
+        ));
         assert!(!is_openrouter_base_url("https://api.openai.com/v1"));
         assert!(!is_openrouter_base_url("not a url"));
     }

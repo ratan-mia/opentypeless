@@ -144,24 +144,24 @@ fn parse_csv(text: &str) -> Result<ParsedDictionaryImport, DictionaryImportError
         .ok_or(DictionaryImportError::InvalidStructure)?
         .map_err(|_| DictionaryImportError::InvalidStructure)?;
 
-    let export_version =
-        if first.len() == 2 && first.get(0).is_some_and(|value| is_csv_marker(value.trim())) {
-            match first.get(1).map(str::trim) {
-                Some("1") => Some(1),
-                Some("2") => Some(2),
-                _ => None,
-            }
-        } else {
-            None
-        };
+    let export_version = if first.len() == 2
+        && first
+            .get(0)
+            .is_some_and(|value| is_csv_marker(value.trim()))
+    {
+        match first.get(1).map(str::trim) {
+            Some("1") => Some(1),
+            Some("2") => Some(2),
+            _ => None,
+        }
+    } else {
+        None
+    };
     let marked = export_version.is_some();
-    if first
-        .get(0)
-        .is_some_and(|value| {
-            let value = value.trim();
-            value.starts_with(CSV_MARKER) || value.starts_with(LEGACY_CSV_MARKER)
-        })
-        && !marked
+    if first.get(0).is_some_and(|value| {
+        let value = value.trim();
+        value.starts_with(CSV_MARKER) || value.starts_with(LEGACY_CSV_MARKER)
+    }) && !marked
     {
         return Err(DictionaryImportError::InvalidStructure);
     }
@@ -261,8 +261,10 @@ fn parse_json(text: &str) -> Result<ParsedDictionaryImport, DictionaryImportErro
         .as_object()
         .ok_or(DictionaryImportError::InvalidStructure)?;
     if let Some(format) = object.get("format") {
-        if !matches!(format.as_str(), Some(JSON_FORMAT) | Some(LEGACY_JSON_FORMAT))
-            || object.get("version").and_then(serde_json::Value::as_u64) != Some(1)
+        if !matches!(
+            format.as_str(),
+            Some(JSON_FORMAT) | Some(LEGACY_JSON_FORMAT)
+        ) || object.get("version").and_then(serde_json::Value::as_u64) != Some(1)
         {
             return Err(DictionaryImportError::InvalidStructure);
         }
@@ -958,8 +960,13 @@ dictionary,'=legacy,,,,true\n";
 
     #[test]
     fn imports_dictionaries_exported_by_opentypeless() {
-        let csv = parse_dictionary_import(b"# opentypeless_dictionary,1\nword\n", ImportFormat::Csv)
-            .unwrap();
+        let csv = parse_dictionary_import(
+            b"# opentypeless_dictionary,1\n\
+type,word,pronunciation,wrong_phrase,corrected_phrase,enabled\n\
+dictionary,word,,,,true\n",
+            ImportFormat::Csv,
+        )
+        .unwrap();
         assert_eq!(csv.rows.len(), 1);
         let json = parse_dictionary_import(
             br#"{"format":"opentypeless_dictionary","version":1,"dictionary":[{"word":"word"}]}"#,
