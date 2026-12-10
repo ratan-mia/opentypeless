@@ -1215,7 +1215,8 @@
     "rateLimited": "尝试次数过多，请稍后再试。",
     "emailVerified": "邮箱已验证",
     "emailNotVerified": "邮箱未验证",
-    "localFirstNote": "你的历史记录、词典和 API 密钥都保存在这台电脑上。"
+    "localFirstNote": "你的历史记录、词典和 API 密钥都保存在这台电脑上。",
+    "emailRateLimited": "过去一小时内发送的注册邮件过多，请稍后再试。"
   },
   "error": {
     "somethingWentWrong": "出了点问题",

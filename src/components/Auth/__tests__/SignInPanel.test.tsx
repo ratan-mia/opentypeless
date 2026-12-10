@@ -109,3 +109,11 @@ describe('PasswordRecoveryPanel', () => {
     expect(actions.completePasswordRecovery).toHaveBeenCalledWith('brand-new-pass')
   })
 })
+
+describe('auth error text', () => {
+  it('explains the Supabase email sending limit separately', () => {
+    useAuthStore.setState({ error: 'email rate limit exceeded' })
+    render(<SignInPanel />)
+    expect(screen.getByRole('alert')).toHaveTextContent('account.emailRateLimited')
+  })
+})

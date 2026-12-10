@@ -1215,7 +1215,8 @@
     "rateLimited": "試行回数が多すぎます。しばらく待ってから再試行してください。",
     "emailVerified": "メール確認済み",
     "emailNotVerified": "メール未確認",
-    "localFirstNote": "履歴・辞書・API キーはこのコンピューターに保存されます。"
+    "localFirstNote": "履歴・辞書・API キーはこのコンピューターに保存されます。",
+    "emailRateLimited": "直近1時間に送信された登録メールが多すぎます。しばらく待ってから再試行してください。"
   },
   "error": {
     "somethingWentWrong": "問題が発生しました",

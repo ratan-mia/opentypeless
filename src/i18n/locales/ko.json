@@ -1215,7 +1215,8 @@
     "rateLimited": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.",
     "emailVerified": "이메일 인증됨",
     "emailNotVerified": "이메일 미인증",
-    "localFirstNote": "기록, 사전, API 키는 이 컴퓨터에만 저장됩니다."
+    "localFirstNote": "기록, 사전, API 키는 이 컴퓨터에만 저장됩니다.",
+    "emailRateLimited": "지난 1시간 동안 가입 이메일이 너무 많이 전송되었습니다. 잠시 후 다시 시도하세요."
   },
   "error": {
     "somethingWentWrong": "문제가 발생했습니다",

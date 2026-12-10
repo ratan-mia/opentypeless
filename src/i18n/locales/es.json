@@ -1215,7 +1215,8 @@
     "rateLimited": "Demasiados intentos. Espera un momento y vuelve a intentarlo.",
     "emailVerified": "Correo verificado",
     "emailNotVerified": "Correo no verificado",
-    "localFirstNote": "Tu historial, diccionario y claves de API se quedan en este equipo."
+    "localFirstNote": "Tu historial, diccionario y claves de API se quedan en este equipo.",
+    "emailRateLimited": "Se enviaron demasiados correos de registro en la última hora. Espera un rato y vuelve a intentarlo."
   },
   "error": {
     "somethingWentWrong": "Algo salió mal",

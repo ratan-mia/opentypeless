@@ -19,6 +19,7 @@ export function authErrorMessage(message: string | null, t: TFunction): string |
   ) {
     return t('account.networkError')
   }
+  if (normalized.includes('email rate limit')) return t('account.emailRateLimited')
   if (normalized.includes('rate limit') || normalized.includes('too many')) {
     return t('account.rateLimited')
   }

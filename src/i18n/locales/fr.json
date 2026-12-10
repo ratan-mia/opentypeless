@@ -1215,7 +1215,8 @@
     "rateLimited": "Trop de tentatives. Patientez un instant puis réessayez.",
     "emailVerified": "E-mail vérifié",
     "emailNotVerified": "E-mail non vérifié",
-    "localFirstNote": "Votre historique, votre dictionnaire et vos clés API restent sur cet ordinateur."
+    "localFirstNote": "Votre historique, votre dictionnaire et vos clés API restent sur cet ordinateur.",
+    "emailRateLimited": "Trop d'e-mails d'inscription ont été envoyés au cours de la dernière heure. Patientez un peu puis réessayez."
   },
   "error": {
     "somethingWentWrong": "Un problème est survenu",

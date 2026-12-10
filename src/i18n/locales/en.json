@@ -1215,7 +1215,8 @@
     "rateLimited": "Too many attempts. Wait a moment and try again.",
     "emailVerified": "Email verified",
     "emailNotVerified": "Email not verified",
-    "localFirstNote": "Your history, dictionary and API keys stay on this computer."
+    "localFirstNote": "Your history, dictionary and API keys stay on this computer.",
+    "emailRateLimited": "Too many sign-up emails were sent in the last hour. Wait a while and try again."
   },
   "error": {
     "somethingWentWrong": "Something went wrong",

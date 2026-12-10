@@ -1215,7 +1215,8 @@
     "rateLimited": "Troppi tentativi. Attendi un momento e riprova.",
     "emailVerified": "Email verificata",
     "emailNotVerified": "Email non verificata",
-    "localFirstNote": "Cronologia, dizionario e chiavi API restano su questo computer."
+    "localFirstNote": "Cronologia, dizionario e chiavi API restano su questo computer.",
+    "emailRateLimited": "Nell'ultima ora sono state inviate troppe email di registrazione. Attendi un po' e riprova."
   },
   "error": {
     "somethingWentWrong": "Qualcosa è andato storto",

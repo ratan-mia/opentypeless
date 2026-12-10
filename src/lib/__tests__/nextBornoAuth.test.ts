@@ -109,3 +109,11 @@ describe('next borno auth', () => {
     ).rejects.toThrow('access_denied')
   })
 })
+
+describe('test isolation', () => {
+  it('never creates a real Supabase client during unit tests', async () => {
+    const { getSupabase, __setSupabaseClientForTests } = await import('../supabase')
+    __setSupabaseClientForTests(null)
+    expect(getSupabase()).toBeNull()
+  })
+})

@@ -28,19 +28,21 @@ let client: SupabaseClient | null = null
 
 /** Returns the shared Supabase client, or null when the build has no Supabase configuration. */
 export function getSupabase(): SupabaseClient | null {
+  if (client) return client
+  // Unit tests must never reach the real project: they would create accounts and use up
+  // the project's email allowance. Tests that need a client inject one instead.
+  if (import.meta.env.MODE === 'test') return null
   if (!isSupabaseConfigured()) return null
-  if (!client) {
-    client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: {
-        flowType: 'pkce',
-        persistSession: true,
-        autoRefreshToken: true,
-        // Desktop app: callbacks arrive through the nextborno:// deep link, never the page URL.
-        detectSessionInUrl: false,
-        storageKey: 'nextborno.auth',
-      },
-    })
-  }
+  client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: {
+      flowType: 'pkce',
+      persistSession: true,
+      autoRefreshToken: true,
+      // Desktop app: callbacks arrive through the nextborno:// deep link, never the page URL.
+      detectSessionInUrl: false,
+      storageKey: 'nextborno.auth',
+    },
+  })
   return client
 }
 

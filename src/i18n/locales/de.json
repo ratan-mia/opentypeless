@@ -1215,7 +1215,8 @@
     "rateLimited": "Zu viele Versuche. Warte kurz und versuche es erneut.",
     "emailVerified": "E-Mail bestätigt",
     "emailNotVerified": "E-Mail nicht bestätigt",
-    "localFirstNote": "Verlauf, Wörterbuch und API-Schlüssel bleiben auf diesem Computer."
+    "localFirstNote": "Verlauf, Wörterbuch und API-Schlüssel bleiben auf diesem Computer.",
+    "emailRateLimited": "In der letzten Stunde wurden zu viele Anmelde-E-Mails gesendet. Warte eine Weile und versuche es erneut."
   },
   "error": {
     "somethingWentWrong": "Etwas ist schiefgelaufen",

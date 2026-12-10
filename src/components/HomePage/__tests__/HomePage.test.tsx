@@ -7,10 +7,12 @@ import {
   renderHook,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react'
 import type { HistoryEntry } from '../../../stores/appStore'
 import type { UsageStats } from '../../../lib/tauri'
 import { useAppStore } from '../../../stores/appStore'
+import { useAuthStore } from '../../../stores/authStore'
 import { getConfig, getUsageStats, resumeHotkey, updateConfig } from '../../../lib/tauri'
 import { HomePage } from '../index'
 import { openUrl } from '@tauri-apps/plugin-opener'
@@ -114,14 +116,14 @@ describe('HomePage shortcuts card', () => {
     expect(container.querySelector('[data-home-scroll] > div')).toHaveClass('pb-[140px]')
   })
 
-  it('keeps repository and update actions outside the scrolling home content', () => {
+  it('keeps the update action outside the scrolling home content', () => {
     const { container } = render(<HomePage />)
     const footer = container.querySelector('[data-home-footer]')
     const content = container.querySelector('[data-home-scroll]')
     expect(footer).not.toBeNull()
     expect(content).not.toBeNull()
     expect(content?.contains(footer)).toBe(false)
-    expect(footer).toContainElement(screen.getByRole('button', { name: 'home.starOnGitHub' }))
+    expect(screen.queryByRole('button', { name: 'home.starOnGitHub' })).toBeNull()
     expect(footer).toContainElement(
       screen.getByRole('button', { name: 'settings.aboutPage.checkUpdates' }),
     )
@@ -142,16 +144,41 @@ describe('HomePage shortcuts card', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close update check' }))
     expect(screen.queryByRole('dialog', { name: 'Update check' })).toBeNull()
   })
-  it('links both current providers to Models and exposes the repository Star entry', async () => {
+  it('links both current providers to Models', () => {
     render(<HomePage />)
     fireEvent.click(screen.getByRole('button', { name: /home.sttProvider/ }))
     expect(window.location.hash).toBe('#/models')
     fireEvent.click(screen.getByRole('button', { name: /home.llmProvider/ }))
     expect(window.location.hash).toBe('#/models')
-    fireEvent.click(screen.getByRole('button', { name: 'home.starOnGitHub' }))
-    await waitFor(() =>
-      expect(openUrl).toHaveBeenCalledWith('https://github.com/tover0314-w/opentypeless'),
+  })
+  it('greets the signed-in person by first name', () => {
+    const previous = useAuthStore.getState().user
+    try {
+      useAuthStore.setState({
+        user: { id: 'u', email: 'rahim@example.test', name: 'Rahim Uddin', emailVerified: true },
+      })
+      const { container } = render(<HomePage />)
+      expect(container.querySelector('[data-home-hero] h1')).toHaveTextContent(
+        'home.hero.greetingNamed',
+      )
+    } finally {
+      useAuthStore.setState({ user: previous })
+    }
+  })
+  it('shows a plain greeting when signed out', () => {
+    useAuthStore.setState({ user: null })
+    const { container } = render(<HomePage />)
+    expect(container.querySelector('[data-home-hero] h1')?.textContent).toMatch(
+      /^home\.hero\.(morning|afternoon|evening)$/,
     )
+  })
+  it('opens each page from the quick links', () => {
+    render(<HomePage />)
+    const links = screen.getByRole('navigation', { name: 'home.quickLinks' })
+    for (const page of ['history', 'dictionary', 'personalization', 'models']) {
+      fireEvent.click(within(links).getByRole('button', { name: `nav.${page}` }))
+      expect(window.location.hash).toBe(`#/${page}`)
+    }
   })
   it('updates the current provider and model summary from the live config store', () => {
     const config = useAppStore.getState().config
