@@ -999,7 +999,11 @@
     "keepHistory": "Keep history",
     "keepHistoryDesc": "Choose how long dictations stay on this device.",
     "privacyTitle": "Your data stays private",
-    "privacyDesc": "History is stored only on this device. Audio and text go directly to the providers you choose.",
+    "privacyDesc": "History stays on this device by default. Optional cloud backup syncs text only — never audio — when you choose Sync.",
+    "studioLede": "Browse, search, and manage what you dictated — with optional account backup.",
+    "statEntries": "On this device",
+    "statToday": "Today",
+    "statAsk": "Ask answers",
     "tabs": {
       "all": "All",
       "dictate": "Dictations",
@@ -1062,6 +1066,24 @@
       "opened": "Feedback draft opened in GitHub",
       "failed": "Couldn't open GitHub. Please try again later."
     }
+  },
+  "historyCloud": {
+    "title": "Cloud backup",
+    "signedOut": "Sign in to back up dictation text across devices. Audio never leaves this computer.",
+    "count": "{{count}} backed-up entries in your account",
+    "countUnknown": "Cloud backup is ready when you sync.",
+    "syncNow": "Sync text",
+    "syncing": "Syncing…",
+    "synced": "Backed up {{count}} entries",
+    "syncFailed": "Could not sync history. Try again.",
+    "nothingToSync": "Nothing to sync yet."
+  },
+  "homeCloud": {
+    "title": "Your account",
+    "signedOut": "Sign in to sync your profile and optional history backup.",
+    "signedIn": "Profile synced to your Next Borno account.",
+    "backupReady": "Cloud backup ready",
+    "backupCount": "{{count}} backed-up entries"
   },
   "upgrade": {
     "serviceSubtitle": "Voice input without configuring your own API keys.",
@@ -1463,6 +1485,14 @@
     "description": "Choose the speech recognition and AI polish services Next Borno uses. Use Next Borno Cloud, or bring your own key.",
     "speechDescription": "Turns your voice into text.",
     "polishDescription": "Cleans up, formats and translates the transcript.",
+    "processingDescription": "Polish style, scenes, and translation behavior.",
+    "pipelineSpeech": "Hear",
+    "pipelineWriting": "Write",
+    "pipelineProcessing": "Shape",
+    "pipelineLede": "Set up the path from voice to finished text, one stage at a time.",
+    "currentSetup": "Current path",
+    "polishOn": "Polish on",
+    "polishOff": "Polish off",
     "providerDesc": "The service that turns your voice into text.",
     "polishProviderDesc": "The model that cleans up and formats your dictation.",
     "apiKeyDesc": "Stored on this device only.",

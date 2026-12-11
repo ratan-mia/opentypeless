@@ -9,6 +9,75 @@ export type Database = {
   }
   public: {
     Tables: {
+      dictation_history: {
+        Row: {
+          answer_text: string | null
+          browser_access_status: string
+          context_family: string
+          context_icon_key: string
+          context_label: string
+          context_profile_id: string
+          created_at: string
+          device_label: string | null
+          duration_ms: number | null
+          id: string
+          language: string | null
+          local_id: number
+          mode: string
+          output_error: string | null
+          output_status: string | null
+          polished_text: string
+          provider_kind: string
+          raw_text: string
+          synced_at: string
+          user_id: string
+        }
+        Insert: {
+          answer_text?: string | null
+          browser_access_status?: string
+          context_family?: string
+          context_icon_key?: string
+          context_label?: string
+          context_profile_id?: string
+          created_at: string
+          device_label?: string | null
+          duration_ms?: number | null
+          id?: string
+          language?: string | null
+          local_id: number
+          mode?: string
+          output_error?: string | null
+          output_status?: string | null
+          polished_text?: string
+          provider_kind?: string
+          raw_text?: string
+          synced_at?: string
+          user_id: string
+        }
+        Update: {
+          answer_text?: string | null
+          browser_access_status?: string
+          context_family?: string
+          context_icon_key?: string
+          context_label?: string
+          context_profile_id?: string
+          created_at?: string
+          device_label?: string | null
+          duration_ms?: number | null
+          id?: string
+          language?: string | null
+          local_id?: number
+          mode?: string
+          output_error?: string | null
+          output_status?: string | null
+          polished_text?: string
+          provider_kind?: string
+          raw_text?: string
+          synced_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       application_history: {
         Row: {
           application_id: string

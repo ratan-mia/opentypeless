@@ -31,6 +31,7 @@ import { ShareInsightsDialog } from './ShareInsightsDialog'
 import { useUseCaseVoiceHint } from '../../hooks/useUseCaseVoiceHint'
 import { QuickSettings } from './QuickSettings'
 import { ProviderLogo } from '../shared/ProviderLogo'
+import { HomeCloudPanel } from './HomeCloudPanel'
 
 const USE_CASES = [
   { key: 'gmail', icon: 'gmail', url: 'https://mail.google.com/' },
@@ -80,52 +81,56 @@ export function HomePage() {
   return (
     <div className="relative flex h-full min-h-0 flex-col">
       <div data-home-scroll="" className="min-h-0 flex-1 overflow-y-auto">
-        <PageContainer className="pb-[140px]">
+        <PageContainer className="home-studio pb-[140px]">
           <HomeHero stats={stats} />
 
-          <div className="mt-6 flex gap-6">
-            <div className="min-w-0 flex-1 space-y-6">
-              <InsightsCard stats={stats} onShare={() => stats && setSharing(stats)} />
-              <section>
-                <h2 className="mb-3 text-[18px] font-semibold text-text-primary">
-                  {t('home.voiceModes')}
-                </h2>
-                <ShortcutsCard />
-              </section>
+          <div className="mt-5 space-y-5">
+            <HomeCloudPanel />
+
+            <section>
+              <div className="mb-3 flex items-end justify-between gap-3">
+                <h2 className="home-studio-section-title m-0">{t('home.voiceModes')}</h2>
+              </div>
+              <ShortcutsCard />
+            </section>
+
+            <InsightsCard stats={stats} onShare={() => stats && setSharing(stats)} />
+
+            <div className="home-studio-split">
               <ActivityCard stats={stats} />
-              <UseCases />
+              <aside className="home-studio-rail space-y-4">
+                <section className="home-studio-panel space-y-3 p-4">
+                  <h2 className="text-[13px] font-medium text-text-tertiary">
+                    {t('home.currentConfig')}
+                  </h2>
+                  <QuickSettings />
+                  <ConfigRow
+                    icon={Mic}
+                    provider={config.stt_provider}
+                    label={t('home.sttProvider')}
+                    onClick={() => navigate('models')}
+                  >
+                    {sttLabel ? t(sttLabel) : config.stt_provider}
+                  </ConfigRow>
+                  <ConfigRow
+                    icon={Server}
+                    provider={config.llm_provider}
+                    label={t('home.llmProvider')}
+                    onClick={() => navigate('models')}
+                    status={
+                      !config.polish_enabled
+                        ? `${t('settings.enableAiPolish')} · ${t('home.disabled')}`
+                        : undefined
+                    }
+                  >
+                    {llmLabel ? t(llmLabel) : config.llm_provider}
+                  </ConfigRow>
+                </section>
+                <QuickLinks onOpen={navigate} />
+              </aside>
             </div>
 
-            <aside className="w-[240px] shrink-0 space-y-4">
-              <section className="surface-card space-y-3 p-4">
-                <h2 className="text-[13px] font-medium text-text-tertiary">
-                  {t('home.currentConfig')}
-                </h2>
-                <QuickSettings />
-                <ConfigRow
-                  icon={Mic}
-                  provider={config.stt_provider}
-                  label={t('home.sttProvider')}
-                  onClick={() => navigate('models')}
-                >
-                  {sttLabel ? t(sttLabel) : config.stt_provider}
-                </ConfigRow>
-                <ConfigRow
-                  icon={Server}
-                  provider={config.llm_provider}
-                  label={t('home.llmProvider')}
-                  onClick={() => navigate('models')}
-                  status={
-                    !config.polish_enabled
-                      ? `${t('settings.enableAiPolish')} · ${t('home.disabled')}`
-                      : undefined
-                  }
-                >
-                  {llmLabel ? t(llmLabel) : config.llm_provider}
-                </ConfigRow>
-              </section>
-              <QuickLinks onOpen={navigate} />
-            </aside>
+            <UseCases />
           </div>
         </PageContainer>
       </div>
@@ -171,20 +176,13 @@ function HomeHero({ stats }: { stats: UsageStats | null }) {
   const greeting = t(greetingKey(now.getHours()))
   const profile = useProfileStore((s) => s.profile)
   const name = user ? displayName(profile, user.name) : null
-  // A chosen preferred name is used as written; otherwise greet by first name.
   const firstName = profile?.preferred_name?.trim() || name?.split(/\s+/)[0]
   const today = stats?.daily.find((day) => day.date === localDateKey(now))?.words ?? 0
   const number = new Intl.NumberFormat(i18n.language)
 
   return (
-    <section
-      data-home-hero=""
-      className="relative overflow-hidden rounded-[20px] border border-border-thin bg-gradient-to-br from-accent/15 via-bg-elevated to-bg-elevated p-6"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-accent/10 blur-2xl"
-      />
+    <section data-home-hero="" className="home-studio-hero">
+      <div className="home-studio-hero-wash" aria-hidden="true" />
       <div className="relative flex flex-wrap items-end justify-between gap-6">
         <div className="min-w-0">
           <div className="mb-3 flex items-center gap-2 text-[13px] font-medium text-text-secondary">
@@ -195,7 +193,7 @@ function HomeHero({ stats }: { stats: UsageStats | null }) {
             </span>
             <span lang="bn">নেক্সট বর্ণ</span>
           </div>
-          <h1 className="text-[32px] font-bold leading-[38px] tracking-tight text-text-primary">
+          <h1 className="home-studio-hero-title m-0">
             {firstName ? t('home.hero.greetingNamed', { greeting, name: firstName }) : greeting}
           </h1>
           <p className="mt-2 max-w-[460px] text-[15px] leading-[22px] text-text-secondary">
@@ -233,7 +231,7 @@ function HeroStat({
   unit: string
 }) {
   return (
-    <div className="min-w-[112px] rounded-[14px] bg-bg-primary/80 px-4 py-3 shadow-sm">
+    <div className="home-studio-hero-stat min-w-[112px] px-4 py-3">
       <div className="flex items-center gap-1.5 text-[12px] text-text-tertiary">
         <Icon size={13} aria-hidden="true" className="text-accent" />
         {label}
@@ -256,7 +254,7 @@ const QUICK_LINKS: Array<{ page: Page; icon: typeof Mic }> = [
 function QuickLinks({ onOpen }: { onOpen: (page: Page) => void }) {
   const { t } = useTranslation()
   return (
-    <nav aria-label={t('home.quickLinks')} className="surface-card p-2">
+    <nav aria-label={t('home.quickLinks')} className="home-studio-panel p-2">
       <h2 className="px-2 pb-1 pt-2 text-[13px] font-medium text-text-tertiary">
         {t('home.quickLinks')}
       </h2>
@@ -351,12 +349,12 @@ function InsightsCard({ stats, onShare }: { stats: UsageStats | null; onShare: (
   return (
     <section className="@container">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-[18px] font-semibold text-text-primary">{t('home.insights')}</h2>
+        <h2 className="home-studio-section-title m-0">{t('home.insights')}</h2>
         <button
           type="button"
           disabled={stats === null}
           onClick={onShare}
-          className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border-thin bg-bg-primary px-3 py-1.5 text-[14px] leading-4 text-text-primary transition-colors hover:bg-fill-hover disabled:cursor-default disabled:text-text-disabled disabled:hover:bg-bg-primary"
+          className="flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] border border-border-thin bg-bg-primary px-3 py-1.5 text-[14px] leading-4 text-text-primary transition-colors hover:bg-fill-hover disabled:cursor-default disabled:text-text-disabled disabled:hover:bg-bg-primary"
         >
           <Share size={14} />
           {t('home.share.button')}
@@ -364,7 +362,7 @@ function InsightsCard({ stats, onShare }: { stats: UsageStats | null; onShare: (
       </div>
       <div className="grid grid-cols-2 gap-3 @min-[880px]:grid-cols-4">
         {items.map(({ key, icon: Icon, value, unit }) => (
-          <div key={key} className="surface-card p-4">
+          <div key={key} className="home-studio-panel p-4">
             <div className="flex items-baseline gap-1">
               <span className="text-[24px] font-semibold tabular-nums text-text-primary">
                 {value}
@@ -394,7 +392,7 @@ function ActivityCard({ stats }: { stats: UsageStats | null }) {
   ]
 
   return (
-    <section className="surface-card p-4">
+    <section className="home-studio-panel p-4">
       <div className="mb-4 flex flex-wrap gap-6">
         {summary.map((item) => (
           <div key={item.key}>
@@ -444,16 +442,14 @@ function UseCases() {
   const openUseCase = useUseCaseVoiceHint()
   return (
     <section>
-      <h2 className="mb-3 text-[18px] font-semibold text-text-primary">
-        {t('home.useCases.title')}
-      </h2>
+      <h2 className="home-studio-section-title mb-3">{t('home.useCases.title')}</h2>
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
         {USE_CASES.map((useCase) => (
           <button
             key={useCase.key}
             type="button"
             onClick={() => void openUseCase(useCase.key, useCase.url)}
-            className="surface-card flex cursor-pointer items-start gap-3 p-4 text-left transition-colors hover:bg-fill-thin"
+            className="home-studio-panel flex cursor-pointer items-start gap-3 p-4 text-left transition-colors hover:bg-fill-thin"
           >
             <img
               src={APP_ICON_BY_KEY[useCase.icon]}

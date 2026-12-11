@@ -356,6 +356,8 @@ const MODEL_SECTIONS = new Set(['settings.speechRecognition', 'settings.aiPolish
 function clickSidebarItem(label: string) {
   if (MODEL_SECTIONS.has(label)) {
     cleanup()
+    window.location.hash =
+      label === 'settings.aiPolish' ? '#/models?section=writing' : '#/models?section=speech'
     render(<ModelsPage />)
     return
   }

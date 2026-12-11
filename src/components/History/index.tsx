@@ -30,10 +30,11 @@ import { toast } from '../toast-service'
 import { ConfirmDeleteDialog } from '../shared/ConfirmDeleteDialog'
 import { Modal } from '../shared/Modal'
 import { Tooltip } from '../shared/Tooltip'
-import { PageContainer, PageHeader } from '../shared/Page'
+import { PageContainer } from '../shared/Page'
 import { Select } from '../shared/Select'
 import { AppContextMeta } from './AppContextMeta'
 import { CreateCorrectionDialog } from './CreateCorrectionDialog'
+import { HistoryCloudPanel } from './HistoryCloudPanel'
 import { HistoryItemText } from './HistoryItemText'
 import { historyItemState, historyTranscript } from './historyItemState'
 import { historyOutputDetailKey } from './historyOutputDetail'
@@ -403,12 +404,19 @@ export function History() {
     { id: 'ask', label: t('history.tabs.ask') },
   ]
 
+  const todayKey = localDateKey(new Date())
+  const todayCount = history.filter((entry) => entry.created_at.slice(0, 10) === todayKey).length
+  const askCount = history.filter((entry) => entryMode(entry) === 'ask').length
+
   return (
     <PageContainer>
-      <PageHeader
-        title={t('history.title')}
-        actions={
-          <div className="relative flex items-center gap-1">
+      <div className="history-studio">
+        <header className="history-studio-hero">
+          <div className="min-w-0">
+            <h1 className="history-studio-title m-0">{t('history.title')}</h1>
+            <p className="history-studio-lede m-0">{t('history.studioLede')}</p>
+          </div>
+          <div className="relative flex shrink-0 items-center gap-1">
             <button
               type="button"
               aria-label={t('history.search')}
@@ -442,7 +450,7 @@ export function History() {
                       setPageMenuOpen(false)
                       setConfirmingClear(true)
                     }}
-                    className="flex h-9 w-full items-center gap-2 border-none bg-transparent px-3 text-left text-[13px] text-error cursor-pointer hover:bg-fill-hover disabled:opacity-40"
+                    className="flex h-9 w-full cursor-pointer items-center gap-2 border-none bg-transparent px-3 text-left text-[13px] text-error hover:bg-fill-hover disabled:opacity-40"
                   >
                     <Trash2 size={14} />
                     {t('history.clearAll')}
@@ -451,91 +459,105 @@ export function History() {
               </>
             )}
           </div>
-        }
-      />
+        </header>
 
-      <section className="surface-muted mb-6 divide-y divide-border-thin px-5">
-        <div className="flex items-center justify-between gap-6 py-4">
-          <div>
-            <div className="flex items-center gap-2 text-[14px] font-medium text-text-primary">
-              <HardDrive size={15} />
-              {t('history.keepHistory')}
+        <div className="history-studio-stats" aria-label={t('history.title')}>
+          <div className="history-studio-stat">
+            <span className="history-studio-stat-value">{history.length}</span>
+            <span className="history-studio-stat-label">{t('history.statEntries')}</span>
+          </div>
+          <div className="history-studio-stat">
+            <span className="history-studio-stat-value">{todayCount}</span>
+            <span className="history-studio-stat-label">{t('history.statToday')}</span>
+          </div>
+          <div className="history-studio-stat">
+            <span className="history-studio-stat-value">{askCount}</span>
+            <span className="history-studio-stat-label">{t('history.statAsk')}</span>
+          </div>
+        </div>
+
+        <HistoryCloudPanel entries={pageEntries ?? history} />
+
+        <section className="history-studio-prefs mb-5">
+          <div className="flex items-center justify-between gap-6 px-4 py-3.5">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-[14px] font-medium text-text-primary">
+                <HardDrive size={15} />
+                {t('history.keepHistory')}
+              </div>
+              <p className="mt-1 text-[13px] text-text-tertiary">{t('history.keepHistoryDesc')}</p>
             </div>
-            <p className="mt-1 text-[14px] text-text-tertiary">{t('history.keepHistoryDesc')}</p>
+            <Select
+              aria-label={t('history.keepHistory')}
+              value={retentionValue}
+              onChange={handleRetentionChange}
+              className="w-[180px] shrink-0"
+              options={RETENTION_OPTIONS.map((option) => ({
+                value: option.value,
+                label: t(`history.retention.${option.value}`),
+              }))}
+            />
           </div>
-          <Select
-            aria-label={t('history.keepHistory')}
-            value={retentionValue}
-            onChange={handleRetentionChange}
-            className="w-[200px] shrink-0"
-            options={RETENTION_OPTIONS.map((option) => ({
-              value: option.value,
-              label: t(`history.retention.${option.value}`),
-            }))}
-          />
-        </div>
-        <div className="py-4">
-          <div className="flex items-center gap-2 text-[14px] font-medium text-text-primary">
-            <Lock size={15} />
-            {t('history.privacyTitle')}
+          <div className="border-t border-border-thin px-4 py-3.5">
+            <div className="flex items-center gap-2 text-[14px] font-medium text-text-primary">
+              <Lock size={15} />
+              {t('history.privacyTitle')}
+            </div>
+            <p className="mt-1 text-[13px] text-text-tertiary">{t('history.privacyDesc')}</p>
           </div>
-          <p className="mt-1 text-[14px] text-text-tertiary">{t('history.privacyDesc')}</p>
-        </div>
-      </section>
+        </section>
 
-      {confirmingClear && (
-        <div className="mb-4 rounded-[12px] border border-error/20 bg-error/10 px-4 py-3">
-          <p className="text-[13px] leading-relaxed text-text-secondary">
-            {t('history.clearConfirm')}
-          </p>
-          <div className="mt-2 flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setConfirmingClear(false)}
-              className="btn-outline cursor-pointer px-3 py-1 text-[12px]"
-            >
-              {t('common.cancel')}
-            </button>
-            <button
-              type="button"
-              onClick={handleClear}
-              className="cursor-pointer rounded-full border border-error/30 bg-error/15 px-3 py-1 text-[12px] font-medium text-error hover:bg-error/20"
-            >
-              {t('history.confirmClear')}
-            </button>
+        {confirmingClear && (
+          <div className="mb-4 rounded-[12px] border border-error/20 bg-error/10 px-4 py-3">
+            <p className="text-[13px] leading-relaxed text-text-secondary">
+              {t('history.clearConfirm')}
+            </p>
+            <div className="mt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmingClear(false)}
+                className="btn-outline cursor-pointer px-3 py-1 text-[12px]"
+              >
+                {t('common.cancel')}
+              </button>
+              <button
+                type="button"
+                onClick={handleClear}
+                className="cursor-pointer rounded-full border border-error/30 bg-error/15 px-3 py-1 text-[12px] font-medium text-error hover:bg-error/20"
+              >
+                {t('history.confirmClear')}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
-
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" className="inline-flex rounded-full bg-fill-tough p-1">
-          {tabs.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === item.id}
-              onClick={() => setTab(item.id)}
-              className={`cursor-pointer rounded-full border-none px-4 py-1.5 text-[14px] transition-colors ${
-                tab === item.id
-                  ? 'bg-bg-elevated text-text-primary shadow-sm'
-                  : 'bg-transparent text-text-secondary hover:text-text-primary'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        {searchOpen && (
-          <input
-            autoFocus
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t('history.searchPlaceholder')}
-            className="h-9 w-64 rounded-full border border-border bg-bg-elevated px-4 text-[13px] text-text-primary outline-none focus:border-accent"
-          />
         )}
-      </div>
+
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div role="tablist" className="history-studio-tabs inline-flex p-1">
+            {tabs.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === item.id}
+                onClick={() => setTab(item.id)}
+                className={`history-studio-tab cursor-pointer border-none px-4 py-1.5 text-[14px] transition-colors ${
+                  tab === item.id ? 'is-active' : ''
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          {searchOpen && (
+            <input
+              autoFocus
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t('history.searchPlaceholder')}
+              className="h-9 w-64 rounded-[10px] border border-border bg-bg-elevated px-4 text-[13px] text-text-primary outline-none focus:border-accent"
+            />
+          )}
+        </div>
 
       {historyLoading && <p role="status">{t('common.loading')}</p>}
       {historyLoadFailed && (
@@ -550,7 +572,7 @@ export function History() {
         </div>
       )}
       {filtered.length === 0 && !historyLoading && !historyLoadFailed ? (
-        <div className="py-16 text-center">
+        <div className="history-studio-empty py-16 text-center">
           <p className="text-[20px] font-semibold text-text-primary">
             {search ? t('history.noResults') : t('history.noHistory')}
           </p>
@@ -563,8 +585,8 @@ export function History() {
       ) : (
         Array.from(grouped.entries()).map(([label, entries]) => (
           <section key={label} className="mb-6">
-            <h3 className="mb-2 text-[13px] text-text-tertiary">{label}</h3>
-            <div className="overflow-hidden rounded-[16px] border border-border-thin">
+            <h3 className="history-studio-day mb-2">{label}</h3>
+            <div className="history-studio-list">
               {entries.map((entry, index) => {
                 const isAsk = entryMode(entry) === 'ask'
                 const state = historyItemState(entry)
@@ -577,7 +599,7 @@ export function History() {
                   <div
                     key={entry.id}
                     data-history-state={state}
-                    className={`group relative flex items-start gap-4 px-5 py-4 transition-colors hover:bg-fill-thin ${
+                    className={`history-studio-row group relative flex items-start gap-4 px-5 py-4 transition-colors hover:bg-fill-thin ${
                       index > 0 ? 'border-t border-border-thin' : ''
                     }`}
                   >
@@ -903,6 +925,7 @@ export function History() {
           onRetry={() => retryHistoryTranscription(retryEntry.id)}
         />
       )}
+      </div>
     </PageContainer>
   )
 }
