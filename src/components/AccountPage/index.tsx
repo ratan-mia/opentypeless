@@ -16,7 +16,7 @@ export function AccountPage({ embedded = false }: { embedded?: boolean } = {}) {
   ) : passwordRecovery ? (
     <PasswordRecoveryPanel />
   ) : (
-    <AccountDetails key={user.id} />
+    <AccountDetails key={user.id} embedded={embedded} />
   )
 
   return embedded ? (
@@ -26,7 +26,7 @@ export function AccountPage({ embedded = false }: { embedded?: boolean } = {}) {
   )
 }
 
-function AccountDetails() {
+function AccountDetails({ embedded }: { embedded: boolean }) {
   const { t } = useTranslation()
   const { user, credentialCapability, signOut, changePassword } = useAuthStore()
   const [passwordOpen, setPasswordOpen] = useState(false)
@@ -39,56 +39,93 @@ function AccountDetails() {
   const capability = credentialCapability === 'present' ? 'present' : 'none'
 
   return (
-    <div className="space-y-6 text-[14px]" data-testid="account-details">
-      <h1 className="text-[24px] font-medium leading-8 text-text-primary">{t('account.title')}</h1>
+    <div className="space-y-8 text-[14px]" data-testid="account-details">
+      <h1
+        className={
+          embedded
+            ? 'sr-only'
+            : 'text-[24px] font-medium leading-8 text-text-primary'
+        }
+      >
+        {t('account.title')}
+      </h1>
 
-      <section className="flex items-center gap-4 rounded-[12px] border border-border p-4">
-        <div
-          aria-hidden="true"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-[18px] font-semibold text-white"
-        >
-          {initial}
-        </div>
-        <div className="min-w-0 flex-1">
-          <h2 className="m-0 break-words text-[16px] font-semibold text-text-primary">
-            {user.name || user.email}
-          </h2>
-          {user.name && (
-            <p className="m-0 break-all text-[13px] text-text-secondary">{user.email}</p>
-          )}
-          <p className="m-0 mt-1 flex items-center gap-1 text-[12px] text-text-tertiary">
-            {user.emailVerified ? (
-              <>
-                <BadgeCheck size={13} className="text-accent" aria-hidden="true" />
-                {t('account.emailVerified')}
-              </>
-            ) : (
-              <>
-                <MailWarning size={13} aria-hidden="true" />
-                {t('account.emailNotVerified')}
-              </>
+      <section className="account-identity relative overflow-hidden rounded-[18px] px-5 py-5">
+        <div className="account-identity-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative flex items-center gap-4">
+          <div
+            aria-hidden="true"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] bg-accent text-[20px] font-semibold text-white"
+          >
+            {initial}
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className="m-0 break-words text-[18px] font-semibold tracking-[-0.02em] text-text-primary">
+              {user.name || user.email}
+            </h2>
+            {user.name && (
+              <p className="m-0 mt-0.5 break-all text-[13px] text-text-secondary">{user.email}</p>
             )}
-          </p>
+            <p className="m-0 mt-2 flex items-center gap-1 text-[12px] text-text-tertiary">
+              {user.emailVerified ? (
+                <>
+                  <BadgeCheck size={13} className="text-accent" aria-hidden="true" />
+                  {t('account.emailVerified')}
+                </>
+              ) : (
+                <>
+                  <MailWarning size={13} aria-hidden="true" />
+                  {t('account.emailNotVerified')}
+                </>
+              )}
+            </p>
+          </div>
         </div>
       </section>
 
       <ProfileSection />
 
-      <section className="space-y-3 rounded-[12px] border border-border p-4">
-        <h3 className="m-0 flex items-center gap-2 text-[13px] font-semibold text-text-primary">
-          <ShieldCheck size={14} aria-hidden="true" />
-          {t('account.security')}
-        </h3>
-        <button
-          ref={passwordButtonRef}
-          type="button"
-          onClick={() => setPasswordOpen(true)}
-          className="btn-outline inline-flex min-h-9 items-center gap-2 px-3 text-[13px]"
-        >
-          <KeyRound size={14} aria-hidden="true" />
-          {capability === 'present' ? t('account.changePassword') : t('account.setPassword')}
-        </button>
-        <p className="m-0 text-[12px] text-text-tertiary">{t('account.localFirstNote')}</p>
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <span className="grid size-8 place-items-center rounded-[10px] bg-fill-thin text-text-secondary">
+            <ShieldCheck size={15} aria-hidden="true" />
+          </span>
+          <h3 className="m-0 text-[15px] font-semibold text-text-primary">{t('account.security')}</h3>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            ref={passwordButtonRef}
+            type="button"
+            onClick={() => setPasswordOpen(true)}
+            className="btn-outline inline-flex min-h-9 items-center gap-2 px-3 text-[13px]"
+          >
+            <KeyRound size={14} aria-hidden="true" />
+            {capability === 'present' ? t('account.changePassword') : t('account.setPassword')}
+          </button>
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={async () => {
+              setSigningOut(true)
+              try {
+                await signOut()
+              } catch {
+                toast.error(t('account.networkError'))
+              } finally {
+                setSigningOut(false)
+              }
+            }}
+            className="btn-outline inline-flex min-h-9 items-center gap-2 px-3 text-[13px] disabled:opacity-50"
+          >
+            {signingOut ? (
+              <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+            ) : (
+              <LogOut size={14} aria-hidden="true" />
+            )}
+            {t('account.signOut')}
+          </button>
+        </div>
+        <p className="m-0 text-[12px] leading-5 text-text-tertiary">{t('account.localFirstNote')}</p>
       </section>
 
       {passwordOpen && (
@@ -109,29 +146,6 @@ function AccountDetails() {
           }}
         />
       )}
-
-      <button
-        type="button"
-        disabled={signingOut}
-        onClick={async () => {
-          setSigningOut(true)
-          try {
-            await signOut()
-          } catch {
-            toast.error(t('account.networkError'))
-          } finally {
-            setSigningOut(false)
-          }
-        }}
-        className="btn-outline inline-flex min-h-9 items-center gap-2 px-3 text-[13px] disabled:opacity-50"
-      >
-        {signingOut ? (
-          <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-        ) : (
-          <LogOut size={14} aria-hidden="true" />
-        )}
-        {t('account.signOut')}
-      </button>
     </div>
   )
 }

@@ -1244,6 +1244,9 @@
     "notConfigured": "Sign-in isn't set up in this build of Next Borno.",
     "rateLimited": "Too many attempts. Wait a moment and try again.",
     "emailVerified": "Email verified",
+    "supabaseAuth": "Cloud account",
+    "supabaseAuthHint": "Sign in to sync your Next Borno profile across devices.",
+    "supabaseNotConfigured": "Account sign-in is unavailable in this build.",
     "emailNotVerified": "Email not verified",
     "localFirstNote": "Your history, dictionary and API keys stay on this computer.",
     "emailRateLimited": "Too many sign-up emails were sent in the last hour. Wait a while and try again.",
@@ -1270,6 +1273,19 @@
         "banglish": "Banglish"
       }
     }
+  },
+  "personalizationCloud": {
+    "title": "Cloud writing profile",
+    "signedOut": "Sign in to sync language, tone, and summary across devices.",
+    "signedIn": "Synced for {{name}}.",
+    "tone": "Writing tone",
+    "tones": {
+      "natural": "Natural",
+      "professional": "Professional",
+      "concise": "Concise"
+    },
+    "summaryPlaceholder": "How you usually write — for example Banglish-friendly, short emails, no filler.",
+    "save": "Save profile"
   },
   "error": {
     "somethingWentWrong": "Something went wrong",
@@ -1405,6 +1421,13 @@
       "personalization": "Personalization",
       "about": "About",
       "help": "Help"
+    },
+    "blurbs": {
+      "account": "Sign in to sync your Next Borno profile across devices.",
+      "settings": "Shortcuts, language, microphone, and everyday desktop behavior.",
+      "personalization": "Scenes and writing modes that match the apps you use.",
+      "about": "Version, updates, and project links.",
+      "help": "Guides, docs, and ways to report a problem."
     },
     "help": {
       "exploreTitle": "Explore key features",

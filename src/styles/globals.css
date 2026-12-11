@@ -349,6 +349,23 @@ textarea.field-control {
   border-radius: 10px;
 }
 
+.shell-sidebar-panel {
+  background:
+    radial-gradient(120% 70% at 0% 0%, var(--color-accent-glow), transparent 50%),
+    color-mix(in srgb, var(--color-fill-thin) 88%, var(--color-bg-primary));
+  border: 1px solid var(--color-border-thin);
+}
+.shell-sidebar-glow {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 42%);
+}
+.dark .shell-sidebar-glow {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 42%);
+}
+.shell-sidebar-dock {
+  background: color-mix(in srgb, var(--color-bg-primary) 72%, transparent);
+  border: 1px solid var(--color-border-thin);
+}
+
 .keycap {
   display: inline-flex;
   align-items: center;
@@ -765,6 +782,32 @@ textarea.field-control {
   border: 1px solid var(--color-border);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
 }
+.settings-shell {
+  background:
+    radial-gradient(120% 80% at 0% 0%, var(--color-accent-glow), transparent 42%),
+    var(--color-bg-elevated);
+}
+.settings-shell-glow {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+.dark .settings-shell-glow {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 70%);
+}
+.settings-shell-nav {
+  background: color-mix(in srgb, var(--color-fill-thin) 70%, transparent);
+}
+.account-identity {
+  border: 1px solid var(--color-border-thin);
+  background: color-mix(in srgb, var(--color-bg-primary) 88%, transparent);
+}
+.account-identity-glow {
+  background:
+    radial-gradient(90% 120% at 0% 0%, var(--color-accent-glow), transparent 55%),
+    linear-gradient(135deg, rgba(42, 187, 167, 0.08), transparent 70%);
+}
+.account-profile-panel {
+  padding-top: 4px;
+}
 .ask-result-glass {
   background: rgba(248, 252, 251, 0.94);
   backdrop-filter: blur(24px);
@@ -794,6 +837,41 @@ textarea.field-control {
 }
 .personalization-config {
   container-type: inline-size;
+}
+.personalization-studio .personalization-cloud {
+  border: 1px solid var(--color-border-thin);
+  background:
+    radial-gradient(100% 120% at 0% 0%, var(--color-accent-glow), transparent 55%),
+    color-mix(in srgb, var(--color-bg-primary) 92%, transparent);
+}
+.personalization-studio .personalization-prefs {
+  border-radius: 18px;
+  overflow: hidden;
+}
+.personalization-scene-grid {
+  display: grid;
+  gap: 10px;
+}
+.personalization-scene-tile {
+  overflow: hidden;
+  border: 1px solid var(--color-border-thin);
+  border-radius: 16px;
+  background: var(--color-bg-primary);
+}
+.personalization-scene-tile.is-open {
+  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+.personalization-scene-tile.is-muted {
+  opacity: 0.72;
+}
+@container (min-width: 720px) {
+  .personalization-scene-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .personalization-scene-tile.is-open {
+    grid-column: 1 / -1;
+  }
 }
 .personalization-config .settings-row {
   grid-template-columns: minmax(0, 1fr) 280px;

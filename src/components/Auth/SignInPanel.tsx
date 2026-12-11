@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ClipboardCheck, Loader2, Mail, ShieldCheck } from 'lucide-react'
 import { readText } from '@tauri-apps/plugin-clipboard-manager'
+import { isSupabaseConfigured } from '../../lib/supabase'
 import { useAuthStore } from '../../stores/authStore'
 import { handleDeepLinkUrl } from '../../lib/deep-link'
 import { AppLogo } from '../shared/AppLogo'
@@ -212,6 +213,9 @@ export function SignInPanel({ variant = 'page' }: { variant?: 'page' | 'onboardi
         </div>
         <h1 className="text-[30px] font-medium leading-[34px] text-text-primary">{heading}</h1>
         <p className="mt-2 text-[16px] leading-5 text-text-secondary">{subheading}</p>
+        {!isSupabaseConfigured() && (
+          <p className="mt-2 text-[12px] leading-5 text-error">{t('account.supabaseNotConfigured')}</p>
+        )}
       </div>
 
       <form onSubmit={submit} className="space-y-3">

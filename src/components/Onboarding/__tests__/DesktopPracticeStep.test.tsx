@@ -68,10 +68,10 @@ it('switches the exercise to match the selected practice mode', () => {
   render(<DesktopPracticeStep onCompleted={() => {}} onSurfaceChange={() => {}} />)
   expect(screen.queryByText('English')).not.toBeInTheDocument()
   expect(screen.getByText('onboarding.desktopPractice.sentence')).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: 'home.modes.ask.title' }))
+  fireEvent.click(screen.getByRole('tab', { name: 'home.modes.ask.title' }))
   expect(screen.getByText('onboarding.desktopPractice.askSentence')).toBeInTheDocument()
   expect(screen.queryByText('onboarding.desktopPractice.sentence')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'home.modes.translate.title' }))
+  fireEvent.click(screen.getByRole('tab', { name: 'home.modes.translate.title' }))
   expect(screen.getByText('onboarding.desktopPractice.translateSentence')).toBeInTheDocument()
   expect(screen.getByText('English')).toBeInTheDocument()
   act(() =>

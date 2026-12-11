@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import {
-  fetchProfile,
+  ensureProfile,
   updateProfile,
   type Profile,
   type ProfilePatch,
@@ -26,10 +26,10 @@ export const useProfileStore = create<ProfileState>()((set, get) => ({
   load: async (userId) => {
     set({ loading: true, error: null })
     try {
-      const profile = await fetchProfile(userId)
+      const profile = await ensureProfile(userId)
       // Ignore a late answer for someone who has since signed out or switched accounts.
       if (useAuthStore.getState().user?.id !== userId) return
-      set({ profile, loading: false })
+      set({ profile, loading: false, error: null })
     } catch (error) {
       set({ loading: false, error: error instanceof Error ? error.message : String(error) })
     }

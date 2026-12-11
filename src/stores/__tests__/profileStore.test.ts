@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const api = vi.hoisted(() => ({ fetchProfile: vi.fn(), updateProfile: vi.fn() }))
+const api = vi.hoisted(() => ({ ensureProfile: vi.fn(), updateProfile: vi.fn() }))
 vi.mock('../../lib/nextBornoProfile', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/nextBornoProfile')>()),
   ...api,
@@ -20,11 +20,11 @@ beforeEach(() => {
 
 describe('profile store', () => {
   it('loads on sign-in and clears on sign-out', async () => {
-    api.fetchProfile.mockResolvedValue(profile)
+    api.ensureProfile.mockResolvedValue(profile)
     const stop = startProfileSync()
     useAuthStore.setState({ user })
     await vi.waitFor(() => expect(useProfileStore.getState().profile).toBe(profile))
-    expect(api.fetchProfile).toHaveBeenCalledWith('u1')
+    expect(api.ensureProfile).toHaveBeenCalledWith('u1')
     useAuthStore.setState({ user: null })
     expect(useProfileStore.getState().profile).toBeNull()
     stop()
@@ -32,7 +32,7 @@ describe('profile store', () => {
 
   it('drops a late answer after sign-out', async () => {
     let resolve: (value: unknown) => void = () => {}
-    api.fetchProfile.mockReturnValue(new Promise((r) => (resolve = r)))
+    api.ensureProfile.mockReturnValue(new Promise((r) => (resolve = r)))
     useAuthStore.setState({ user })
     const pending = useProfileStore.getState().load('u1')
     useAuthStore.setState({ user: null })

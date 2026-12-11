@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   cleanProfilePatch,
+  ensureProfile,
   fetchProfile,
   isValidProfileUrl,
   updateProfile,
@@ -10,7 +11,7 @@ import type { NextBornoClient } from '../supabase'
 function fakeClient(result: { data: unknown; error: { message: string } | null }) {
   const calls: Array<[string, unknown[]]> = []
   const chain: Record<string, unknown> = {}
-  for (const name of ['select', 'eq', 'update']) {
+  for (const name of ['select', 'eq', 'update', 'upsert']) {
     chain[name] = (...args: unknown[]) => {
       calls.push([name, args])
       return chain
@@ -19,14 +20,18 @@ function fakeClient(result: { data: unknown; error: { message: string } | null }
   chain.maybeSingle = async () => result
   chain.single = async () => result
   const updateUser = vi.fn().mockResolvedValue({ data: {}, error: null })
+  const getUser = vi.fn().mockResolvedValue({
+    data: { user: { id: 'u1', user_metadata: { full_name: 'Rahim Uddin' } } },
+    error: null,
+  })
   const client = {
     from: (table: string) => {
       calls.push(['from', [table]])
       return chain
     },
-    auth: { updateUser },
+    auth: { updateUser, getUser },
   } as unknown as NextBornoClient
-  return { client, calls, updateUser }
+  return { client, calls, updateUser, getUser }
 }
 
 const row = { id: 'u1', full_name: 'Rahim Uddin', preferred_name: null }
@@ -74,5 +79,40 @@ describe('profile data', () => {
     expect(isValidProfileUrl('https://linkedin.com/in/rahim')).toBe(true)
     expect(isValidProfileUrl('javascript:alert(1)')).toBe(false)
     expect(isValidProfileUrl('linkedin.com/in/rahim')).toBe(false)
+  })
+
+  it('creates a missing profile row for the signed-in person', async () => {
+    let reads = 0
+    const calls: Array<[string, unknown[]]> = []
+    const chain: Record<string, unknown> = {}
+    for (const name of ['select', 'eq', 'upsert']) {
+      chain[name] = (...args: unknown[]) => {
+        calls.push([name, args])
+        return chain
+      }
+    }
+    chain.maybeSingle = async () => {
+      reads += 1
+      return { data: null, error: null }
+    }
+    chain.single = async () => ({ data: row, error: null })
+    const client = {
+      from: (table: string) => {
+        calls.push(['from', [table]])
+        return chain
+      },
+      auth: {
+        getUser: vi.fn().mockResolvedValue({
+          data: { user: { id: 'u1', user_metadata: { full_name: 'Rahim Uddin' } } },
+          error: null,
+        }),
+      },
+    } as unknown as NextBornoClient
+    await expect(ensureProfile('u1', client)).resolves.toEqual(row)
+    expect(reads).toBe(1)
+    expect(calls).toContainEqual([
+      'upsert',
+      [{ id: 'u1', full_name: 'Rahim Uddin' }, { onConflict: 'id' }],
+    ])
   })
 })

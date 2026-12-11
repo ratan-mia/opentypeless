@@ -12,6 +12,7 @@ export const EDITABLE_PROFILE_FIELDS = [
   'company',
   'location',
   'preferred_language',
+  'preferred_tone',
   'linkedin_url',
   'portfolio_url',
   'professional_summary',
@@ -21,6 +22,7 @@ export type EditableProfileField = (typeof EDITABLE_PROFILE_FIELDS)[number]
 export type ProfilePatch = Partial<Pick<TablesUpdate<'profiles'>, EditableProfileField>>
 
 export const PROFILE_LANGUAGES = ['en', 'bn', 'banglish'] as const
+export const PROFILE_TONES = ['natural', 'professional', 'concise'] as const
 
 function requireClient(client?: NextBornoClient | null): NextBornoClient {
   const resolved = client ?? getSupabase()
@@ -42,13 +44,48 @@ export async function fetchProfile(
   return data
 }
 
+/**
+ * Returns the profile row, creating it when signup happened before the DB trigger
+ * (or the row was otherwise missing).
+ */
+export async function ensureProfile(
+  userId: string,
+  client?: NextBornoClient | null,
+): Promise<Profile> {
+  const existing = await fetchProfile(userId, client)
+  if (existing) return existing
+
+  const resolved = requireClient(client)
+  const { data: authData, error: authError } = await resolved.auth.getUser()
+  if (authError) throw new Error(authError.message)
+  if (!authData.user || authData.user.id !== userId) {
+    throw new Error('Not signed in')
+  }
+
+  const metadata = (authData.user.user_metadata ?? {}) as Record<string, unknown>
+  const fullName =
+    typeof metadata.full_name === 'string'
+      ? metadata.full_name
+      : typeof metadata.name === 'string'
+        ? metadata.name
+        : null
+
+  const { data, error } = await resolved
+    .from('profiles')
+    .upsert({ id: userId, full_name: fullName }, { onConflict: 'id' })
+    .select('*')
+    .single()
+  if (error) throw new Error(error.message)
+  return data
+}
+
 /** Keeps only editable fields, trims text and turns empty text into null. */
 export function cleanProfilePatch(patch: ProfilePatch): ProfilePatch {
   const cleaned: Record<string, string | null> = {}
   for (const field of EDITABLE_PROFILE_FIELDS) {
     if (!(field in patch)) continue
     const value = patch[field]
-    if (field === 'preferred_language') {
+    if (field === 'preferred_language' || field === 'preferred_tone') {
       if (typeof value === 'string' && value) cleaned[field] = value
       continue
     }
@@ -76,6 +113,7 @@ export async function updateProfile(
 ): Promise<Profile> {
   const cleaned = cleanProfilePatch(patch)
   const resolved = requireClient(client)
+  await ensureProfile(userId, resolved)
   const { data, error } = await resolved
     .from('profiles')
     .update(cleaned)

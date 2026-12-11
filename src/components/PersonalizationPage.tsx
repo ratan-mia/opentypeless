@@ -4,6 +4,7 @@ import { ChevronDown, RotateCcw } from 'lucide-react'
 import { AppLogo } from './AppLogo'
 import { PageContainer, PageHeader } from './shared/Page'
 import { PersonalizationSettings } from './PersonalizationSettings'
+import { PersonalizationCloudPanel } from './PersonalizationCloudPanel'
 import { Toggle } from './Settings/shared/Toggle'
 import type { ContextFamily } from '../stores/appStore'
 import { useAppStore } from '../stores/appStore'
@@ -125,8 +126,11 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
 
   return (
     <PageContainer>
-      <div className="personalization-config">
+      <div className="personalization-config personalization-studio">
         <PageHeader title={t('nav.personalization')} />
+
+        <PersonalizationCloudPanel browserPreview={browserPreview} />
+
         <PersonalizationSettings
           key={browserPreview ? previewGeneration : 'saved'}
           browserPreview={browserPreview}
@@ -138,7 +142,7 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
             type="button"
             aria-expanded={scenesOpen}
             onClick={() => setScenesOpen(!scenesOpen)}
-            className="mb-3 flex min-h-11 w-full cursor-pointer items-center justify-between text-left text-[14px] text-text-secondary hover:text-text-primary"
+            className="mb-4 flex min-h-11 w-full cursor-pointer items-center justify-between text-left text-[14px] font-medium text-text-secondary hover:text-text-primary"
           >
             {i18n.language.startsWith('zh') ? '查看与编辑场景' : 'View and edit app scenes'}
             <ChevronDown size={15} className={scenesOpen ? 'rotate-180' : ''} />
@@ -146,7 +150,7 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
           {scenesOpen && (
             <ul
               aria-label={t('personalization.sceneList')}
-              className="m-0 list-none overflow-hidden rounded-[16px] border border-border-thin divide-y divide-border-thin p-0"
+              className="personalization-scene-grid m-0 list-none p-0"
             >
               {scenes.map((scene, index) => {
                 const sceneTitle = i18n.language.startsWith('zh')
@@ -155,9 +159,17 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
                 const open = expanded === scene.title
                 const sceneId = `system_${scene.family}`
                 const defaultPrompt = SYSTEM_SCENE_PROMPTS[sceneId]
+                const sceneOn = browserPreview
+                  ? enabled.includes(scene.title)
+                  : !config.personalization.disabled_families.includes(scene.family)
                 return (
-                  <li key={scene.title}>
-                    <div className="flex items-center gap-3 pr-5">
+                  <li
+                    key={scene.title}
+                    className={`personalization-scene-tile ${open ? 'is-open' : ''} ${
+                      sceneOn ? '' : 'is-muted'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 pr-4">
                       <button
                         type="button"
                         aria-label={sceneTitle}
@@ -167,7 +179,7 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
                           setExpanded(open ? null : scene.title)
                           setEditing(null)
                         }}
-                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-fill-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-fill-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                       >
                         <span className="flex shrink-0 gap-1">
                           {scene.apps.map((app) => (
@@ -175,7 +187,7 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
                               key={app.key}
                               role="img"
                               aria-label={app.name}
-                              className="grid h-7 w-7 place-items-center rounded-[6px] bg-bg-tertiary/70"
+                              className="grid h-7 w-7 place-items-center rounded-[8px] bg-bg-tertiary/70"
                             >
                               <AppLogo iconKey={app.key} family={scene.family} />
                             </span>
@@ -208,11 +220,7 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
                           : t('personalization.edit')}
                       </button>
                       <Toggle
-                        checked={
-                          browserPreview
-                            ? enabled.includes(scene.title)
-                            : !config.personalization.disabled_families.includes(scene.family)
-                        }
+                        checked={sceneOn}
                         disabled={!sceneAutomatic}
                         ariaLabel={t('personalization.sceneEnabled', { scene: sceneTitle })}
                         onChange={(checked) =>
@@ -238,7 +246,7 @@ export function PersonalizationPage({ browserPreview = false }: { browserPreview
                     {open && (
                       <div
                         id={`scene-detail-${index}`}
-                        className="border-t border-border-thin bg-fill-thin px-5 py-4"
+                        className="border-t border-border-thin bg-fill-thin/70 px-4 py-4"
                       >
                         <SceneReferencePreview family={scene.family} />
                         {editing === scene.title && (

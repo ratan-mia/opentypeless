@@ -60,7 +60,7 @@ export function PersonalizationSettings({
       {!browserPreview && <PersonalizationAutoSave />}
       <section
         aria-label={chinese ? '文字表达' : 'Writing preferences'}
-        className="surface-muted mb-6 divide-y divide-border-thin px-5"
+        className="personalization-prefs surface-muted mb-6 divide-y divide-border-thin px-5"
       >
         <SettingsRow
           title={chinese ? '润色' : 'Cleanup'}

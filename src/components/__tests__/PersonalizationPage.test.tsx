@@ -8,19 +8,20 @@ beforeEach(async () => {
   await i18n.changeLanguage('zh')
 })
 
-it('uses the shared muted settings surface and one divided scene list', () => {
+it('uses the shared muted settings surface and a scene tile grid', () => {
   render(<PersonalizationPage browserPreview />)
   expect(screen.getByRole('region', { name: '文字表达' })).toHaveClass('surface-muted')
   const sceneList = screen.getByRole('list', { name: '应用场景' })
-  expect(sceneList).toHaveClass('divide-y', 'divide-border-thin')
+  expect(sceneList).toHaveClass('personalization-scene-grid')
   expect(sceneList.querySelectorAll(':scope > li')).toHaveLength(9)
   expect(screen.getByRole('button', { name: '工作沟通' })).toHaveClass('cursor-pointer')
   expect(screen.getByRole('button', { name: '工作沟通' })).toHaveClass('hover:bg-fill-hover')
 })
 
-it('keeps only the page heading without extra group subtitles or introductory copy', () => {
+it('keeps the page heading and connects a cloud profile panel', () => {
   render(<PersonalizationPage browserPreview />)
-  expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['个性化'])
+  expect(screen.getByRole('heading', { name: '个性化' })).toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Cloud writing profile' })).toBeInTheDocument()
   expect(
     screen.queryByText('设置默认表达习惯，并按使用场景调整。只整理表达，不补充你没说过的内容。'),
   ).not.toBeInTheDocument()

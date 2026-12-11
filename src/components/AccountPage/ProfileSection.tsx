@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Loader2, UserRound } from 'lucide-react'
+import { useAuthStore } from '../../stores/authStore'
 import { useProfileStore } from '../../stores/profileStore'
 import {
   EDITABLE_PROFILE_FIELDS,
@@ -17,6 +18,7 @@ function draftFrom(profile: Profile | null): Draft {
   const draft = {} as Draft
   for (const field of EDITABLE_PROFILE_FIELDS) draft[field] = profile?.[field] ?? ''
   if (!draft.preferred_language) draft.preferred_language = 'en'
+  if (!draft.preferred_tone) draft.preferred_tone = 'natural'
   return draft
 }
 
@@ -34,6 +36,8 @@ export function ProfileSection() {
   const { t } = useTranslation()
   const { profile, loading, saving, error } = useProfileStore()
   const save = useProfileStore((s) => s.save)
+  const load = useProfileStore((s) => s.load)
+  const userId = useAuthStore((s) => s.user?.id)
   const [draft, setDraft] = useState<Draft>(() => draftFrom(profile))
   const [loadedFrom, setLoadedFrom] = useState<Profile | null>(profile)
   const [formError, setFormError] = useState<string | null>(null)
@@ -68,7 +72,7 @@ export function ProfileSection() {
 
   return (
     <section
-      className="space-y-3 rounded-[12px] border border-border p-4"
+      className="account-profile-panel space-y-3"
       aria-labelledby="profile-title"
       data-testid="profile-section"
     >
@@ -89,9 +93,18 @@ export function ProfileSection() {
           {t('common.loading')}
         </p>
       ) : !profile && error ? (
-        <p role="alert" className="text-[13px] text-error">
-          {t('account.profile.loadFailed')}
-        </p>
+        <div className="space-y-2" role="alert">
+          <p className="m-0 text-[13px] text-error">{t('account.profile.loadFailed')}</p>
+          {userId && (
+            <button
+              type="button"
+              className="btn-outline inline-flex min-h-8 items-center px-3 text-[12px]"
+              onClick={() => void load(userId)}
+            >
+              {t('common.retry')}
+            </button>
+          )}
+        </div>
       ) : (
         <form onSubmit={submit} className="space-y-3" noValidate>
           <div className="grid grid-cols-2 gap-3">
