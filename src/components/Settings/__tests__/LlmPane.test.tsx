@@ -122,6 +122,10 @@ const mockAppStore = {
     llm_base_url: 'https://api.openai.com/v1',
     llm_model: 'gpt-4o-mini',
     llm_improve_model: 'deepseek/deepseek-v4.1-flash',
+    improve: {
+      styles: ['polished', 'clearer', 'concise'],
+      translate_targets: ['bn'],
+    },
     polish_enabled: true,
     context_adaptation_enabled: true,
     polish_style: 'clean',
@@ -331,6 +335,10 @@ describe('LlmPane', () => {
       llm_base_url: 'https://api.openai.com/v1',
       llm_model: 'gpt-4o-mini',
       llm_improve_model: 'deepseek/deepseek-v4.1-flash',
+      improve: {
+        styles: ['polished', 'clearer', 'concise'],
+        translate_targets: ['bn'],
+      },
       polish_enabled: true,
       context_adaptation_enabled: true,
       polish_style: 'clean',

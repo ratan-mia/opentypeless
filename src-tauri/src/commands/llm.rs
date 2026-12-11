@@ -1154,7 +1154,7 @@ pub(crate) fn parse_improve_suggestions(raw: &str) -> Vec<ImproveSuggestion> {
                 }
             };
             suggestions.push(ImproveSuggestion { label, text });
-            if suggestions.len() == crate::llm::prompt::IMPROVE_SUGGESTION_COUNT {
+            if suggestions.len() == crate::llm::prompt::IMPROVE_SUGGESTION_MAX {
                 break;
             }
         }
@@ -1239,13 +1239,14 @@ pub async fn improve_text_inner(
         );
     }
 
+    let improve_options = crate::llm::prompt::improve_option_specs(&config.improve);
     let llm_config = crate::llm::LlmConfig {
         provider: config.llm_provider.clone(),
         api_key,
         model: model.clone(),
         base_url: config.llm_base_url.clone(),
         max_tokens: 4096,
-        // Slightly higher temperature so the three Improve options diverge.
+        // Slightly higher temperature so Improve options diverge.
         temperature: 0.55,
     };
 
@@ -1262,14 +1263,14 @@ pub async fn improve_text_inner(
     let request = crate::llm::PolishRequest {
         preferred_language: config.ui_language.clone(),
         language_variants: config.language_variants.clone(),
-        raw_text: crate::llm::prompt::IMPROVE_TEXT_INSTRUCTION.to_string(),
+        raw_text: crate::llm::prompt::build_improve_text_instruction(&improve_options),
         context,
         dictionary: Vec::new(),
         correction_rules: Vec::new(),
         polish_style: "clean".to_string(),
         personal_style_prompt: String::new(),
         mapped_scene_prompt: String::new(),
-        active_scene_prompt: crate::llm::prompt::improve_text_system_addon().to_string(),
+        active_scene_prompt: crate::llm::prompt::build_improve_text_system_addon(&improve_options),
         polish_custom_prompt: String::new(),
         translate_enabled: false,
         target_lang: config.target_lang.clone(),

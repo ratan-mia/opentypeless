@@ -210,6 +210,13 @@ export interface TranslationConfig {
   active_target: string
 }
 
+export type ImproveStyleId = 'polished' | 'clearer' | 'concise'
+
+export interface ImproveConfig {
+  styles: ImproveStyleId[]
+  translate_targets: string[]
+}
+
 export interface AppConfig {
   stt_provider: SttProvider
   stt_api_key: string
@@ -227,6 +234,8 @@ export interface AppConfig {
   llm_model: string
   /** OpenRouter (and similar) model used for Improve this text / Grammarly-style rewrite. */
   llm_improve_model: string
+  /** Which Improve suggestion styles / translation targets to request. */
+  improve: ImproveConfig
   llm_base_url: string
   polish_enabled: boolean
   context_adaptation_enabled: boolean
@@ -875,6 +884,10 @@ const defaultConfig: AppConfig = {
   llm_api_key: '',
   llm_model: 'anthropic/claude-haiku-5.5',
   llm_improve_model: 'deepseek/deepseek-v4.1-flash',
+  improve: {
+    styles: ['polished', 'clearer', 'concise'],
+    translate_targets: ['bn'],
+  },
   llm_base_url: 'https://openrouter.ai/api/v1',
   polish_enabled: true,
   context_adaptation_enabled: true,

@@ -211,8 +211,11 @@ export function isAppConfigSnapshot(value: unknown): value is AppConfig {
     if (allowed && !allowed.includes(incoming as string)) return false
   }
   const translation = value.translation
+  const improve = value.improve
   const flags = value.voice_routing_flags
   const variants = value.language_variants
+  const improveStyles = new Set(['polished', 'clearer', 'concise'])
+  const improveTranslate = new Set(['bn'])
   return (
     consistentHotkeys(value) &&
     consistentSceneAssignments(value) &&
@@ -230,6 +233,17 @@ export function isAppConfigSnapshot(value: unknown): value is AppConfig {
     ) &&
     translation.targets.includes(translation.active_target) &&
     value.target_lang === translation.active_target &&
+    record(improve) &&
+    Object.keys(improve).length === 2 &&
+    Array.isArray(improve.styles) &&
+    Array.isArray(improve.translate_targets) &&
+    new Set(improve.styles).size === improve.styles.length &&
+    new Set(improve.translate_targets).size === improve.translate_targets.length &&
+    improve.styles.every((style) => typeof style === 'string' && improveStyles.has(style)) &&
+    improve.translate_targets.every(
+      (target) => typeof target === 'string' && improveTranslate.has(target),
+    ) &&
+    (improve.styles.length > 0 || improve.translate_targets.length > 0) &&
     record(flags) &&
     Object.keys(flags).length === 4 &&
     ['draft_insert', 'rewrite_selection', 'translate_selection', 'search'].every(

@@ -19,6 +19,7 @@ export const APP_CONFIG_FIELD_POLICY = {
   llm_api_key: 'credentials',
   llm_model: 'editable',
   llm_improve_model: 'editable',
+  improve: 'editable',
   llm_base_url: 'editable',
   polish_enabled: 'editable',
   context_adaptation_enabled: 'editable',

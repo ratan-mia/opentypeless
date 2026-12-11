@@ -226,6 +226,7 @@ export const LANGUAGES: { value: string; label?: string; labelKey?: string }[] =
 
 export const TARGET_LANGUAGES: { value: string; label: string; labelKey?: string }[] = [
   { value: 'en', label: 'English' },
+  { value: 'bn', label: 'বাংলা' },
   { value: 'zh', label: '中文' },
   { value: 'ja', label: '日本語' },
   { value: 'ko', label: '한국어' },
@@ -246,3 +247,15 @@ export const TARGET_LANGUAGES: { value: string; label: string; labelKey?: string
   { value: 'id', label: 'Bahasa Indonesia' },
   { value: 'ms', label: 'Bahasa Melayu' },
 ]
+
+/** Improve → Translate suggestion languages (expand later). */
+export const IMPROVE_TRANSLATE_LANGUAGES: { value: string; label: string }[] = [
+  { value: 'bn', label: 'বাংলা' },
+]
+
+export const IMPROVE_STYLE_OPTIONS: { value: 'polished' | 'clearer' | 'concise'; labelKey: string }[] =
+  [
+    { value: 'polished', labelKey: 'modelsPage.improveStylePolished' },
+    { value: 'clearer', labelKey: 'modelsPage.improveStyleClearer' },
+    { value: 'concise', labelKey: 'modelsPage.improveStyleConcise' },
+  ]

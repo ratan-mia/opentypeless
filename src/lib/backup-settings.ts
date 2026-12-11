@@ -17,9 +17,12 @@ import type {
   HotkeyConfig,
   ShortcutBinding,
   SystemSceneOverride,
+  ImproveConfig,
+  ImproveStyleId,
   TranslationConfig,
   VoiceRoutingFlags,
 } from '../stores/appStore'
+import { IMPROVE_STYLE_OPTIONS, IMPROVE_TRANSLATE_LANGUAGES } from './constants'
 
 type SafeScalarKey =
   | 'stt_provider'
@@ -78,6 +81,7 @@ export type BackupSettings = Partial<Pick<AppConfig, SafeScalarKey>> & {
   active_scene?: ActiveScene | null
   family_scene_assignments?: FamilySceneAssignment[]
   translation?: TranslationConfig
+  improve?: ImproveConfig
   hotkeys?: HotkeyConfig
 }
 
@@ -144,6 +148,14 @@ export function createBackupSettings(config: AppConfig): BackupSettings {
     llm_provider: config.llm_provider,
     llm_model: config.llm_model,
     llm_improve_model: config.llm_improve_model,
+    improve: config.improve
+      ? {
+          styles: Array.isArray(config.improve.styles) ? [...config.improve.styles] : [],
+          translate_targets: Array.isArray(config.improve.translate_targets)
+            ? [...config.improve.translate_targets]
+            : [],
+        }
+      : undefined,
     llm_base_url: safeBackupEndpoint(config.llm_base_url),
     polish_enabled: config.polish_enabled,
     context_adaptation_enabled: config.context_adaptation_enabled,
@@ -526,6 +538,33 @@ export function mergeBackupSettings(current: AppConfig, backup: unknown): AppCon
         const activeTarget = normalized.includes(active) ? active : normalized[0]
         next.translation = { targets: normalized, active_target: activeTarget }
         next.target_lang = activeTarget
+      }
+    }
+  }
+  if (isRecord(backup.improve)) {
+    const stylesRaw = backup.improve.styles
+    const translateRaw = backup.improve.translate_targets
+    if (Array.isArray(stylesRaw) && Array.isArray(translateRaw)) {
+      const styleIds = new Set(IMPROVE_STYLE_OPTIONS.map((option) => option.value))
+      const translateIds = new Set(IMPROVE_TRANSLATE_LANGUAGES.map((language) => language.value))
+      const styles = [
+        ...new Set(
+          stylesRaw
+            .filter((style): style is string => typeof style === 'string')
+            .map((style) => style.trim().toLowerCase())
+            .filter((style): style is ImproveStyleId => styleIds.has(style as ImproveStyleId)),
+        ),
+      ]
+      const translate_targets = [
+        ...new Set(
+          translateRaw
+            .filter((target): target is string => typeof target === 'string')
+            .map((target) => target.trim().toLowerCase())
+            .filter((target) => translateIds.has(target)),
+        ),
+      ]
+      if (styles.length > 0 || translate_targets.length > 0) {
+        next.improve = { styles, translate_targets }
       }
     }
   }

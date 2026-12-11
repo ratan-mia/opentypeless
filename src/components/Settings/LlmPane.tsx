@@ -38,6 +38,7 @@ import { credentialErrorDetails } from '../../lib/credentialErrorDetails'
 import { providerErrorMessage } from '../../lib/providerErrorMessage'
 import { Toggle } from './shared/Toggle'
 import { TranslationTargets } from './TranslationTargets'
+import { ImproveOptions } from './ImproveOptions'
 import { LanguageVariants } from './LanguageVariants'
 import {
   CheckCircle2,
@@ -675,6 +676,24 @@ export function LlmPane({
                 models={models}
                 onChange={(model) => updateConfig({ llm_improve_model: model })}
                 placeholder={OPENROUTER_IMPROVE_MODEL}
+              />
+            </SettingsRow>
+          )}
+
+          {!isCloud && (
+            <SettingsRow
+              title={t('modelsPage.improveOptions')}
+              description={t('modelsPage.improveOptionsDesc')}
+              stacked
+            >
+              <ImproveOptions
+                value={
+                  config.improve ?? {
+                    styles: ['polished', 'clearer', 'concise'],
+                    translate_targets: ['bn'],
+                  }
+                }
+                onChange={(improve) => updateConfig({ improve })}
               />
             </SettingsRow>
           )}

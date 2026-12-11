@@ -1446,7 +1446,19 @@
     "behavior": "Scrittura",
     "openrouterImproveModel": "Improve model",
     "openrouterImproveHint": "Used when you press Improve on selected or dictated text. Ask and polish still use the AI writing model above.",
-    "openrouterImprovePrice": "{{price}}"
+    "openrouterImprovePrice": "{{price}}",
+    "improveOptions": "Improve options",
+    "improveOptionsDesc": "Choose which rewrites and translations appear when you Improve text.",
+    "improveOptionsHint": "At least one option must stay on. More languages can be added later.",
+    "improveStyles": "Rewrites",
+    "improveTranslations": "Translations",
+    "improveStylePolished": "Polished",
+    "improveStyleClearer": "Clearer",
+    "improveStyleConcise": "Concise",
+    "improveTranslateTo": "Translate to {{language}}",
+    "improveLang": {
+      "bn": "Bengali"
+    }
   },
   "shortcuts": {
     "addAnother": "Aggiungi un altro",

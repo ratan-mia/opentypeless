@@ -289,6 +289,7 @@ fn should_restore_main_window_on_reopen(_has_visible_windows: bool) -> bool {
 }
 
 fn show_main_window_at(app: &tauri::AppHandle, hash: &str) {
+    improve::clear_services_capsule_only_with_handle(app);
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.emit("navigate", hash);
         let _ = window.unminimize();
@@ -299,6 +300,7 @@ fn show_main_window_at(app: &tauri::AppHandle, hash: &str) {
 }
 
 fn restore_main_window(app: &tauri::AppHandle) {
+    improve::clear_services_capsule_only_with_handle(app);
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.unminimize();
         let _ = window.show();
@@ -2013,8 +2015,18 @@ pub fn run() {
             }
             // Deep-link URL forwarding is handled automatically by the
             // "deep-link" feature of single-instance plugin.
-            // Just focus the main window so the user sees the result.
-            restore_main_window(app);
+            //
+            // Bare second launches (no CLI action) happen when macOS Services /
+            // Launch Services re-open the .app while we're already running.
+            // Opening main here is what made right-click → Improve feel unlike
+            // the Improve hotkey (hotkey never starts a second instance).
+            if improve::services_capsule_only_active() {
+                improve::suppress_main_for_services_improve(app);
+                return;
+            }
+            tracing::debug!(
+                "Ignoring bare second-instance launch without opening the main window"
+            );
         }))
         .plugin(tauri_plugin_deep_link::init())
         .setup(|app| {
@@ -2197,6 +2209,7 @@ pub fn run() {
                     "history" => show_main_window_at(app, "#/history"),
                     "account" => show_main_window_at(app, "#/account"),
                     "check_updates" => {
+                        improve::clear_services_capsule_only_with_handle(app);
                         if let Some(window) = app.get_webview_window("main") {
                             let _ = window.emit("tray:check-updates", ());
                             let _ = window.unminimize();
@@ -2241,6 +2254,7 @@ pub fn run() {
                     );
                     if should_show {
                         let app = tray.app_handle();
+                        improve::clear_services_capsule_only_with_handle(app);
                         if let Some(window) = app.get_webview_window("main") {
                             let _ = window.show();
                             let _ = window.set_focus();
@@ -2286,6 +2300,9 @@ pub fn run() {
                         });
                     }
                     if matches!(event, tauri::WindowEvent::Focused(true)) {
+                        if improve::suppress_main_for_services_improve(&handle) {
+                            return;
+                        }
                         handle
                             .state::<hotkey::HotkeySupervisor>()
                             .retry_failed_on_focus();
@@ -2312,12 +2329,22 @@ pub fn run() {
                 attach_ask_window_close_handler(app.handle(), &ask_window);
             }
 
-            // Start minimized: only show window if not configured to start minimized
+            // Start minimized: only show window if not configured to start minimized.
+            // Defer briefly so a cold launch from macOS Services can keep main hidden
+            // and only show the Improve capsule.
             if !initial_config.start_minimized {
-                if let Some(window) = app.get_webview_window("main") {
-                    let _ = window.show();
-                    let _ = window.set_focus();
-                }
+                let startup_handle = app_handle.clone();
+                tauri::async_runtime::spawn(async move {
+                    tokio::time::sleep(std::time::Duration::from_millis(450)).await;
+                    if improve::services_capsule_only_active() {
+                        improve::suppress_main_for_services_improve(&startup_handle);
+                        return;
+                    }
+                    if let Some(window) = startup_handle.get_webview_window("main") {
+                        let _ = window.show();
+                        let _ = window.set_focus();
+                    }
+                });
             }
 
             tracing::info!("Next Borno started");
@@ -2512,10 +2539,21 @@ pub fn run() {
                 ..
             } = _event
             {
-                if should_restore_main_window_on_reopen(has_visible_windows) {
-                    restore_main_window(_app);
-                    refresh_tray(_app);
-                }
+                // Services activation can emit Reopen *before* improveSelection:
+                // wait briefly so the Services handler can mark capsule-only mode
+                // (same quiet behavior as the Improve hotkey).
+                let app = _app.clone();
+                tauri::async_runtime::spawn(async move {
+                    tokio::time::sleep(std::time::Duration::from_millis(220)).await;
+                    if improve::services_capsule_only_active() {
+                        improve::suppress_main_for_services_improve(&app);
+                        return;
+                    }
+                    if should_restore_main_window_on_reopen(has_visible_windows) {
+                        restore_main_window(&app);
+                        refresh_tray(&app);
+                    }
+                });
             }
         });
 }

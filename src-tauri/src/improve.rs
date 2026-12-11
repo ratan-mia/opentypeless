@@ -14,6 +14,8 @@ const IMPROVE_MODIFIER_RELEASE_TIMEOUT_MS: u64 = 2_500;
 const IMPROVE_REPLACE_FOCUS_SETTLE_MS: u64 = 120;
 
 static IMPROVE_IN_FLIGHT: AtomicBool = AtomicBool::new(false);
+/// Services Improve should keep the main window hidden and only show the capsule.
+static SERVICES_CAPSULE_ONLY: AtomicBool = AtomicBool::new(false);
 
 /// Frontmost editor captured when Improve runs — Restore uses this on Replace.
 #[derive(Default)]
@@ -61,6 +63,7 @@ pub async fn improve_selection_from_hotkey(handle: tauri::AppHandle) {
         return;
     }
 
+    clear_services_capsule_only_with_handle(&handle);
     let result = improve_selection_from_hotkey_inner(handle).await;
     IMPROVE_IN_FLIGHT.store(false, Ordering::SeqCst);
     result
@@ -76,8 +79,37 @@ pub async fn improve_from_provided_text(handle: tauri::AppHandle, text: String) 
         return;
     }
 
+    begin_services_capsule_only(&handle);
     run_improve_with_text(handle, text).await;
     IMPROVE_IN_FLIGHT.store(false, Ordering::SeqCst);
+}
+
+/// Called from macOS Services before the async Improve task starts.
+pub fn begin_services_capsule_only(handle: &tauri::AppHandle) {
+    SERVICES_CAPSULE_ONLY.store(true, Ordering::SeqCst);
+    crate::floating_overlay::show_capsule_only(handle);
+}
+
+pub fn clear_services_capsule_only() {
+    SERVICES_CAPSULE_ONLY.store(false, Ordering::SeqCst);
+}
+
+pub fn clear_services_capsule_only_with_handle(handle: &tauri::AppHandle) {
+    clear_services_capsule_only();
+    crate::floating_overlay::restore_regular_activation(handle);
+}
+
+pub fn services_capsule_only_active() -> bool {
+    SERVICES_CAPSULE_ONLY.load(Ordering::SeqCst)
+}
+
+/// If Services Improve is active, keep the main window from coming forward.
+pub fn suppress_main_for_services_improve(handle: &tauri::AppHandle) -> bool {
+    if !services_capsule_only_active() {
+        return false;
+    }
+    crate::floating_overlay::show_capsule_only(handle);
+    true
 }
 
 async fn improve_selection_from_hotkey_inner(handle: tauri::AppHandle) {
@@ -349,6 +381,7 @@ pub async fn apply_improved_text_inner(
             if let Some(store) = handle.try_state::<ImproveReplaceTarget>() {
                 store.clear();
             }
+            clear_services_capsule_only_with_handle(handle);
             Ok(())
         }
         output::InsertStatus::CopiedFallback => Err(

@@ -462,8 +462,67 @@ fn shortcut_binding_identity(binding: &ShortcutBinding) -> String {
 
 pub const SUPPORTED_TRANSLATION_LANGUAGES: &[&str] = &[
     "en", "zh", "ja", "ko", "fr", "de", "es", "pt", "ru", "ar", "hi", "th", "vi", "it", "nl", "tr",
-    "pl", "uk", "id", "ms",
+    "pl", "uk", "id", "ms", "bn",
 ];
+
+/// Languages offered as Improve → Translate suggestions (catalog can grow later).
+pub const SUPPORTED_IMPROVE_TRANSLATE_LANGUAGES: &[&str] = &["bn"];
+
+pub const IMPROVE_STYLE_OPTIONS: &[&str] = &["polished", "clearer", "concise"];
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct ImproveConfig {
+    /// Rewrite styles to request (polished / clearer / concise).
+    pub styles: Vec<String>,
+    /// Translate-to language codes included as Improve suggestions.
+    pub translate_targets: Vec<String>,
+}
+
+impl Default for ImproveConfig {
+    fn default() -> Self {
+        Self {
+            styles: IMPROVE_STYLE_OPTIONS
+                .iter()
+                .map(|value| (*value).to_string())
+                .collect(),
+            translate_targets: vec!["bn".to_string()],
+        }
+    }
+}
+
+impl ImproveConfig {
+    pub fn normalize(&mut self) {
+        let mut styles = Vec::new();
+        for style in &self.styles {
+            let normalized = style.trim().to_ascii_lowercase();
+            if IMPROVE_STYLE_OPTIONS.contains(&normalized.as_str()) && !styles.contains(&normalized)
+            {
+                styles.push(normalized);
+            }
+        }
+        let mut translate_targets = Vec::new();
+        for target in &self.translate_targets {
+            let normalized = target.trim().to_ascii_lowercase();
+            if SUPPORTED_IMPROVE_TRANSLATE_LANGUAGES.contains(&normalized.as_str())
+                && !translate_targets.contains(&normalized)
+            {
+                translate_targets.push(normalized);
+            }
+            if translate_targets.len() == SUPPORTED_IMPROVE_TRANSLATE_LANGUAGES.len() {
+                break;
+            }
+        }
+        if styles.is_empty() && translate_targets.is_empty() {
+            styles = IMPROVE_STYLE_OPTIONS
+                .iter()
+                .map(|value| (*value).to_string())
+                .collect();
+        }
+        self.styles = styles;
+        self.translate_targets = translate_targets;
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default)]
@@ -558,6 +617,8 @@ pub struct AppConfig {
     pub llm_model: String,
     /// Model used for silent Improve-this-text / selected-text rewrite.
     pub llm_improve_model: String,
+    /// Which Improve suggestion styles / translation targets to request.
+    pub improve: ImproveConfig,
     pub llm_base_url: String,
     pub polish_enabled: bool,
     pub context_adaptation_enabled: bool,
@@ -628,6 +689,7 @@ impl Default for AppConfig {
             llm_api_key: String::new(),
             llm_model: OPENROUTER_DEFAULT_MODEL.to_string(),
             llm_improve_model: OPENROUTER_IMPROVE_MODEL.to_string(),
+            improve: ImproveConfig::default(),
             llm_base_url: "https://openrouter.ai/api/v1".to_string(),
             polish_enabled: true,
             context_adaptation_enabled: true,
@@ -838,6 +900,7 @@ impl AppConfig {
         );
         self.translation.normalize(&self.target_lang);
         self.target_lang = self.translation.active_target.clone();
+        self.improve.normalize();
         self.normalize_insertion_strategy();
         self.normalize_paste_shortcut();
         self.normalize_windows_sendinput_newline_mode();
