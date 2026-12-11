@@ -30,10 +30,10 @@ describe('capsule view model', () => {
   it('uses the expected capsule geometry', () => {
     expect(getCapsuleSize('idle')).toEqual({ width: 40, height: 6 })
     expect(getCapsuleSize('starting')).toEqual({ width: 54, height: 12 })
-    expect(getCapsuleSize('recording')).toEqual({ width: 116, height: 34 })
+    expect(getCapsuleSize('recording')).toEqual({ width: 148, height: 40 })
     expect(getCapsuleSize('recording', { recordingStyle: 'pushToTalk' })).toEqual({
-      width: 70,
-      height: 34,
+      width: 108,
+      height: 40,
     })
     expect(getCapsuleSize('processing')).toEqual({ width: 92, height: 34 })
     expect(getCapsuleSize('processing', { wideProcessing: true })).toEqual(
@@ -43,10 +43,10 @@ describe('capsule view model', () => {
   })
 
   it('widens the recording bar for the last-minute countdown', () => {
-    expect(getCapsuleSize('recording', { countdown: true }).width).toBe(156)
+    expect(getCapsuleSize('recording', { countdown: true }).width).toBe(188)
     expect(
       getCapsuleSize('recording', { recordingStyle: 'pushToTalk', countdown: true }).width,
-    ).toBe(110)
+    ).toBe(148)
   })
 
   it('advances thinking progress quickly then creeps without finishing', () => {

@@ -217,12 +217,16 @@ export interface AppConfig {
   stt_custom_preset: 'speaches' | 'custom'
   stt_custom_base_url: string
   stt_custom_model: string
+  /** OpenRouter (and similar) speech model id, e.g. openai/whisper-large-v3-turbo */
+  stt_model: string
   stt_volcengine_resource_id: string
   stt_aliyun_qwen_region: AliyunQwenRegion
   stt_language: string
   llm_provider: LlmProvider
   llm_api_key: string
   llm_model: string
+  /** OpenRouter (and similar) model used for Improve this text / Grammarly-style rewrite. */
+  llm_improve_model: string
   llm_base_url: string
   polish_enabled: boolean
   context_adaptation_enabled: boolean
@@ -430,6 +434,10 @@ function defaultAskHotkey(): string {
 
 function defaultPasteLastHotkey(): string {
   return isMacPlatform() ? 'Ctrl+Command+V' : 'Ctrl+Shift+V'
+}
+
+function defaultImproveHotkey(): string {
+  return isMacPlatform() ? 'Ctrl+Command+I' : 'Ctrl+Shift+I'
 }
 
 function defaultTranslateHotkey(): string | null {
@@ -644,7 +652,8 @@ function normalizeHotkeyConfig(config: AppConfig, hotkeysValue: HotkeyConfig): H
     dictationBindings,
     askBindings,
     translateBindings,
-    editSelection: normalizeBinding(hotkeys.editSelection),
+    editSelection:
+      normalizeBinding(hotkeys.editSelection) ?? bindingFromHotkey(defaultImproveHotkey()),
     switchScene: normalizeBinding(hotkeys.switchScene),
     openApp: normalizeBinding(hotkeys.openApp),
     pasteLast: normalizeBinding(hotkeys.pasteLast),
@@ -678,7 +687,10 @@ function hotkeyConfigFromLegacy(config: AppConfig): HotkeyConfig {
     dictationBindings: [dictation],
     askBindings: ask ? [ask] : [],
     translateBindings,
-    editSelection: config.hotkeys?.editSelection ?? null,
+    editSelection:
+      config.hotkeys?.editSelection === undefined || config.hotkeys?.editSelection === null
+        ? bindingFromHotkey(defaultImproveHotkey())
+        : config.hotkeys.editSelection,
     switchScene: config.hotkeys?.switchScene ?? null,
     openApp: config.hotkeys?.openApp ?? null,
     pasteLast:
@@ -829,6 +841,7 @@ function modelStateForConfigChange(previous: AppConfig, next: AppConfig) {
       'stt_custom_api_key',
       'stt_custom_base_url',
       'stt_custom_model',
+      'stt_model',
       'stt_volcengine_resource_id',
       'stt_aliyun_qwen_region',
     ] as const
@@ -854,12 +867,14 @@ const defaultConfig: AppConfig = {
   stt_custom_preset: 'speaches',
   stt_custom_base_url: 'http://localhost:8000/v1',
   stt_custom_model: 'Systran/faster-whisper-large-v3',
+  stt_model: 'openai/whisper-large-v3-turbo',
   stt_volcengine_resource_id: 'volc.seedasr.sauc.duration',
   stt_aliyun_qwen_region: 'china-mainland',
   stt_language: 'multi',
   llm_provider: 'openrouter',
   llm_api_key: '',
   llm_model: 'anthropic/claude-haiku-5.5',
+  llm_improve_model: 'deepseek/deepseek-v4.1-flash',
   llm_base_url: 'https://openrouter.ai/api/v1',
   polish_enabled: true,
   context_adaptation_enabled: true,
@@ -900,7 +915,7 @@ const defaultConfig: AppConfig = {
     translateBindings: defaultTranslateHotkey()
       ? [bindingFromHotkey(defaultTranslateHotkey()!)!]
       : [],
-    editSelection: null,
+    editSelection: bindingFromHotkey(defaultImproveHotkey()),
     switchScene: null,
     openApp: null,
     pasteLast: bindingFromHotkey(defaultPasteLastHotkey()),

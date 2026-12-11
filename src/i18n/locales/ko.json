@@ -519,7 +519,14 @@
       "poorNetworkTitle": "인터넷 연결 상태가 좋지 않음",
       "retryToContinue": "작성을 완료할 수 없습니다. 계속하려면 다시 시도를 클릭하세요.",
       "sessionEndedTitle": "전사 세션이 종료되었습니다",
-      "sessionEndedDesc": "현재 음성 서비스는 한 번에 최대 {{duration}}까지 지원합니다. 계속하려면 새로 녹음을 시작하세요."
+      "sessionEndedDesc": "현재 음성 서비스는 한 번에 최대 {{duration}}까지 지원합니다. 계속하려면 새로 녹음을 시작하세요.",
+      "improve": "Improve",
+      "improving": "Improving…",
+      "improveTitle": "Improved text",
+      "improveReplace": "Replace",
+      "improveDismiss": "Dismiss",
+      "improveError": "Could not improve text",
+      "lastOutputTitle": "Last output"
     }
   },
   "settings": {
@@ -1432,7 +1439,10 @@
     "polishStyleDesc": "AI가 말한 내용을 얼마나 고쳐 쓸지 정합니다.",
     "advanced": "고급",
     "connection": "연결",
-    "behavior": "글쓰기"
+    "behavior": "글쓰기",
+    "openrouterImproveModel": "Improve model",
+    "openrouterImproveHint": "Used when you press Improve on selected or dictated text. Ask and polish still use the AI writing model above.",
+    "openrouterImprovePrice": "{{price}}"
   },
   "shortcuts": {
     "addAnother": "하나 더 추가",
@@ -1456,7 +1466,9 @@
     "askTitle": "무엇이든 물어보기",
     "askDesc": "눌러서 질문을 시작하고 멈춥니다.",
     "pasteLastTitle": "마지막 받아쓰기 붙여넣기",
-    "pasteLastDesc": "가장 최근 받아쓰기를 다시 입력합니다."
+    "pasteLastDesc": "가장 최근 받아쓰기를 다시 입력합니다.",
+    "improveTitle": "Improve this text",
+    "improveDesc": "Rewrite the selected text for grammar and clarity (no mic)."
   },
   "generalPane": {
     "language": "언어",

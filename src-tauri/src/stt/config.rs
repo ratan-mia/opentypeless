@@ -29,7 +29,7 @@ pub fn get_whisper_config(provider: &str) -> Option<SttProviderConfig> {
         "openrouter" => Some(SttProviderConfig {
             endpoint: "https://openrouter.ai/api/v1/audio/transcriptions",
             // Confirmed via OpenRouter catalog: Whisper Large V3 on /audio/transcriptions.
-            model: "openai/whisper-large-v3",
+            model: "openai/whisper-large-v3-turbo",
             extra_fields: &[],
         }),
         "glm-asr" => Some(SttProviderConfig {
@@ -103,11 +103,22 @@ pub fn build_custom_whisper_config(
 }
 
 pub fn build_known_whisper_config(provider: &str) -> Option<WhisperCompatConfig> {
+    build_known_whisper_config_with_model(provider, None)
+}
+
+pub fn build_known_whisper_config_with_model(
+    provider: &str,
+    model_override: Option<&str>,
+) -> Option<WhisperCompatConfig> {
     let cfg = get_whisper_config(provider)?;
+    let model = model_override
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .unwrap_or(cfg.model);
     Some(WhisperCompatConfig {
         provider_name: provider.to_string(),
         endpoint: cfg.endpoint.to_string(),
-        model: cfg.model.to_string(),
+        model: model.to_string(),
         extra_fields: cfg
             .extra_fields
             .iter()
@@ -132,7 +143,7 @@ mod tests {
     fn test_openrouter_stt_config() {
         let cfg = get_whisper_config("openrouter").unwrap();
         assert!(cfg.endpoint.contains("openrouter.ai"));
-        assert_eq!(cfg.model, "openai/whisper-large-v3");
+        assert_eq!(cfg.model, "openai/whisper-large-v3-turbo");
         assert!(cfg.extra_fields.is_empty());
     }
 

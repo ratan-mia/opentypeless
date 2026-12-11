@@ -76,6 +76,15 @@ pub fn create_provider(
     custom_whisper_config: Option<WhisperCompatConfig>,
     client: Option<reqwest::Client>,
 ) -> Result<Box<dyn SttProvider>, AppError> {
+    create_provider_with_model(provider_name, custom_whisper_config, client, None)
+}
+
+pub fn create_provider_with_model(
+    provider_name: &str,
+    custom_whisper_config: Option<WhisperCompatConfig>,
+    client: Option<reqwest::Client>,
+    model_override: Option<&str>,
+) -> Result<Box<dyn SttProvider>, AppError> {
     match provider_name {
         "cloud" => {
             let api_base_url = crate::api_base_url();
@@ -110,7 +119,8 @@ pub fn create_provider(
         name => {
             // All Whisper-compatible providers share the same HTTP upload logic.
             // Config is centralised in config::build_known_whisper_config.
-            let wc = config::build_known_whisper_config(name)
+            let override_model = (name == "openrouter").then_some(model_override).flatten();
+            let wc = config::build_known_whisper_config_with_model(name, override_model)
                 .ok_or_else(|| AppError::Config(format!("Unknown STT provider: {}", name)))?;
             Ok(match client {
                 Some(ref c) => Box::new(WhisperCompatProvider::with_client(wc, c.clone())),

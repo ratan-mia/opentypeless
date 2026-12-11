@@ -22,22 +22,22 @@ describe('live waveform feedback', () => {
     useAppStore.setState({ audioVolume: 0 })
     const view = render(<Waveform />)
     const heights = () =>
-      Array.from(view.container.querySelectorAll<HTMLDivElement>('.w-\\[2px\\]')).map((bar) =>
-        Number.parseFloat(bar.style.height),
+      Array.from(view.container.querySelectorAll<HTMLDivElement>('[data-waveform-bar]')).map(
+        (bar) => Number.parseFloat(bar.style.height),
       )
     act(() => vi.advanceTimersByTime(100))
-    expect(heights()).toHaveLength(10)
-    expect(Math.max(...heights())).toBe(2)
+    expect(heights()).toHaveLength(12)
+    expect(Math.max(...heights())).toBe(3)
     act(() => {
       useAppStore.setState({ audioVolume: 0.02 })
       vi.advanceTimersByTime(150)
     })
     expect(Math.max(...heights())).toBeGreaterThan(8)
-    expect(Math.max(...heights())).toBeLessThanOrEqual(18)
+    expect(Math.max(...heights())).toBeLessThanOrEqual(22)
     act(() => {
       useAppStore.setState({ audioVolume: 0 })
       vi.advanceTimersByTime(1000)
     })
-    expect(Math.max(...heights())).toBeLessThan(2.1)
+    expect(Math.max(...heights())).toBeLessThan(3.2)
   })
 })

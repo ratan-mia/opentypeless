@@ -519,7 +519,14 @@
       "poorNetworkTitle": "Плохое интернет-соединение",
       "retryToContinue": "Не удалось завершить запись. Нажмите «Повторить», чтобы продолжить.",
       "sessionEndedTitle": "Сессия транскрипции завершена",
-      "sessionEndedDesc": "Текущий голосовой сервис поддерживает до {{duration}} за одну запись. Начните новую запись, чтобы продолжить."
+      "sessionEndedDesc": "Текущий голосовой сервис поддерживает до {{duration}} за одну запись. Начните новую запись, чтобы продолжить.",
+      "improve": "Improve",
+      "improving": "Improving…",
+      "improveTitle": "Improved text",
+      "improveReplace": "Replace",
+      "improveDismiss": "Dismiss",
+      "improveError": "Could not improve text",
+      "lastOutputTitle": "Last output"
     }
   },
   "settings": {
@@ -1432,7 +1439,10 @@
     "polishStyleDesc": "Насколько сильно ИИ переписывает сказанное.",
     "advanced": "Дополнительно",
     "connection": "Подключение",
-    "behavior": "Текст"
+    "behavior": "Текст",
+    "openrouterImproveModel": "Improve model",
+    "openrouterImproveHint": "Used when you press Improve on selected or dictated text. Ask and polish still use the AI writing model above.",
+    "openrouterImprovePrice": "{{price}}"
   },
   "shortcuts": {
     "addAnother": "Добавить ещё",
@@ -1456,7 +1466,9 @@
     "askTitle": "Спросить",
     "askDesc": "Нажмите, чтобы начать и остановить вопрос.",
     "pasteLastTitle": "Вставить последнюю расшифровку",
-    "pasteLastDesc": "Снова вставляет вашу последнюю диктовку."
+    "pasteLastDesc": "Снова вставляет вашу последнюю диктовку.",
+    "improveTitle": "Improve this text",
+    "improveDesc": "Rewrite the selected text for grammar and clarity (no mic)."
   },
   "generalPane": {
     "language": "Язык",

@@ -27,10 +27,12 @@ type SafeScalarKey =
   | 'stt_custom_preset'
   | 'stt_custom_base_url'
   | 'stt_custom_model'
+  | 'stt_model'
   | 'stt_volcengine_resource_id'
   | 'stt_aliyun_qwen_region'
   | 'llm_provider'
   | 'llm_model'
+  | 'llm_improve_model'
   | 'llm_base_url'
   | 'polish_enabled'
   | 'context_adaptation_enabled'
@@ -136,10 +138,12 @@ export function createBackupSettings(config: AppConfig): BackupSettings {
     stt_custom_preset: config.stt_custom_preset,
     stt_custom_base_url: safeBackupEndpoint(config.stt_custom_base_url),
     stt_custom_model: config.stt_custom_model,
+    stt_model: config.stt_model,
     stt_volcengine_resource_id: config.stt_volcengine_resource_id,
     stt_aliyun_qwen_region: config.stt_aliyun_qwen_region,
     llm_provider: config.llm_provider,
     llm_model: config.llm_model,
+    llm_improve_model: config.llm_improve_model,
     llm_base_url: safeBackupEndpoint(config.llm_base_url),
     polish_enabled: config.polish_enabled,
     context_adaptation_enabled: config.context_adaptation_enabled,
@@ -265,10 +269,12 @@ const SAFE_SCALAR_KEYS: readonly SafeScalarKey[] = [
   'stt_custom_preset',
   'stt_custom_base_url',
   'stt_custom_model',
+  'stt_model',
   'stt_volcengine_resource_id',
   'stt_aliyun_qwen_region',
   'llm_provider',
   'llm_model',
+  'llm_improve_model',
   'llm_base_url',
   'polish_enabled',
   'context_adaptation_enabled',

@@ -10,6 +10,26 @@ const translationSpy = vi.hoisted(() => vi.fn())
 // Mock Tauri
 vi.mock('../../../lib/tauri')
 
+vi.mock('../../../lib/openrouterWritingModels', async () => {
+  const actual = await vi.importActual<typeof import('../../../lib/openrouterWritingModels')>(
+    '../../../lib/openrouterWritingModels',
+  )
+  return {
+    ...actual,
+    loadOpenRouterWritingModels: vi.fn(async () => actual.OPENROUTER_WRITING_MODELS_FALLBACK),
+  }
+})
+
+vi.mock('../../../lib/priceCurrency', async () => {
+  const actual = await vi.importActual<typeof import('../../../lib/priceCurrency')>(
+    '../../../lib/priceCurrency',
+  )
+  return {
+    ...actual,
+    loadUsdFxRates: vi.fn(async () => actual.USD_FX_FALLBACK),
+  }
+})
+
 // Mock i18n
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -17,6 +37,11 @@ vi.mock('react-i18next', () => ({
       translationSpy(key, params)
       const translations: Record<string, string> = {
         'settings.provider': 'Provider',
+        'modelsPage.openrouterImproveModel': 'Improve model',
+        'modelsPage.openrouterImproveHint':
+          'Used when you press Improve on selected or dictated text.',
+        'modelsPage.openrouterImprovePrice': params?.price ?? '',
+        'modelsPage.openrouterSpeechFree': 'Free',
         'nav.upgrade': 'Upgrade',
         'settings.apiKey': 'API Key',
         'settings.model': 'Model',
@@ -24,6 +49,7 @@ vi.mock('react-i18next', () => ({
         'settings.test': 'Test',
         'settings.enterApiKey': 'Enter API Key',
         'settings.connectionSuccess': 'Connection successful',
+        'settings.connectionSuccessDetail': `Connected in ${params?.ms}ms. Your key is saved on this device.`,
         'settings.connectionFailed': 'Connection failed',
         'settings.storedLocally': 'Stored locally',
         'settings.fetchModels': 'Fetch models',
@@ -95,6 +121,7 @@ const mockAppStore = {
     llm_api_key: '',
     llm_base_url: 'https://api.openai.com/v1',
     llm_model: 'gpt-4o-mini',
+    llm_improve_model: 'deepseek/deepseek-v4.1-flash',
     polish_enabled: true,
     context_adaptation_enabled: true,
     polish_style: 'clean',
@@ -176,7 +203,7 @@ describe('LlmPane', () => {
     expect(mockAppStore.updateConfig).not.toHaveBeenCalled()
     expect(mockAppStore.setLlmTestStatus).not.toHaveBeenCalled()
     expect(mockAppStore.setLlmLatencyMs).not.toHaveBeenCalled()
-    expect(screen.getByText('187ms')).toBeInTheDocument()
+    expect(screen.getByText(/187ms/)).toBeInTheDocument()
     expect(screen.queryByRole('listbox')).toBeNull()
   })
 
@@ -303,6 +330,7 @@ describe('LlmPane', () => {
       llm_api_key: '',
       llm_base_url: 'https://api.openai.com/v1',
       llm_model: 'gpt-4o-mini',
+      llm_improve_model: 'deepseek/deepseek-v4.1-flash',
       polish_enabled: true,
       context_adaptation_enabled: true,
       polish_style: 'clean',
@@ -829,7 +857,7 @@ describe('LlmPane', () => {
       mockAppStore.llmLatencyMs = 187
 
       render(<LlmPane />)
-      expect(screen.getByText('187ms')).toBeInTheDocument()
+      expect(screen.getByText(/187ms/)).toBeInTheDocument()
     })
 
     it('displays generic success message when latency is null', () => {
@@ -865,20 +893,37 @@ describe('LlmPane', () => {
 
   it('starts only one connection test while a request is pending', async () => {
     let finish: (latency: number) => void = () => {}
-    vi.mocked(tauri.benchLlmConnection).mockReturnValueOnce(
-      new Promise<number>((resolve) => {
-        finish = resolve
-      }),
+    vi.mocked(tauri.benchLlmConnection).mockImplementationOnce(
+      () =>
+        new Promise<number>((resolve) => {
+          finish = resolve
+        }),
     )
     mockAppStore.config.llm_api_key = 'test-key'
+    vi.mocked(tauri.readCredential).mockResolvedValue('test-key')
     render(<LlmPane />)
-    const button = screen.getByRole('button', { name: 'Test' })
+    const button = await screen.findByRole('button', { name: 'Test' })
+    await waitFor(() => expect(button).toBeEnabled())
     fireEvent.click(button)
     fireEvent.click(button)
-    expect(tauri.benchLlmConnection).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(tauri.benchLlmConnection).toHaveBeenCalledTimes(1))
     await act(async () => finish(100))
     fireEvent.click(button)
-    expect(tauri.benchLlmConnection).toHaveBeenCalledTimes(2)
+    await waitFor(() => expect(tauri.benchLlmConnection).toHaveBeenCalledTimes(2))
+  })
+
+  it('saves the OpenRouter Improve model from the Writing catalog', async () => {
+    mockAppStore.config.llm_provider = 'openrouter'
+    mockAppStore.config.llm_base_url = 'https://openrouter.ai/api/v1'
+    mockAppStore.config.llm_model = 'anthropic/claude-haiku-5.5'
+    mockAppStore.config.llm_improve_model = 'deepseek/deepseek-v4.1-flash'
+    render(<LlmPane />)
+    const improve = await screen.findByRole('combobox', { name: 'Improve model' })
+    expect(selectedValue(improve)).toBe('deepseek/deepseek-v4.1-flash')
+    await chooseOption(improve, 'qwen/qwen3.7-flash')
+    expect(mockAppStore.updateConfig).toHaveBeenCalledWith({
+      llm_improve_model: 'qwen/qwen3.7-flash',
+    })
   })
 
   describe('AI polish behavior settings', () => {

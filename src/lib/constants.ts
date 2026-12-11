@@ -109,7 +109,8 @@ export const CUSTOM_STT_PRESETS = [
   },
 ] as const
 
-export const OPENROUTER_STT_MODEL = 'openai/whisper-large-v3'
+export const OPENROUTER_STT_MODEL = 'openai/whisper-large-v3-turbo'
+export const OPENROUTER_IMPROVE_MODEL = 'deepseek/deepseek-v4.1-flash'
 export const OPENROUTER_STT_ENDPOINT = 'https://openrouter.ai/api/v1/audio/transcriptions'
 
 export const STT_PROVIDERS: { value: string; labelKey: string }[] = [

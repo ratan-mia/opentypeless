@@ -641,6 +641,30 @@ struct StreamingInsertWorkerContext {
     expected_target_label: String,
 }
 
+async fn restore_output_target_on_main_thread(
+    app_handle: &tauri::AppHandle,
+    context_detector: &app_detector::ContextDetectorHandle,
+    target_guard: &TargetAppGuard,
+) -> bool {
+    let detector = context_detector.clone();
+    let guard = target_guard.clone();
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    if app_handle
+        .run_on_main_thread(move || {
+            let restored = detector.restore_target_application(&guard);
+            let _ = sender.send(restored);
+        })
+        .is_err()
+    {
+        return false;
+    }
+    tokio::time::timeout(std::time::Duration::from_secs(2), receiver)
+        .await
+        .ok()
+        .and_then(Result::ok)
+        .unwrap_or(false)
+}
+
 async fn run_streaming_insert_worker(
     context: StreamingInsertWorkerContext,
     mut receiver: mpsc::UnboundedReceiver<String>,
@@ -656,6 +680,14 @@ async fn run_streaming_insert_worker(
     } = context;
     let mut report = StreamingInsertReport::new(strategy);
 
+    // Bring Cursor/target forward before the first LLM chunk arrives.
+    let _ = restore_output_target_on_main_thread(
+        &app_handle,
+        &context_detector,
+        &expected_target_guard,
+    )
+    .await;
+
     while let Some(Some(chunk)) =
         crate::retry_audio::cancellable_retry(operation.cancel_receiver(), receiver.recv()).await
     {
@@ -666,9 +698,21 @@ async fn run_streaming_insert_worker(
             continue;
         }
 
-        if context_detector.observe_output_target_now(&expected_target_guard)
-            != app_detector::cache::TargetObservation::Matched
-        {
+        let mut observation =
+            context_detector.observe_output_target_now(&expected_target_guard);
+        if observation != app_detector::cache::TargetObservation::Matched {
+            let restored = restore_output_target_on_main_thread(
+                &app_handle,
+                &context_detector,
+                &expected_target_guard,
+            )
+            .await;
+            if restored {
+                observation =
+                    context_detector.observe_output_target_now(&expected_target_guard);
+            }
+        }
+        if observation != app_detector::cache::TargetObservation::Matched {
             report.failed = true;
             report.target_lost = true;
             report.error_message = Some(format!(
@@ -1237,7 +1281,7 @@ impl crate::voice_intent::executor::VoiceExecutionBackend for PipelineVoiceExecu
     fn target_matches(&mut self, guard: &TargetAppGuard) -> bool {
         self.pipeline
             .context_detector
-            .target_still_matches_now(guard)
+            .output_target_still_matches_now(guard)
     }
 
     async fn restore_target(
@@ -1250,11 +1294,12 @@ impl crate::voice_intent::executor::VoiceExecutionBackend for PipelineVoiceExecu
         if let Some(window) = self.pipeline.app_handle.get_webview_window("ask") {
             let _ = window.hide();
         }
-        let detector = self.pipeline.context_detector.clone();
-        let guard = guard.clone();
-        tokio::task::spawn_blocking(move || detector.restore_target_application(&guard))
-            .await
-            .map_err(|error| error.to_string())
+        Ok(restore_output_target_on_main_thread(
+            &self.pipeline.app_handle,
+            &self.pipeline.context_detector,
+            guard,
+        )
+        .await)
     }
 
     async fn insert_at_cursor(&mut self, text: &str) -> std::result::Result<(), String> {
@@ -1284,7 +1329,33 @@ impl crate::voice_intent::executor::VoiceExecutionBackend for PipelineVoiceExecu
     }
 
     async fn replace_selection(&mut self, text: &str) -> std::result::Result<(), String> {
-        self.insert_at_cursor(text).await
+        // Force clipboard paste so an active selection is overwritten instead of
+        // typing beside it when the user prefers another insertion strategy.
+        let mut replace_config = self.config.clone();
+        replace_config.insertion_strategy = "clipboardPaste".to_string();
+        let outcome = self
+            .pipeline
+            .output_text(
+                self.operation,
+                text,
+                self.app_name,
+                self.target_guard,
+                &replace_config,
+            )
+            .await;
+        self.output_metadata = Some(history_output_metadata_for_output_result(
+            outcome.as_ref(),
+            false,
+        ));
+        let result = outcome.map_err(|error| error.to_string())?;
+        if result.status == output::InsertStatus::Inserted {
+            Ok(())
+        } else if result.status == output::InsertStatus::CopiedFallback {
+            self.already_copied = true;
+            Err("output copied instead of inserted".to_string())
+        } else {
+            Err("output was not inserted".to_string())
+        }
     }
 
     async fn popup_answer(&mut self, text: &str) -> std::result::Result<(), String> {
@@ -1703,8 +1774,15 @@ impl PipelineHandle {
         } else {
             None
         };
-        let mut provider =
-            stt::create_provider(provider_name, custom, Some(self.shared_client.clone()))?;
+        let openrouter_model = (provider_name == "openrouter")
+            .then_some(config.stt_model.as_str())
+            .filter(|model| !model.trim().is_empty());
+        let mut provider = stt::create_provider_with_model(
+            provider_name,
+            custom,
+            Some(self.shared_client.clone()),
+            openrouter_model,
+        )?;
         let stt_config = SttConfig {
             api_key: if provider_name == stt::config::APPLE_SPEECH_PROVIDER {
                 String::new()
@@ -2426,10 +2504,14 @@ impl PipelineHandle {
             stt::cloud::warm_managed_cloud_on_intent(self.shared_client.clone(), session_token);
         }
 
-        let mut provider = match stt::create_provider(
+        let openrouter_model = (config_data.stt_provider == "openrouter")
+            .then_some(config_data.stt_model.as_str())
+            .filter(|model| !model.trim().is_empty());
+        let mut provider = match stt::create_provider_with_model(
             &config_data.stt_provider,
             custom_whisper_config,
             Some(self.shared_client.clone()),
+            openrouter_model,
         ) {
             Ok(provider) => provider,
             Err(e) => {
@@ -3849,6 +3931,19 @@ impl PipelineHandle {
             .allow_streaming
             .then(|| streaming_insert_strategy_for_runtime(config, selected_text.as_deref()))
             .flatten();
+        if let Some(strategy) = streaming_strategy {
+            tracing::info!(
+                ?strategy,
+                target = %app_ctx.profile.app_label,
+                "Streaming insert armed for real-time typing"
+            );
+        } else if config.streaming_insert_enabled {
+            tracing::debug!(
+                allow_streaming = provider_plan.allow_streaming,
+                insertion_strategy = %config.insertion_strategy,
+                "Streaming insert enabled in config but not armed for this utterance"
+            );
+        }
         let mut streaming_worker = streaming_strategy.map(|strategy| {
             spawn_streaming_insert_worker(
                 self.app_handle.clone(),
@@ -4129,7 +4224,7 @@ impl PipelineHandle {
                         }
                         return PolishTextOutcome::normal(response.polished_text, elapsed);
                     }
-                    if report.target_lost {
+                    if report.target_lost && report.has_inserted_text() {
                         let reason = report.error_message.clone().unwrap_or_else(|| {
                             "target app changed before streaming insert".to_string()
                         });
@@ -4145,6 +4240,11 @@ impl PipelineHandle {
                             elapsed,
                             "clipboard_fallback",
                             "Target app changed before streaming insert; copied full result to clipboard",
+                        );
+                    }
+                    if report.target_lost {
+                        tracing::warn!(
+                            "Streaming lost the target before typing; falling back to one-shot insert"
                         );
                     }
                     if report.failed {
@@ -4700,10 +4800,24 @@ impl PipelineHandle {
         let (permitted_strategy, accessibility_warning) =
             effective_strategy_for_accessibility(configured_strategy, is_accessibility_trusted());
         let target_warning = if strategy_uses_automated_input(permitted_strategy) {
-            match self
+            let mut observation = self
                 .context_detector
-                .observe_output_target_now(target_guard)
-            {
+                .observe_output_target_now(target_guard);
+            if observation != app_detector::cache::TargetObservation::Matched {
+                // Capsule / main window may have stolen focus; try once before giving up.
+                let restored = restore_output_target_on_main_thread(
+                    &self.app_handle,
+                    &self.context_detector,
+                    target_guard,
+                )
+                .await;
+                if restored {
+                    observation = self
+                        .context_detector
+                        .observe_output_target_now(target_guard);
+                }
+            }
+            match observation {
                 app_detector::cache::TargetObservation::Matched => None,
                 app_detector::cache::TargetObservation::Changed => Some(crate::error::UserError {
                     code: "output_target_changed".into(),
@@ -4719,15 +4833,11 @@ impl PipelineHandle {
                         captured_field = target_guard.focused_field.is_some(),
                         "Could not verify the original output target"
                     );
-                    let details =
-                        if cfg!(target_os = "macos") && target_guard.focused_field.is_none() {
-                            "No focused text field could be verified when recording started."
-                        } else {
-                            "The original input target could not be verified before output."
-                        };
                     Some(crate::error::UserError {
                         code: "output_fallback_clipboard".into(),
-                        details: Some(details.into()),
+                        details: Some(
+                            "The original input target could not be verified before output.".into(),
+                        ),
                         retry_count: 0,
                     })
                 }

@@ -23,6 +23,10 @@ export type CapsuleAlertKind =
   | 'update_available'
   | 'dictionary_auto_added'
   | 'dictionary_word_removed'
+  | 'last_output'
+  | 'improve_busy'
+  | 'improve_preview'
+  | 'improve_error'
 
 export interface CapsuleAlert {
   kind: CapsuleAlertKind
@@ -59,6 +63,10 @@ export const ALERT_DURATION_MS: Record<CapsuleAlertKind, number | null> = {
   update_available: null,
   dictionary_auto_added: 5000,
   dictionary_word_removed: 2000,
+  last_output: 12000,
+  improve_busy: null,
+  improve_preview: null,
+  improve_error: 5000,
 }
 
 export const PRESS_TO_FINISH_COOLDOWN_MS = 48 * 60 * 60 * 1000

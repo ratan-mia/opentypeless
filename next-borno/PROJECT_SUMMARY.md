@@ -60,6 +60,10 @@ Regenerate them after every migration.
 - **OpenRouter** is the first and default AI writing provider, sending the `X-Title: Next Borno` header.
 - Default model changed from `google/gemini-2.5-flash` (removed by OpenRouter) to
   `anthropic/claude-haiku-5.5`. Saved settings are moved over automatically.
+- **Improve this text (MVP):** silent Grammarly-style rewrite for selected typed text (Improve
+  hotkey) and last dictation output (capsule **Improve** → preview Replace / Copy / Dismiss).
+  Uses `llm_improve_model`, default `deepseek/deepseek-v4.1-flash`, with a Models → Writing
+  switcher backed by `openrouter_writing_models`. Ask / polish keep using `llm_model` (Haiku).
 
 ### Screens redesigned
 

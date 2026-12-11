@@ -184,6 +184,66 @@ export type Database = {
           },
         ]
       }
+      openrouter_speech_models: {
+        Row: {
+          completion_price_label: string
+          id: string
+          is_free: boolean
+          name: string
+          price_sort: number
+          prompt_price_label: string
+          updated_at: string
+        }
+        Insert: {
+          completion_price_label?: string
+          id: string
+          is_free?: boolean
+          name: string
+          price_sort?: number
+          prompt_price_label?: string
+          updated_at?: string
+        }
+        Update: {
+          completion_price_label?: string
+          id?: string
+          is_free?: boolean
+          name?: string
+          price_sort?: number
+          prompt_price_label?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      openrouter_writing_models: {
+        Row: {
+          completion_price_label: string
+          id: string
+          is_free: boolean
+          name: string
+          price_sort: number
+          prompt_price_label: string
+          updated_at: string
+        }
+        Insert: {
+          completion_price_label?: string
+          id: string
+          is_free?: boolean
+          name: string
+          price_sort?: number
+          prompt_price_label?: string
+          updated_at?: string
+        }
+        Update: {
+          completion_price_label?: string
+          id?: string
+          is_free?: boolean
+          name?: string
+          price_sort?: number
+          prompt_price_label?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       job_matches: {
         Row: {
           analysis: Json

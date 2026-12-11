@@ -6,6 +6,8 @@ import { safeAlertWord, useCapsuleAlertStore } from '../../stores/capsuleAlertSt
 import {
   abortAskDictation,
   abortRecording,
+  applyImprovedText,
+  improveText,
   recoverUnfinishedTake,
   removeDictionaryEntry,
 } from '../../lib/tauri'
@@ -72,6 +74,30 @@ export function CapsuleAlertBubble() {
           text={alert.text ?? ''}
           onClose={() => useCapsuleAlertStore.getState().dismissById(alert.id)}
         />
+      )}
+      {alert.kind === 'last_output' && (
+        <LastOutput
+          key={alert.id}
+          alertId={alert.id}
+          text={alert.text ?? ''}
+          onClose={() => useCapsuleAlertStore.getState().dismissById(alert.id)}
+        />
+      )}
+      {alert.kind === 'improve_busy' && (
+        <div className="capsule-alert px-3 py-2 text-[13px]">{t('capsule.alerts.improving')}</div>
+      )}
+      {alert.kind === 'improve_preview' && (
+        <ImprovePreview
+          key={alert.id}
+          alertId={alert.id}
+          payload={alert.text ?? ''}
+          onClose={() => useCapsuleAlertStore.getState().dismissById(alert.id)}
+        />
+      )}
+      {alert.kind === 'improve_error' && (
+        <div className="capsule-alert px-3 py-2 text-[13px]">
+          {alert.text?.trim() || t('capsule.alerts.improveError')}
+        </div>
       )}
       {alert.kind === 'transcript_cancelled' && (
         <TranscriptCancelled alertId={alert.id} historyId={alert.entryId} />
@@ -537,6 +563,7 @@ function CopyLastTranscript({
   const [copied, setCopied] = useState(false)
   const copying = useRef(false)
   const [busy, setBusy] = useState(false)
+  const [improving, setImproving] = useState(false)
   const preview = textPreview(text, 32)
 
   const copy = async () => {
@@ -551,6 +578,28 @@ function CopyLastTranscript({
     } finally {
       copying.current = false
       setBusy(false)
+    }
+  }
+
+  const improve = async () => {
+    if (improving || useCapsuleAlertStore.getState().alert?.id !== alertId) return
+    setImproving(true)
+    useCapsuleAlertStore.getState().show('improve_busy')
+    try {
+      const result = await improveText(text)
+      useCapsuleAlertStore
+        .getState()
+        .show('improve_preview', JSON.stringify({ original: result.original, improved: result.improved }))
+    } catch (error) {
+      console.error('Failed to improve transcript:', error)
+      useCapsuleAlertStore
+        .getState()
+        .show(
+          'improve_error',
+          error instanceof Error ? error.message : t('capsule.alerts.improveError'),
+        )
+    } finally {
+      setImproving(false)
     }
   }
 
@@ -569,14 +618,192 @@ function CopyLastTranscript({
         {t('capsule.alerts.copyLastTitle')}
       </div>
       <p className="mt-1 text-[13px] text-white/80">“{preview}”</p>
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          disabled={busy || improving}
+          onClick={() => void copy()}
+          className="rounded-[8px] border-none bg-white/12 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-white/20"
+        >
+          {copied ? t('capsule.alerts.copied') : t('capsule.alerts.copy')}
+        </button>
+        <button
+          type="button"
+          disabled={busy || improving || !text.trim()}
+          onClick={() => void improve()}
+          className="rounded-[8px] border-none bg-accent/90 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-accent"
+        >
+          {t('capsule.alerts.improve')}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function LastOutput({
+  alertId,
+  text,
+  onClose,
+}: {
+  alertId: number
+  text: string
+  onClose: () => void
+}) {
+  const { t } = useTranslation()
+  const [improving, setImproving] = useState(false)
+  const preview = textPreview(text, 32)
+
+  const improve = async () => {
+    if (improving || useCapsuleAlertStore.getState().alert?.id !== alertId) return
+    setImproving(true)
+    useCapsuleAlertStore.getState().show('improve_busy')
+    try {
+      const result = await improveText(text)
+      useCapsuleAlertStore
+        .getState()
+        .show(
+          'improve_preview',
+          JSON.stringify({ original: result.original, improved: result.improved }),
+        )
+    } catch (error) {
+      console.error('Failed to improve last output:', error)
+      useCapsuleAlertStore
+        .getState()
+        .show(
+          'improve_error',
+          error instanceof Error ? error.message : t('capsule.alerts.improveError'),
+        )
+    } finally {
+      setImproving(false)
+    }
+  }
+
+  return (
+    <div className="capsule-alert relative min-w-[280px] px-4 pb-3 pt-3 text-center">
       <button
         type="button"
-        disabled={busy}
-        onClick={() => void copy()}
-        className="mt-2 rounded-[8px] border-none bg-white/12 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-white/20"
+        aria-label={t('common.close')}
+        onClick={onClose}
+        className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-none bg-transparent text-white/60 cursor-pointer hover:bg-white/10 hover:text-white"
       >
-        {copied ? t('capsule.alerts.copied') : t('capsule.alerts.copy')}
+        <X size={14} />
       </button>
+      <div className="text-[14px] font-semibold">{t('capsule.alerts.lastOutputTitle')}</div>
+      <p className="mt-1 text-[13px] text-white/80">“{preview}”</p>
+      <button
+        type="button"
+        disabled={improving || !text.trim()}
+        onClick={() => void improve()}
+        className="mt-2 rounded-[8px] border-none bg-accent/90 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-accent"
+      >
+        {t('capsule.alerts.improve')}
+      </button>
+    </div>
+  )
+}
+
+function parseImprovePreview(payload: string): { original: string; improved: string } {
+  try {
+    const parsed = JSON.parse(payload) as { original?: unknown; improved?: unknown }
+    return {
+      original: typeof parsed.original === 'string' ? parsed.original : '',
+      improved: typeof parsed.improved === 'string' ? parsed.improved : payload,
+    }
+  } catch {
+    return { original: '', improved: payload }
+  }
+}
+
+function ImprovePreview({
+  alertId,
+  payload,
+  onClose,
+}: {
+  alertId: number
+  payload: string
+  onClose: () => void
+}) {
+  const { t } = useTranslation()
+  const { original, improved } = parseImprovePreview(payload)
+  const [copied, setCopied] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const preview = textPreview(improved, 72)
+
+  const stillCurrent = () => useCapsuleAlertStore.getState().alert?.id === alertId
+
+  const copy = async () => {
+    if (busy || !stillCurrent()) return
+    setBusy(true)
+    try {
+      await writeText(improved)
+      if (stillCurrent()) setCopied(true)
+    } catch (error) {
+      console.error('Failed to copy improved text:', error)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const replace = async () => {
+    if (busy || !stillCurrent()) return
+    setBusy(true)
+    try {
+      await applyImprovedText(improved)
+      if (stillCurrent()) onClose()
+    } catch (error) {
+      console.error('Failed to replace with improved text:', error)
+      useCapsuleAlertStore
+        .getState()
+        .show(
+          'improve_error',
+          error instanceof Error ? error.message : t('capsule.alerts.improveError'),
+        )
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="capsule-alert relative min-w-[320px] max-w-[440px] px-4 pb-3 pt-3 text-center">
+      <button
+        type="button"
+        aria-label={t('common.close')}
+        onClick={onClose}
+        className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-none bg-transparent text-white/60 cursor-pointer hover:bg-white/10 hover:text-white"
+      >
+        <X size={14} />
+      </button>
+      <div className="text-[14px] font-semibold">{t('capsule.alerts.improveTitle')}</div>
+      {original.trim() && (
+        <p className="mt-1 text-[12px] text-white/55 line-through">{textPreview(original, 48)}</p>
+      )}
+      <p className="mt-1 text-[13px] text-white/90">“{preview}”</p>
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void replace()}
+          className="rounded-[8px] border-none bg-accent/90 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-accent"
+        >
+          {t('capsule.alerts.improveReplace')}
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void copy()}
+          className="rounded-[8px] border-none bg-white/12 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-white/20"
+        >
+          {copied ? t('capsule.alerts.copied') : t('capsule.alerts.copy')}
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={onClose}
+          className="rounded-[8px] border-none bg-transparent px-3 py-1.5 text-[13px] font-medium text-white/70 cursor-pointer hover:bg-white/10 hover:text-white"
+        >
+          {t('capsule.alerts.improveDismiss')}
+        </button>
+      </div>
     </div>
   )
 }

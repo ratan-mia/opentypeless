@@ -1,6 +1,7 @@
 use crate::credentials::{resolve_config_secret, SystemCredentialVault};
 use crate::SessionTokenStore;
 use crate::{api_base_url, with_desktop_client_version};
+use tauri::Manager;
 
 fn ensure_model_configuration_window(label: &str) -> Result<(), String> {
     if label == "main" {
@@ -1075,5 +1076,183 @@ async fn benchmark_error_message(response: reqwest::Response, api_key: &str) -> 
         format!("HTTP {status}")
     } else {
         format!("HTTP {status}: {details}")
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImproveTextResult {
+    pub original: String,
+    pub improved: String,
+    pub model: String,
+}
+
+fn resolve_improve_source_text(text: Option<String>) -> Result<String, String> {
+    let trimmed = text.unwrap_or_default();
+    if !trimmed.trim().is_empty() {
+        return Ok(trimmed);
+    }
+    let captured = crate::selection::capture_selected_text_checked()
+        .map_err(|error| format!("Could not read the selected text ({error:?})"))?
+        .unwrap_or_default();
+    if captured.trim().is_empty() {
+        return Err("Select some text first, then press Improve.".to_string());
+    }
+    Ok(captured)
+}
+
+fn improve_model_id(config: &crate::storage::AppConfig) -> String {
+    let configured = config.llm_improve_model.trim();
+    if configured.is_empty() {
+        crate::storage::OPENROUTER_IMPROVE_MODEL.to_string()
+    } else {
+        configured.to_string()
+    }
+}
+
+fn improve_voice_intent() -> crate::voice_intent::VoiceIntent {
+    crate::voice_intent::VoiceIntent::from_parts(
+        crate::voice_intent::VoiceIntentKind::RewriteSelection,
+        crate::voice_intent::VoiceOutputPlacement::ReplaceSelection,
+        1.0,
+        None,
+        None,
+        None,
+        None,
+    )
+    .expect("rewrite selection intent is valid")
+}
+
+/// Shared improve implementation for the Tauri command and Improve hotkey.
+pub async fn improve_text_inner(
+    text: Option<String>,
+    handle: &tauri::AppHandle,
+) -> Result<ImproveTextResult, String> {
+    let original = resolve_improve_source_text(text)?;
+    let config = handle
+        .state::<crate::storage::ConfigManager>()
+        .load()
+        .await
+        .map_err(|error| error.to_string())?;
+
+    let model = improve_model_id(&config);
+    if config.llm_provider == "cloud" {
+        return Err(
+            "Improve this text needs your own OpenRouter (or other) writing key.".to_string(),
+        );
+    }
+
+    let api_key = crate::credentials::resolve_llm_config_secret(
+        &config,
+        &crate::credentials::SystemCredentialVault,
+    )
+    .map_err(|error| error.to_string())?;
+
+    if !crate::llm::has_usable_provider_credentials(&config.llm_provider, &api_key) {
+        return Err(
+            "Configure an AI writing provider and API key before improving text.".to_string(),
+        );
+    }
+
+    let llm_config = crate::llm::LlmConfig {
+        provider: config.llm_provider.clone(),
+        api_key,
+        model: model.clone(),
+        base_url: config.llm_base_url.clone(),
+        max_tokens: 4096,
+        temperature: 0.3,
+    };
+
+    let context = crate::app_detector::types::ContextProfileSummary {
+        profile_id: "general.native".to_string(),
+        family: crate::app_detector::types::ContextFamily::General,
+        app_label: "Improve".to_string(),
+        icon_key: "general".to_string(),
+        override_id: None,
+        browser_access_status: crate::app_detector::types::BrowserAccessStatus::NotApplicable,
+        browser_target: None,
+    };
+
+    let request = crate::llm::PolishRequest {
+        preferred_language: config.ui_language.clone(),
+        language_variants: config.language_variants.clone(),
+        raw_text: crate::llm::prompt::IMPROVE_TEXT_INSTRUCTION.to_string(),
+        context,
+        dictionary: Vec::new(),
+        correction_rules: Vec::new(),
+        polish_style: "clean".to_string(),
+        personal_style_prompt: String::new(),
+        mapped_scene_prompt: String::new(),
+        active_scene_prompt: crate::llm::prompt::improve_text_system_addon().to_string(),
+        polish_custom_prompt: String::new(),
+        translate_enabled: false,
+        target_lang: config.target_lang.clone(),
+        selected_text: Some(original.clone()),
+        operation_id: Some(synthetic_operation_id()),
+        voice_intent: improve_voice_intent(),
+    };
+
+    let client = handle
+        .try_state::<reqwest::Client>()
+        .map(|state| state.inner().clone());
+    let provider = crate::llm::create_provider(&config.llm_provider, client);
+    let response = provider
+        .polish(&llm_config, &request, None)
+        .await
+        .map_err(|error| error.to_string())?;
+    let improved = response.polished_text.trim().to_string();
+    if improved.is_empty() {
+        return Err("The model returned empty improved text.".to_string());
+    }
+
+    Ok(ImproveTextResult {
+        original,
+        improved,
+        model,
+    })
+}
+
+/// Silent Grammarly-style improve: rewrite selected or provided text with `llm_improve_model`.
+#[tauri::command]
+pub async fn improve_text(
+    app: tauri::AppHandle,
+    text: Option<String>,
+) -> Result<ImproveTextResult, String> {
+    improve_text_inner(text, &app).await
+}
+
+/// Replace the current selection (or paste at caret) with improved text.
+#[tauri::command]
+pub async fn apply_improved_text(app: tauri::AppHandle, text: String) -> Result<(), String> {
+    crate::improve::apply_improved_text_inner(&app, &text).await
+}
+
+#[cfg(test)]
+mod improve_tests {
+    use super::*;
+
+    #[test]
+    fn improve_model_falls_back_to_deepseek_flash() {
+        let mut config = crate::storage::AppConfig::default();
+        config.llm_improve_model = String::new();
+        assert_eq!(
+            improve_model_id(&config),
+            crate::storage::OPENROUTER_IMPROVE_MODEL
+        );
+        config.llm_improve_model = "qwen/qwen3.7-flash".to_string();
+        assert_eq!(improve_model_id(&config), "qwen/qwen3.7-flash");
+    }
+
+    #[test]
+    fn improve_voice_intent_is_replace_selection() {
+        let intent = improve_voice_intent();
+        assert_eq!(
+            intent.kind,
+            crate::voice_intent::VoiceIntentKind::RewriteSelection
+        );
+        assert_eq!(
+            intent.placement,
+            crate::voice_intent::VoiceOutputPlacement::ReplaceSelection
+        );
     }
 }

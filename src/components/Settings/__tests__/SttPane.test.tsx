@@ -7,6 +7,16 @@ import * as tauri from '../../../lib/tauri'
 // Mock Tauri
 vi.mock('../../../lib/tauri')
 
+vi.mock('../../../lib/openrouterSpeechModels', async () => {
+  const actual = await vi.importActual<typeof import('../../../lib/openrouterSpeechModels')>(
+    '../../../lib/openrouterSpeechModels',
+  )
+  return {
+    ...actual,
+    loadOpenRouterSpeechModels: vi.fn(async () => actual.OPENROUTER_SPEECH_MODELS_FALLBACK),
+  }
+})
+
 // Mock i18n
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -92,8 +102,13 @@ vi.mock('react-i18next', () => ({
         'modelsPage.pickProvider': 'Choose how Next Borno hears you',
         'modelsPage.recommended': 'Recommended',
         'modelsPage.openrouterSpeechHint':
-          'Uses Whisper Large V3 through OpenRouter. One key can also power AI writing.',
+          'Pick a transcription model. Most prices are per minute of audio (OpenRouter). One key can also power AI writing.',
         'modelsPage.openrouterSpeechModel': 'Speech model',
+        'modelsPage.openrouterSpeechFree': 'Free',
+        'modelsPage.openrouterSpeechPrice': '{{price}}',
+        'modelsPage.priceCurrency': 'Price currency',
+        'modelsPage.priceCurrencyHint':
+          'Convert listed speech prices for display. Billing on OpenRouter stays in USD.',
         'modelsPage.useWritingKey': 'Use AI writing key',
       }
       return Object.entries(values ?? {}).reduce(
@@ -114,6 +129,7 @@ const mockAppStore = {
     stt_custom_preset: 'speaches',
     stt_custom_base_url: 'http://localhost:8000/v1',
     stt_custom_model: 'Systran/faster-whisper-large-v3',
+    stt_model: 'openai/whisper-large-v3-turbo',
     stt_volcengine_resource_id: 'volc.seedasr.sauc.duration',
     stt_aliyun_qwen_region: 'china-mainland' as 'china-mainland' | 'international',
     recording_limit_mode: 'auto' as 'auto' | 'custom',
@@ -429,6 +445,57 @@ describe('SttPane', () => {
         },
       )
       expect(screen.getByRole('radio', { name: /OpenRouter/i })).toBeInTheDocument()
+    })
+
+    it('shows OpenRouter speech models with prices and saves the selection', async () => {
+      mockAppStore.config.stt_provider = 'openrouter'
+      mockAppStore.config.stt_model = 'openai/whisper-large-v3'
+
+      render(<SttPane />)
+
+      const speechModel = await screen.findByRole('combobox', { name: 'Speech model' })
+      expect(selectedValue(speechModel)).toBe('openai/whisper-large-v3')
+      expect(selectOptions(speechModel)).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            value: 'openai/whisper-large-v3',
+            label: expect.stringMatching(/Whisper Large V3.*\$0\.00045\/min/),
+          }),
+          expect.objectContaining({
+            value: 'fish-audio/transcribe-2-pro:free',
+            label: expect.stringMatching(/Free/),
+          }),
+        ]),
+      )
+      expect(screen.getByText('openai/whisper-large-v3')).toBeInTheDocument()
+      expect(screen.getAllByText('$0.00045/min').length).toBeGreaterThan(0)
+
+      chooseOption(speechModel, 'openai/whisper-large-v3-turbo')
+
+      expect(mockAppStore.updateConfig).toHaveBeenCalledWith({
+        stt_model: 'openai/whisper-large-v3-turbo',
+      })
+    })
+
+    it('lets users switch the speech price display currency', async () => {
+      mockAppStore.config.stt_provider = 'openrouter'
+      mockAppStore.config.stt_model = 'openai/whisper-1'
+      localStorage.setItem('nextborno.priceDisplayCurrency', 'USD')
+      localStorage.setItem(
+        'nextborno.usdFxRates',
+        JSON.stringify({ fetchedAt: Date.now(), rates: { USD: 1, BDT: 100, EUR: 1 } }),
+      )
+
+      render(<SttPane />)
+
+      const currency = await screen.findByRole('combobox', { name: 'Price currency' })
+      expect(selectedValue(currency)).toBe('USD')
+      chooseOption(currency, 'BDT')
+      expect(localStorage.getItem('nextborno.priceDisplayCurrency')).toBe('BDT')
+      expect(selectedValue(currency)).toBe('BDT')
+      await waitFor(() => {
+        expect(screen.getAllByText(/৳0\.6\/min|BDT\s*0\.6\/min/).length).toBeGreaterThan(0)
+      })
     })
 
     it('lists Volcengine Doubao realtime ASR as an STT provider', () => {

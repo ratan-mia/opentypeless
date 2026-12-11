@@ -70,12 +70,19 @@ describe('home quick settings', () => {
     expect(useAppStore.getState().config.insertion_strategy).toBe('clipboardPaste')
     chooseOption(screen.getByRole('combobox', { name: 'generalPane.outputMode' }), 'auto')
     expect(useAppStore.getState().config.insertion_strategy).toBe('auto')
+    expect(useAppStore.getState().config.streaming_insert_enabled).toBe(true)
+    expect(
+      screen.getByRole('switch', { name: 'generalPane.streamingInsert' }),
+    ).toBeInTheDocument()
     chooseOption(
       screen.getByRole('combobox', { name: 'generalPane.outputMode' }),
       'clipboardCopyOnly',
     )
     expect(useAppStore.getState().config.insertion_strategy).toBe('clipboardCopyOnly')
     expect(useAppStore.getState().config.output_mode).toBe('clipboard')
+    expect(
+      screen.queryByRole('switch', { name: 'generalPane.streamingInsert' }),
+    ).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'settings.microphone' }))
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'microphoneDialog.cancel' }))

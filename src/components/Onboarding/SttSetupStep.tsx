@@ -103,6 +103,13 @@ export function SttSetupStep() {
           selectedProvider === 'volcengine-doubao' ? config.stt_volcengine_resource_id : undefined,
           selectedProvider === 'aliyun-qwen3-asr' ? config.stt_aliyun_qwen_region : undefined,
         )
+      } else if (selectedProvider === 'openrouter') {
+        ok = await testSttConnection(
+          config.stt_api_key,
+          selectedProvider,
+          undefined,
+          config.stt_model || undefined,
+        )
       } else {
         ok = await testSttConnection(config.stt_api_key, selectedProvider)
       }

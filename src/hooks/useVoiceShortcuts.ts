@@ -1,7 +1,7 @@
 import { isMacPlatform, isWindowsPlatform, useAppStore } from '../stores/appStore'
 import type { ShortcutBinding } from '../stores/appStore'
 
-export type VoiceShortcutRole = 'dictation' | 'ask' | 'translate' | 'pasteLast'
+export type VoiceShortcutRole = 'dictation' | 'ask' | 'translate' | 'pasteLast' | 'editSelection'
 
 export function useVoiceShortcuts() {
   const hotkeys = useAppStore((s) => s.config.hotkeys)
@@ -14,8 +14,9 @@ export function useVoiceShortcuts() {
     ask: hotkeys.askBindings ?? (hotkeys.ask ? [hotkeys.ask] : []),
     translate: hotkeys.translateBindings ?? (hotkeys.translate ? [hotkeys.translate] : []),
     pasteLast: hotkeys.pasteLast ? [hotkeys.pasteLast] : [],
+    editSelection: hotkeys.editSelection ? [hotkeys.editSelection] : [],
   }
-  const secondary = [hotkeys.editSelection, hotkeys.switchScene, hotkeys.openApp].filter(
+  const secondary = [hotkeys.switchScene, hotkeys.openApp].filter(
     (binding): binding is ShortcutBinding => Boolean(binding),
   )
 
@@ -24,6 +25,7 @@ export function useVoiceShortcuts() {
     ...(role === 'ask' ? [] : bindings.ask),
     ...(role === 'translate' ? [] : bindings.translate),
     ...(role === 'pasteLast' ? [] : bindings.pasteLast),
+    ...(role === 'editSelection' ? [] : bindings.editSelection),
     ...secondary,
   ]
 
@@ -44,6 +46,7 @@ export function useVoiceShortcuts() {
         ? [{ value: 'RightAlt+RightShift', label: 'Right Alt + Right Shift' }]
         : [],
     pasteLast: [],
+    editSelection: [],
   }
 
   const setBindings = (role: VoiceShortcutRole, next: ShortcutBinding[]) => {
@@ -58,6 +61,12 @@ export function useVoiceShortcuts() {
     } else if (role === 'translate') {
       nextHotkeys.translateBindings = next
       nextHotkeys.translate = next[0] ?? null
+    } else if (role === 'editSelection') {
+      nextHotkeys.editSelection = next[0] ?? null
+      if (next[0]) {
+        updateConfig({ hotkeys: nextHotkeys, selected_text_enabled: true })
+        return
+      }
     } else {
       nextHotkeys.pasteLast = next[0] ?? null
     }

@@ -351,6 +351,7 @@ impl Default for HotkeyConfig {
         config.translate = default_translate_hotkey().and_then(ShortcutBinding::from_hotkey);
         config.translate_bindings = config.translate.clone().into_iter().collect();
         config.paste_last = ShortcutBinding::from_hotkey(default_paste_last_hotkey());
+        config.edit_selection = ShortcutBinding::from_hotkey(default_improve_hotkey());
         config
     }
 }
@@ -533,6 +534,8 @@ fn normalize_translation_code(value: &str) -> Option<String> {
 
 /// Default OpenRouter model for AI writing (fast, inexpensive, good with Bangla and Banglish).
 pub const OPENROUTER_DEFAULT_MODEL: &str = "anthropic/claude-haiku-5.5";
+/// Default OpenRouter model for Improve this text (Grammarly-style rewrite).
+pub const OPENROUTER_IMPROVE_MODEL: &str = "deepseek/deepseek-v4.1-flash";
 /// OpenRouter models that are no longer served and are replaced on load.
 const RETIRED_OPENROUTER_MODELS: &[&str] = &["google/gemini-2.5-flash"];
 
@@ -546,11 +549,15 @@ pub struct AppConfig {
     pub stt_custom_preset: String,
     pub stt_custom_base_url: String,
     pub stt_custom_model: String,
+    /// Selected speech model id for providers that expose a catalog (OpenRouter).
+    pub stt_model: String,
     pub stt_volcengine_resource_id: String,
     pub stt_aliyun_qwen_region: String,
     pub llm_provider: String,
     pub llm_api_key: String,
     pub llm_model: String,
+    /// Model used for silent Improve-this-text / selected-text rewrite.
+    pub llm_improve_model: String,
     pub llm_base_url: String,
     pub polish_enabled: bool,
     pub context_adaptation_enabled: bool,
@@ -612,6 +619,7 @@ impl Default for AppConfig {
             stt_custom_preset: crate::stt::config::CUSTOM_WHISPER_PRESET_SPEACHES.to_string(),
             stt_custom_base_url: crate::stt::config::DEFAULT_CUSTOM_WHISPER_BASE_URL.to_string(),
             stt_custom_model: crate::stt::config::DEFAULT_CUSTOM_WHISPER_MODEL.to_string(),
+            stt_model: "openai/whisper-large-v3-turbo".to_string(),
             stt_volcengine_resource_id: crate::stt::volcengine::VOLCENGINE_SEEDASR_RESOURCE_ID
                 .to_string(),
             stt_aliyun_qwen_region:
@@ -619,6 +627,7 @@ impl Default for AppConfig {
             llm_provider: "openrouter".to_string(),
             llm_api_key: String::new(),
             llm_model: OPENROUTER_DEFAULT_MODEL.to_string(),
+            llm_improve_model: OPENROUTER_IMPROVE_MODEL.to_string(),
             llm_base_url: "https://openrouter.ai/api/v1".to_string(),
             polish_enabled: true,
             context_adaptation_enabled: true,
@@ -989,6 +998,13 @@ impl AppConfig {
         } else {
             config.sync_legacy_hotkey_fields_from_typed();
         }
+        // Seed Improve hotkey for installs that predate the Grammarly-style feature.
+        if config.hotkeys.edit_selection.is_none() {
+            config.hotkeys.edit_selection = ShortcutBinding::from_hotkey(default_improve_hotkey());
+        }
+        if config.llm_improve_model.trim().is_empty() {
+            config.llm_improve_model = OPENROUTER_IMPROVE_MODEL.to_string();
+        }
         config.normalize_values();
         Ok(config)
     }
@@ -1043,6 +1059,17 @@ fn default_paste_last_hotkey() -> &'static str {
     #[cfg(not(target_os = "macos"))]
     {
         "Ctrl+Shift+V"
+    }
+}
+
+fn default_improve_hotkey() -> &'static str {
+    #[cfg(target_os = "macos")]
+    {
+        "Ctrl+Command+I"
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        "Ctrl+Shift+I"
     }
 }
 

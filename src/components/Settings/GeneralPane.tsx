@@ -132,6 +132,11 @@ export function GeneralPane() {
       title: t('shortcuts.pasteLastTitle'),
       description: t('shortcuts.pasteLastDesc'),
     },
+    {
+      role: 'editSelection',
+      title: t('shortcuts.improveTitle'),
+      description: t('shortcuts.improveDesc'),
+    },
   ]
 
   return (
@@ -145,7 +150,7 @@ export function GeneralPane() {
                 bindings={bindings[row.role]}
                 otherBindings={otherBindings(row.role)}
                 required={row.required}
-                maxBindings={row.role === 'pasteLast' ? 1 : 4}
+                maxBindings={row.role === 'pasteLast' || row.role === 'editSelection' ? 1 : 4}
                 presets={specialOptions[row.role]}
                 onChange={(next, recorded) => {
                   setBindings(row.role, next)
@@ -316,6 +321,7 @@ export function GeneralPane() {
               updateConfig({
                 output_mode: strategy === 'auto' ? 'keyboard' : 'clipboard',
                 insertion_strategy: strategy,
+                ...(strategy === 'auto' ? { streaming_insert_enabled: true } : {}),
               })
             }}
           />
@@ -325,6 +331,21 @@ export function GeneralPane() {
               <SettingsNotice>{t('settings.waylandClipboardCopyOnly')}</SettingsNotice>
             )}
         </SettingsRow>
+        {config.insertion_strategy !== 'clipboardCopyOnly' &&
+          config.insertion_strategy !== 'clipboardPaste' && (
+            <SettingsRow
+              title={t('generalPane.streamingInsert')}
+              description={t('generalPane.streamingInsertDesc')}
+            >
+              <div className="flex justify-end">
+                <Toggle
+                  ariaLabel={t('generalPane.streamingInsert')}
+                  checked={config.streaming_insert_enabled}
+                  onChange={(checked) => updateConfig({ streaming_insert_enabled: checked })}
+                />
+              </div>
+            </SettingsRow>
+          )}
         <SettingsRow
           title={t('generalPane.hideCapsule')}
           description={t('generalPane.hideCapsuleDesc')}

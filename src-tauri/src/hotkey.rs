@@ -1847,8 +1847,16 @@ pub(crate) fn handle_input_binding_event_at(
                 parent_binding_id,
             );
         }
-        HotkeyRole::TranslateSelection | HotkeyRole::EditSelection => {
-            if role == HotkeyRole::TranslateSelection && !owned_completion {
+        HotkeyRole::EditSelection => {
+            if event_state == ShortcutState::Pressed {
+                tauri::async_runtime::spawn(crate::improve::improve_selection_from_hotkey(
+                    handle,
+                ));
+            }
+            return event_state == ShortcutState::Pressed;
+        }
+        HotkeyRole::TranslateSelection => {
+            if !owned_completion {
                 if let Some(accepted) = handle_active_ask_input(
                     &handle,
                     binding_id,

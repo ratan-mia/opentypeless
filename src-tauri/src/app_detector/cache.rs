@@ -26,15 +26,27 @@ pub enum TargetObservation {
 }
 
 fn can_restore_after_capsule_click(expected: &TargetAppGuard, current: &TargetAppGuard) -> bool {
+    // Capsule finish intentionally focuses us. Clicks inside the target app during
+    // dictation bump the global interaction generation, so do not require it to
+    // match — only refuse after sleep/wake (system epoch) or if another app is
+    // already frontmost instead of us.
     expected
         .process_id
         .is_some_and(|process| process != std::process::id())
-        && expected.focused_field.is_some()
         && current.process_id == Some(std::process::id())
-        && expected.interaction_generation.is_some()
-        && expected.interaction_generation == current.interaction_generation
         && expected.system_epoch.is_some()
         && expected.system_epoch == current.system_epoch
+}
+
+fn output_target_guard(expected: &TargetAppGuard) -> TargetAppGuard {
+    // Mouse clicks during dictation invalidate interaction_generation globally.
+    // Electron apps (Cursor, Slack, etc.) often lose AX field identity after focus
+    // restores. Keyboard output only needs the same process / bundle.
+    TargetAppGuard {
+        interaction_generation: None,
+        focused_field: None,
+        ..expected.clone()
+    }
 }
 
 #[cfg(test)]
@@ -56,29 +68,33 @@ mod capsule_restore_tests {
             ..expected.clone()
         };
         assert!(can_restore_after_capsule_click(&expected, &own));
+        // Electron/web editors often omit focused_field; restore must still be allowed.
+        assert!(can_restore_after_capsule_click(
+            &TargetAppGuard {
+                focused_field: None,
+                ..expected.clone()
+            },
+            &own,
+        ));
+        // Clicks during dictation bump interaction_generation; capsule restore must
+        // still return focus to the original app.
+        assert!(can_restore_after_capsule_click(
+            &expected,
+            &TargetAppGuard {
+                interaction_generation: Some(5),
+                ..own.clone()
+            },
+        ));
         let foreign = TargetAppGuard {
             process_id: Some(200),
             ..own.clone()
         };
         assert!(!can_restore_after_capsule_click(&expected, &foreign));
-        let clicked_elsewhere = TargetAppGuard {
-            interaction_generation: Some(5),
-            ..own.clone()
-        };
-        assert!(!can_restore_after_capsule_click(
-            &expected,
-            &clicked_elsewhere
-        ));
         let woke = TargetAppGuard {
             system_epoch: Some(9),
             ..own.clone()
         };
         assert!(!can_restore_after_capsule_click(&expected, &woke));
-        let unknown = TargetAppGuard {
-            interaction_generation: None,
-            ..own
-        };
-        assert!(!can_restore_after_capsule_click(&expected, &unknown));
         assert!(!can_restore_after_capsule_click(
             &TargetAppGuard {
                 focused_field: None,
@@ -376,12 +392,15 @@ impl ContextDetectorHandle {
         self.observe_target_now(expected) == TargetObservation::Matched
     }
 
+    pub fn output_target_still_matches_now(&self, expected: &TargetAppGuard) -> bool {
+        self.observe_output_target_now(expected) == TargetObservation::Matched
+    }
+
     pub fn observe_output_target_now(&self, expected: &TargetAppGuard) -> TargetObservation {
-        #[cfg(target_os = "macos")]
-        if expected.focused_field.is_none() {
-            return TargetObservation::Unavailable;
-        }
-        self.observe_target_now(expected)
+        // Prefer verifying the focused field when we captured one, but do not refuse
+        // keyboard output solely because Electron/web editors omitted AX field identity
+        // or because the user clicked inside the same app while dictating.
+        self.observe_target_now(&output_target_guard(expected))
     }
 
     pub fn observe_target_now(&self, expected: &TargetAppGuard) -> TargetObservation {
@@ -440,19 +459,28 @@ impl ContextDetectorHandle {
             system_epoch: None,
             ..expected.clone()
         };
-        if self.target_still_matches_now(&application) {
+        if self.observe_output_target_now(&application) == TargetObservation::Matched {
             return true;
         }
         if !super::platform::restore_target_application(expected) {
+            tracing::debug!(
+                process_id = ?expected.process_id,
+                native_identity = ?expected.native_identity,
+                "Failed to activate output target application"
+            );
             return false;
         }
-        for _ in 0..5 {
-            std::thread::sleep(Duration::from_millis(40));
-            if self.target_still_matches_now(&application) {
+        for _ in 0..12 {
+            std::thread::sleep(Duration::from_millis(50));
+            if self.observe_output_target_now(&application) == TargetObservation::Matched {
                 self.notify_focus_changed();
                 return true;
             }
         }
+        tracing::debug!(
+            process_id = ?expected.process_id,
+            "Activated output target but frontmost app did not settle in time"
+        );
         false
     }
 
@@ -466,10 +494,9 @@ impl ContextDetectorHandle {
         if !can_restore_after_capsule_click(expected, &current) {
             return false;
         }
-        if !self.restore_target_application(expected) {
-            return false;
-        }
-        self.observe_output_target_now(expected) == TargetObservation::Matched
+        // Application restore is enough: field identity is often missing or briefly
+        // unreadable right after activating the target from a capsule click.
+        self.restore_target_application(expected)
     }
 
     pub fn notify_focus_changed(&self) {

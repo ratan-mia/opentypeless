@@ -14,8 +14,8 @@ export interface CapsuleSize {
 export const CAPSULE_SIZES = {
   idle: { width: 40, height: 6 },
   starting: { width: 54, height: 12 },
-  recording: { width: 70, height: 34 },
-  recordingHandsFree: { width: 116, height: 34 },
+  recording: { width: 108, height: 40 },
+  recordingHandsFree: { width: 148, height: 40 },
   processing: { width: 92, height: 34 },
   processingWide: { width: 170, height: 34 },
   error: { width: 70, height: 34 },

@@ -498,6 +498,7 @@ describe('Settings tab 切换', () => {
     expect(screen.getByText('shortcuts.translateTitle')).toBeDefined()
     expect(screen.getByText('shortcuts.askTitle')).toBeDefined()
     expect(screen.getByText('shortcuts.pasteLastTitle')).toBeDefined()
+    expect(screen.getByText('shortcuts.improveTitle')).toBeDefined()
     expect(screen.getByText('generalPane.appearance')).toBeDefined()
     expect(screen.getByText('generalPane.launchAtLogin')).toBeDefined()
     expect(screen.getByLabelText('settings.tryAsk')).toBeDefined()
@@ -514,7 +515,7 @@ describe('Settings tab 切换', () => {
       expect(row.children.length, row.textContent ?? '').toBe(2)
     }
   })
-  it('keeps all four shortcut editors inside the migrated scrolling settings pane', () => {
+  it('keeps all five shortcut editors inside the migrated scrolling settings pane', () => {
     renderSettings()
     const navigation = screen.getByRole('navigation', { name: 'settingsModal.title' })
     expect(within(navigation).getAllByRole('button')).toHaveLength(5)
@@ -523,6 +524,7 @@ describe('Settings tab 切换', () => {
       'shortcuts.translateTitle',
       'shortcuts.askTitle',
       'shortcuts.pasteLastTitle',
+      'shortcuts.improveTitle',
     ]) {
       const group = screen.getByRole('group', { name: label })
       expect(group.closest('.settings-dialog-content')).not.toBeNull()
@@ -545,6 +547,12 @@ describe('Settings tab 切换', () => {
   it('does not offer additional bindings for the single-binding paste-last role', () => {
     renderSettings()
     const group = screen.getByRole('group', { name: 'shortcuts.pasteLastTitle' })
+    expect(within(group).queryByRole('button', { name: 'shortcuts.addAnother' })).toBeNull()
+  })
+
+  it('does not offer additional bindings for the single-binding improve role', () => {
+    renderSettings()
+    const group = screen.getByRole('group', { name: 'shortcuts.improveTitle' })
     expect(within(group).queryByRole('button', { name: 'shortcuts.addAnother' })).toBeNull()
   })
 

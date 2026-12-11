@@ -7,6 +7,8 @@ import { useModalPopoverLayer } from './modalLayer'
 export interface SelectOption {
   value: string
   label: string
+  /** Secondary trailing text (e.g. price), kept visible when the label truncates. */
+  detail?: string
   disabled?: boolean
   leading?: React.ReactNode
 }
@@ -225,6 +227,11 @@ export function Select({
           </span>
         )}
         <span className="min-w-0 flex-1 truncate">{selected?.label ?? ''}</span>
+        {selected?.detail && (
+          <span className="shrink-0 text-[12px] tabular-nums text-text-tertiary">
+            {selected.detail}
+          </span>
+        )}
         <ChevronDown
           size={16}
           aria-hidden="true"
@@ -290,6 +297,15 @@ export function Select({
                       </span>
                     )}
                     <span className="min-w-0 flex-1 truncate">{option.label}</span>
+                    {option.detail && (
+                      <span
+                        className={`shrink-0 text-[12px] tabular-nums ${
+                          option.detail === 'Free' ? 'text-success' : 'text-text-tertiary'
+                        }`}
+                      >
+                        {option.detail}
+                      </span>
+                    )}
                     {isSelected && <Check size={14} className="shrink-0 text-text-primary" />}
                   </li>
                 )

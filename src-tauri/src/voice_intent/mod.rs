@@ -80,8 +80,13 @@ pub fn plan_voice_provider_work(
         provider_input,
         allow_streaming: mode == VoiceMode::Dictate
             && intent.kind == VoiceIntentKind::DictateInsert,
-        restore_target_before_insert: mode == VoiceMode::Ask
-            && intent.kind == VoiceIntentKind::DraftInsert,
+        // Capsule / Ask UI can steal focus before insert; restore so Type directly works.
+        restore_target_before_insert: matches!(
+            intent.kind,
+            VoiceIntentKind::DictateInsert
+                | VoiceIntentKind::DraftInsert
+                | VoiceIntentKind::TranslateInsert
+        ),
     }
 }
 
@@ -706,7 +711,7 @@ mod tests {
                 provider_calls: 1,
                 provider_input: Some("ordinary dictated text"),
                 allow_streaming: true,
-                restore_target: false,
+                restore_target: true,
             },
             Case {
                 mode: VoiceMode::Dictate,
@@ -716,7 +721,7 @@ mod tests {
                 provider_calls: 1,
                 provider_input: Some("a concise launch email"),
                 allow_streaming: false,
-                restore_target: false,
+                restore_target: true,
             },
             Case {
                 mode: VoiceMode::Dictate,
@@ -766,7 +771,7 @@ mod tests {
                 provider_calls: 1,
                 provider_input: Some("See you tomorrow"),
                 allow_streaming: false,
-                restore_target: false,
+                restore_target: true,
             },
             Case {
                 mode: VoiceMode::Translate,

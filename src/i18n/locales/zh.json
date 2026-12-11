@@ -519,7 +519,14 @@
       "poorNetworkTitle": "网络连接不佳",
       "retryToContinue": "未能完成写入，点击重试继续。",
       "sessionEndedTitle": "转录会话已结束",
-      "sessionEndedDesc": "当前语音服务每段最多支持 {{duration}}，开始新的一段即可继续。"
+      "sessionEndedDesc": "当前语音服务每段最多支持 {{duration}}，开始新的一段即可继续。",
+      "improve": "Improve",
+      "improving": "Improving…",
+      "improveTitle": "Improved text",
+      "improveReplace": "Replace",
+      "improveDismiss": "Dismiss",
+      "improveError": "Could not improve text",
+      "lastOutputTitle": "Last output"
     }
   },
   "settings": {
@@ -1432,7 +1439,10 @@
     "polishStyleDesc": "AI 改写你原话的程度。",
     "advanced": "高级",
     "connection": "连接",
-    "behavior": "写作"
+    "behavior": "写作",
+    "openrouterImproveModel": "Improve model",
+    "openrouterImproveHint": "Used when you press Improve on selected or dictated text. Ask and polish still use the AI writing model above.",
+    "openrouterImprovePrice": "{{price}}"
   },
   "shortcuts": {
     "addAnother": "添加另一个",
@@ -1456,7 +1466,9 @@
     "askTitle": "随便问",
     "askDesc": "按下开始和停止随便提问。",
     "pasteLastTitle": "粘贴上一条转录",
-    "pasteLastDesc": "把最近一次口述的内容再插入一次。"
+    "pasteLastDesc": "把最近一次口述的内容再插入一次。",
+    "improveTitle": "Improve this text",
+    "improveDesc": "Rewrite the selected text for grammar and clarity (no mic)."
   },
   "generalPane": {
     "language": "语言",

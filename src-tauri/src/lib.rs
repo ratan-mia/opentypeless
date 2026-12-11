@@ -35,6 +35,7 @@ mod native_dispatch_gate;
 pub mod native_hotkey;
 pub mod output;
 mod output_target_interaction;
+pub mod improve;
 pub mod paste_last;
 pub mod personalization;
 pub mod pipeline;
@@ -2406,6 +2407,8 @@ pub fn run() {
             commands::llm::get_llm_model_capability,
             commands::stt::bench_stt_connection,
             commands::llm::fetch_llm_models,
+            commands::llm::improve_text,
+            commands::llm::apply_improved_text,
             commands::history::get_history,
             commands::history::get_cloud_backup_history,
             commands::backup::get_cloud_backup_snapshot,

@@ -447,7 +447,7 @@ describe('Capsule bar views', () => {
     })
     const { container } = render(<Capsule />)
     expect(shell(container).dataset.capsuleStyle).toBe('pushToTalk')
-    expect(shell(container).style.width).toBe('70px')
+    expect(shell(container).style.width).toBe('108px')
     expect(screen.queryByRole('button', { name: 'capsule.finish' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'capsule.cancelRecording' })).toBeNull()
   })
@@ -455,7 +455,7 @@ describe('Capsule bar views', () => {
   it('shows cancel and finish controls while recording', async () => {
     useAppStore.setState({ pipelineState: 'recording', activeVoiceMode: 'dictate' })
     const { container } = render(<Capsule />)
-    expect(shell(container).style.width).toBe('116px')
+    expect(shell(container).style.width).toBe('148px')
 
     fireEvent.click(screen.getByRole('button', { name: 'capsule.finish' }))
     expect(invoke).toHaveBeenCalledWith('stop_recording', { expectedSessionId: null })
@@ -1034,7 +1034,7 @@ describe('Capsule bar views', () => {
     const { container } = render(<Capsule />)
 
     expect(container.querySelector('[data-capsule-glow="translate"]')).not.toBeNull()
-    expect(shell(container).style.width).toBe('116px')
+    expect(shell(container).style.width).toBe('148px')
 
     fireEvent.click(screen.getByRole('button', { name: 'capsule.translationTarget en' }))
     fireEvent.click(screen.getByRole('menuitemradio', { name: '日本語' }))

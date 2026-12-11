@@ -623,6 +623,20 @@ export async function fetchLlmModels(
   return invoke('fetch_llm_models', { apiKey, provider, baseUrl })
 }
 
+export interface ImproveTextResult {
+  original: string
+  improved: string
+  model: string
+}
+
+export async function improveText(text?: string | null): Promise<ImproveTextResult> {
+  return invoke('improve_text', { text: text?.trim() ? text : null })
+}
+
+export async function applyImprovedText(text: string): Promise<void> {
+  return invoke('apply_improved_text', { text })
+}
+
 // Hotkey
 export async function updateHotkey(hotkey: string): Promise<void> {
   return invoke('update_hotkey', { hotkey })

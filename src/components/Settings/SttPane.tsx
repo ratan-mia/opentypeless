@@ -15,6 +15,21 @@ import {
   OPENROUTER_STT_ENDPOINT,
 } from '../../lib/constants'
 import {
+  formatOpenRouterSpeechModelLabel,
+  formatOpenRouterSpeechPrice,
+  loadOpenRouterSpeechModels,
+  OPENROUTER_SPEECH_MODELS_FALLBACK,
+  type OpenRouterSpeechModel,
+} from '../../lib/openrouterSpeechModels'
+import {
+  loadUsdFxRates,
+  PRICE_DISPLAY_CURRENCIES,
+  readPriceDisplayCurrency,
+  writePriceDisplayCurrency,
+  USD_FX_FALLBACK,
+  type PriceDisplayCurrency,
+} from '../../lib/priceCurrency'
+import {
   benchSttConnection,
   getSttRecordingCapability,
   getSttProviderDiagnostics,
@@ -65,6 +80,7 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
     config.stt_custom_api_key,
     config.stt_custom_base_url,
     config.stt_custom_model,
+    config.stt_model,
     config.stt_volcengine_resource_id,
     config.stt_aliyun_qwen_region,
   ])
@@ -90,6 +106,13 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
   )
   const [recordingLimit, setRecordingLimit] = useState<ResolvedSttRecordingLimit | null>(null)
   const [customDurationEntryRequested, setCustomDurationEntryRequested] = useState(false)
+  const [openRouterSpeechModels, setOpenRouterSpeechModels] = useState<OpenRouterSpeechModel[]>(
+    OPENROUTER_SPEECH_MODELS_FALLBACK,
+  )
+  const [priceCurrency, setPriceCurrency] = useState<PriceDisplayCurrency>(() =>
+    readPriceDisplayCurrency(),
+  )
+  const [usdFxRates, setUsdFxRates] = useState<Record<string, number>>(USD_FX_FALLBACK)
 
   const isCloud = config.stt_provider === 'cloud'
   const isAppleSpeech = config.stt_provider === APPLE_SPEECH_PROVIDER
@@ -211,6 +234,28 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
     }
   }, [config.recording_limit_mode])
 
+  useEffect(() => {
+    if (!isOpenRouter) return
+    let cancelled = false
+    loadOpenRouterSpeechModels()
+      .then((models) => {
+        if (!cancelled && models.length) setOpenRouterSpeechModels(models)
+      })
+      .catch((error) => {
+        console.error('[stt] failed to load OpenRouter speech models', error)
+      })
+    loadUsdFxRates()
+      .then((rates) => {
+        if (!cancelled) setUsdFxRates(rates)
+      })
+      .catch((error) => {
+        console.error('[stt] failed to load FX rates', error)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [isOpenRouter])
+
   const handleTest = async () => {
     const isCurrentConfig = () => {
       const currentConfig = useAppStore.getState().config
@@ -221,6 +266,7 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
           currentConfig.stt_custom_api_key,
           currentConfig.stt_custom_base_url,
           currentConfig.stt_custom_model,
+          currentConfig.stt_model,
           currentConfig.stt_volcengine_resource_id,
           currentConfig.stt_aliyun_qwen_region,
         ]) === serviceIdentity
@@ -258,6 +304,13 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
           undefined,
           undefined,
           config.stt_aliyun_qwen_region,
+        )
+      } else if (isOpenRouter) {
+        ms = await benchSttConnection(
+          apiKeyDraft,
+          config.stt_provider,
+          undefined,
+          config.stt_model || OPENROUTER_STT_MODEL,
         )
       } else {
         ms = await benchSttConnection(apiKeyDraft, config.stt_provider)
@@ -395,11 +448,15 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
             stt_custom_base_url: config.stt_custom_base_url || CUSTOM_STT_DEFAULTS.baseUrl,
             stt_custom_model: config.stt_custom_model || CUSTOM_STT_DEFAULTS.model,
           }
-        : provider === 'volcengine-doubao' && !config.stt_volcengine_resource_id
+        : provider === 'openrouter' && !config.stt_model
           ? {
-              stt_volcengine_resource_id: VOLCENGINE_STT_RESOURCES[0].value,
+              stt_model: OPENROUTER_STT_MODEL,
             }
-          : {}),
+          : provider === 'volcengine-doubao' && !config.stt_volcengine_resource_id
+            ? {
+                stt_volcengine_resource_id: VOLCENGINE_STT_RESOURCES[0].value,
+              }
+            : {}),
     })
     resetTest()
   }
@@ -607,17 +664,78 @@ export function SttPane({ grouped = false }: { grouped?: boolean }) {
       </SettingsRow>
 
       {isOpenRouter && (
-        <SettingsRow
-          title={t('modelsPage.openrouterSpeechModel')}
-          description={t('modelsPage.openrouterSpeechHint')}
-        >
-          <input
-            aria-label={t('modelsPage.openrouterSpeechModel')}
-            value={OPENROUTER_STT_MODEL}
-            readOnly
-            className="field-control text-text-secondary"
-          />
-        </SettingsRow>
+        <>
+          <SettingsRow
+            title={t('modelsPage.openrouterSpeechModel')}
+            description={t('modelsPage.openrouterSpeechHint')}
+            stacked
+          >
+            {(() => {
+              const selectedId = config.stt_model || OPENROUTER_STT_MODEL
+              const selectedModel =
+                openRouterSpeechModels.find((model) => model.id === selectedId) ?? null
+              const priceOptions = { currency: priceCurrency, rates: usdFxRates }
+              const options = openRouterSpeechModels.map((model) => ({
+                value: model.id,
+                label: formatOpenRouterSpeechModelLabel(model),
+                detail: formatOpenRouterSpeechPrice(model, priceOptions),
+              }))
+              if (!options.some((option) => option.value === selectedId)) {
+                options.unshift({ value: selectedId, label: selectedId, detail: '' })
+              }
+              return (
+                <div className="flex w-full min-w-0 flex-col gap-2">
+                  <Select
+                    aria-label={t('modelsPage.openrouterSpeechModel')}
+                    value={selectedId}
+                    options={options}
+                    onChange={(next) => {
+                      updateConfig({ stt_model: next })
+                      resetTest()
+                    }}
+                  />
+                  <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <p className="m-0 min-w-0 truncate font-mono text-[11px] text-text-tertiary">
+                      {selectedId}
+                    </p>
+                    <p
+                      className={`m-0 shrink-0 text-[12px] tabular-nums ${
+                        selectedModel?.isFree ? 'text-success' : 'text-text-secondary'
+                      }`}
+                    >
+                      {selectedModel
+                        ? selectedModel.isFree
+                          ? t('modelsPage.openrouterSpeechFree')
+                          : t('modelsPage.openrouterSpeechPrice', {
+                              price: formatOpenRouterSpeechPrice(selectedModel, priceOptions),
+                            })
+                        : null}
+                    </p>
+                  </div>
+                </div>
+              )
+            })()}
+          </SettingsRow>
+          <SettingsRow
+            title={t('modelsPage.priceCurrency')}
+            description={t('modelsPage.priceCurrencyHint')}
+          >
+            <Select
+              aria-label={t('modelsPage.priceCurrency')}
+              value={priceCurrency}
+              options={PRICE_DISPLAY_CURRENCIES.map((currency) => ({
+                value: currency.code,
+                label: currency.label,
+              }))}
+              onChange={(next) => {
+                if (!PRICE_DISPLAY_CURRENCIES.some((currency) => currency.code === next)) return
+                const currency = next as PriceDisplayCurrency
+                setPriceCurrency(currency)
+                writePriceDisplayCurrency(currency)
+              }}
+            />
+          </SettingsRow>
+        </>
       )}
 
       {isAppleSpeech && (

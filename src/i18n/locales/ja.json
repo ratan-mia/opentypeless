@@ -519,7 +519,14 @@
       "poorNetworkTitle": "インターネット接続が良くありません",
       "retryToContinue": "書き込みを完了できませんでした。「再試行」をクリックして続行してください。",
       "sessionEndedTitle": "文字起こしセッションが終了しました",
-      "sessionEndedDesc": "現在の音声サービスでは 1 回あたり最大 {{duration}} です。続けるには新しく録音を始めてください。"
+      "sessionEndedDesc": "現在の音声サービスでは 1 回あたり最大 {{duration}} です。続けるには新しく録音を始めてください。",
+      "improve": "Improve",
+      "improving": "Improving…",
+      "improveTitle": "Improved text",
+      "improveReplace": "Replace",
+      "improveDismiss": "Dismiss",
+      "improveError": "Could not improve text",
+      "lastOutputTitle": "Last output"
     }
   },
   "settings": {
@@ -1432,7 +1439,10 @@
     "polishStyleDesc": "AI が話した内容をどの程度書き直すかです。",
     "advanced": "詳細",
     "connection": "接続",
-    "behavior": "文章"
+    "behavior": "文章",
+    "openrouterImproveModel": "Improve model",
+    "openrouterImproveHint": "Used when you press Improve on selected or dictated text. Ask and polish still use the AI writing model above.",
+    "openrouterImprovePrice": "{{price}}"
   },
   "shortcuts": {
     "addAnother": "もう1つ追加",
@@ -1456,7 +1466,9 @@
     "askTitle": "なんでも質問",
     "askDesc": "押して質問を開始・停止します。",
     "pasteLastTitle": "直前の文字起こしを貼り付け",
-    "pasteLastDesc": "最新の音声入力をもう一度挿入します。"
+    "pasteLastDesc": "最新の音声入力をもう一度挿入します。",
+    "improveTitle": "Improve this text",
+    "improveDesc": "Rewrite the selected text for grammar and clarity (no mic)."
   },
   "generalPane": {
     "language": "言語",

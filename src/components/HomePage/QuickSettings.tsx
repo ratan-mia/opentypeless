@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useAppStore, type HotkeyMode, type InsertionStrategy } from '../../stores/appStore'
 import { Select } from '../shared/Select'
+import { Toggle } from '../Settings/shared/Toggle'
 import { MicrophoneSelect } from '../Settings/MicrophoneSelect'
 import { useAutoSaveConfig } from '../Settings/shared/useAutoSaveConfig'
 
@@ -50,6 +51,7 @@ export function QuickSettings() {
             updateConfig({
               output_mode: strategy === 'auto' ? 'keyboard' : 'clipboard',
               insertion_strategy: strategy,
+              ...(strategy === 'auto' ? { streaming_insert_enabled: true } : {}),
             })
           }}
         />
@@ -61,6 +63,22 @@ export function QuickSettings() {
             </p>
           )}
       </div>
+      {config.insertion_strategy !== 'clipboardCopyOnly' &&
+        config.insertion_strategy !== 'clipboardPaste' && (
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[12px] text-text-tertiary">{t('generalPane.streamingInsert')}</div>
+              <p className="m-0 text-[11px] leading-4 text-text-tertiary/80">
+                {t('generalPane.streamingInsertDesc')}
+              </p>
+            </div>
+            <Toggle
+              ariaLabel={t('generalPane.streamingInsert')}
+              checked={config.streaming_insert_enabled}
+              onChange={(checked) => updateConfig({ streaming_insert_enabled: checked })}
+            />
+          </div>
+        )}
     </div>
   )
 }

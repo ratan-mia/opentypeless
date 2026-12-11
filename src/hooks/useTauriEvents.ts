@@ -340,15 +340,36 @@ export function useTauriEvents({ legacyConfigEvents = true } = {}) {
         (payload.result.status === 'copiedFallback' || payload.result.status === 'failed')
       ) {
         useCapsuleAlertStore.getState().show('copy_last_transcript', payload.text)
+      } else if (payload.text && payload.result.status === 'inserted') {
+        useCapsuleAlertStore.getState().show('last_output', payload.text)
       }
     })
     addListener<InsertResult>('pipeline:insert_result', (result) => {
       setLastInsertResult(result)
+      const { polishedText, finalTranscript } = useAppStore.getState()
+      const text = polishedText || finalTranscript
+      if (!text) return
       if (result.status === 'copiedFallback' || result.status === 'failed') {
-        const { polishedText, finalTranscript } = useAppStore.getState()
-        const text = polishedText || finalTranscript
-        if (text) useCapsuleAlertStore.getState().show('copy_last_transcript', text)
+        useCapsuleAlertStore.getState().show('copy_last_transcript', text)
+      } else if (result.status === 'inserted') {
+        useCapsuleAlertStore.getState().show('last_output', text)
       }
+    })
+    addListener<void>('improve:started', () => {
+      useCapsuleAlertStore.getState().show('improve_busy')
+    })
+    addListener<{ original: string; improved: string; model: string }>('improve:preview', (payload) => {
+      useCapsuleAlertStore
+        .getState()
+        .show(
+          'improve_preview',
+          JSON.stringify({ original: payload.original, improved: payload.improved }),
+        )
+    })
+    addListener<{ message: string }>('improve:error', (payload) => {
+      useCapsuleAlertStore
+        .getState()
+        .show('improve_error', payload.message || undefined)
     })
     addListener<{ kind: CapsuleAlertKind; pressId?: unknown }>('capsule:alert', (payload) => {
       if (payload.kind === 'shortcut_guide') {

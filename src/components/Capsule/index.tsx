@@ -200,6 +200,7 @@ export function Capsule() {
       <CapsuleAlertBubble />
 
       <div className="relative">
+        {view === 'recording' && <ListeningAura tone={tone} />}
         {handsFree && (finishHover || finishFocused) && (
           <FinishTooltip id={finishTooltipId} tone={tone} />
         )}
@@ -214,6 +215,7 @@ export function Capsule() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
         >
+          {view === 'recording' && tone === 'dictate' && <DictateGlow />}
           {(view === 'recording' || view === 'processing') && tone !== 'dictate' && (
             <ModeGlow tone={tone} />
           )}
@@ -336,7 +338,7 @@ function RecordingControls({
   const stop = (event: React.PointerEvent) => event.stopPropagation()
 
   return (
-    <div className="relative z-[1] flex h-6 w-full items-center justify-center">
+    <div className="relative z-[1] flex h-7 w-full items-center justify-center gap-1">
       {handsFree && (
         <button
           type="button"
@@ -353,7 +355,7 @@ function RecordingControls({
           <X size={16} strokeWidth={2.25} />
         </button>
       )}
-      <div className="mx-2 flex w-[38px] shrink-0 items-center justify-center">
+      <div className="capsule-waveform-slot mx-1 flex min-w-0 flex-1 items-center justify-center">
         <Waveform />
       </div>
       <DurationTimer recordingKind={isAsk ? 'ask' : 'dictation'} />
@@ -596,6 +598,32 @@ const GLOW: Record<Exclude<CapsuleTone, 'dictate'>, string> = {
   translate:
     'radial-gradient(50% 50% at 50% 50%, rgba(52, 107, 255, 1) 0%, rgba(52, 107, 255, 0.6) 100%)',
   ask: 'radial-gradient(50% 50% at 50% 50%, rgba(0, 163, 137, 1) 0%, rgba(0, 163, 124, 0.4) 100%)',
+}
+
+function DictateGlow() {
+  return (
+    <div
+      aria-hidden="true"
+      data-capsule-glow="dictate"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-full"
+    >
+      <div className="capsule-dictate-glow absolute left-1/2 top-[-22px] h-[30px] w-[120%] -translate-x-1/2 rounded-[50%]" />
+    </div>
+  )
+}
+
+function ListeningAura({ tone }: { tone: CapsuleTone }) {
+  return (
+    <div
+      aria-hidden="true"
+      data-capsule-aura={tone}
+      className={`capsule-listening-aura capsule-listening-aura--${tone}`}
+    >
+      <span />
+      <span />
+      <span />
+    </div>
+  )
 }
 
 function ModeGlow({ tone }: { tone: Exclude<CapsuleTone, 'dictate'> }) {

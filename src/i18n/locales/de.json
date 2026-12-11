@@ -519,7 +519,14 @@
       "poorNetworkTitle": "Schlechte Internetverbindung",
       "retryToContinue": "Konnte das Schreiben nicht beenden. Klicke auf Erneut versuchen, um fortzufahren.",
       "sessionEndedTitle": "Transkriptionssitzung beendet",
-      "sessionEndedDesc": "Der aktuelle Sprachdienst unterstützt bis zu {{duration}} pro Aufnahme. Starte eine neue Aufnahme, um fortzufahren."
+      "sessionEndedDesc": "Der aktuelle Sprachdienst unterstützt bis zu {{duration}} pro Aufnahme. Starte eine neue Aufnahme, um fortzufahren.",
+      "improve": "Improve",
+      "improving": "Improving…",
+      "improveTitle": "Improved text",
+      "improveReplace": "Replace",
+      "improveDismiss": "Dismiss",
+      "improveError": "Could not improve text",
+      "lastOutputTitle": "Last output"
     }
   },
   "settings": {
@@ -1432,7 +1439,10 @@
     "polishStyleDesc": "Wie stark die KI das Gesagte umschreibt.",
     "advanced": "Erweitert",
     "connection": "Verbindung",
-    "behavior": "Schreiben"
+    "behavior": "Schreiben",
+    "openrouterImproveModel": "Improve model",
+    "openrouterImproveHint": "Used when you press Improve on selected or dictated text. Ask and polish still use the AI writing model above.",
+    "openrouterImprovePrice": "{{price}}"
   },
   "shortcuts": {
     "addAnother": "Weiteren hinzufügen",
@@ -1456,7 +1466,9 @@
     "askTitle": "Frag alles",
     "askDesc": "Drücken, um eine Frage zu starten und zu beenden.",
     "pasteLastTitle": "Letztes Transkript einfügen",
-    "pasteLastDesc": "Fügt dein letztes Diktat erneut ein."
+    "pasteLastDesc": "Fügt dein letztes Diktat erneut ein.",
+    "improveTitle": "Improve this text",
+    "improveDesc": "Rewrite the selected text for grammar and clarity (no mic)."
   },
   "generalPane": {
     "language": "Sprache",

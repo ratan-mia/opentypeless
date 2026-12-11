@@ -99,7 +99,7 @@ describe('voice shortcut updates', () => {
     }
   })
 
-  it.each(['ask', 'translate', 'pasteLast'] as const)(
+  it.each(['ask', 'translate', 'pasteLast', 'editSelection'] as const)(
     'restores a disabled $role without changing other shortcuts',
     (role) => {
       const original = useAppStore.getState().config

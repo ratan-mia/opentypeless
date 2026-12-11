@@ -3,7 +3,24 @@ import { useTranslation } from 'react-i18next'
 import { useAppStore } from '../../stores/appStore'
 import type { PolishStyle } from '../../stores/appStore'
 import { hasManagedCloudAccess, useAuthStore } from '../../stores/authStore'
-import { LLM_PROVIDERS, LLM_DEFAULT_CONFIG, llmProviderRequiresApiKey } from '../../lib/constants'
+import {
+  LLM_PROVIDERS,
+  LLM_DEFAULT_CONFIG,
+  OPENROUTER_IMPROVE_MODEL,
+  llmProviderRequiresApiKey,
+} from '../../lib/constants'
+import {
+  formatOpenRouterWritingModelLabel,
+  formatOpenRouterWritingPrice,
+  loadOpenRouterWritingModels,
+  OPENROUTER_WRITING_MODELS_FALLBACK,
+  type OpenRouterWritingModel,
+} from '../../lib/openrouterWritingModels'
+import {
+  loadUsdFxRates,
+  readPriceDisplayCurrency,
+  USD_FX_FALLBACK,
+} from '../../lib/priceCurrency'
 import {
   benchLlmConnection,
   fetchLlmModels,
@@ -100,6 +117,12 @@ export function LlmPane({
 
   const models = useAppStore((s) => s.llmModels)
   const setModels = useAppStore((s) => s.setLlmModels)
+  const isOpenRouterWriting = config.llm_provider === 'openrouter'
+  const [writingModels, setWritingModels] = useState<OpenRouterWritingModel[]>(
+    OPENROUTER_WRITING_MODELS_FALLBACK,
+  )
+  const priceCurrency = readPriceDisplayCurrency()
+  const [usdFxRates, setUsdFxRates] = useState(USD_FX_FALLBACK)
   const [fetchingModels, setFetchingModels] = useState(false)
   const [testErrorMessage, setTestErrorMessage] = useState<string | null>(null)
   const [polishAdvancedOpen, setPolishAdvancedOpen] = useState(hasCustomPolishConfig)
@@ -111,6 +134,28 @@ export function LlmPane({
     baseUrl: config.llm_base_url,
     apiKey: config.llm_api_key,
   })
+  useEffect(() => {
+    if (!isOpenRouterWriting) return
+    let cancelled = false
+    void loadOpenRouterWritingModels()
+      .then((rows) => {
+        if (!cancelled && rows.length) setWritingModels(rows)
+      })
+      .catch(() => {
+        if (!cancelled) setWritingModels(OPENROUTER_WRITING_MODELS_FALLBACK)
+      })
+    void loadUsdFxRates()
+      .then((rates) => {
+        if (!cancelled) setUsdFxRates(rates)
+      })
+      .catch(() => {
+        if (!cancelled) setUsdFxRates(USD_FX_FALLBACK)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [isOpenRouterWriting])
+
   useEffect(() => {
     const previous = modelEndpoint.current
     if (
@@ -563,6 +608,74 @@ export function LlmPane({
                   {t('settings.modelsAvailable', { count: models.length })}
                 </p>
               )}
+            </SettingsRow>
+          )}
+
+          {!isCloud && isOpenRouterWriting && (
+            <SettingsRow
+              title={t('modelsPage.openrouterImproveModel')}
+              description={t('modelsPage.openrouterImproveHint')}
+              stacked
+            >
+              {(() => {
+                const selectedId = config.llm_improve_model || OPENROUTER_IMPROVE_MODEL
+                const selectedModel =
+                  writingModels.find((model) => model.id === selectedId) ?? null
+                const priceOptions = { currency: priceCurrency, rates: usdFxRates }
+                const options = writingModels.map((model) => ({
+                  value: model.id,
+                  label: formatOpenRouterWritingModelLabel(model),
+                  detail: formatOpenRouterWritingPrice(model, priceOptions),
+                }))
+                if (!options.some((option) => option.value === selectedId)) {
+                  options.unshift({ value: selectedId, label: selectedId, detail: '' })
+                }
+                return (
+                  <div className="flex w-full min-w-0 flex-col gap-2">
+                    <Select
+                      aria-label={t('modelsPage.openrouterImproveModel')}
+                      value={selectedId}
+                      options={options}
+                      onChange={(next) => {
+                        updateConfig({ llm_improve_model: next })
+                      }}
+                    />
+                    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                      <p className="m-0 min-w-0 truncate font-mono text-[11px] text-text-tertiary">
+                        {selectedId}
+                      </p>
+                      <p
+                        className={`m-0 shrink-0 text-[12px] tabular-nums ${
+                          selectedModel?.isFree ? 'text-success' : 'text-text-secondary'
+                        }`}
+                      >
+                        {selectedModel
+                          ? selectedModel.isFree
+                            ? t('modelsPage.openrouterSpeechFree')
+                            : t('modelsPage.openrouterImprovePrice', {
+                                price: formatOpenRouterWritingPrice(selectedModel, priceOptions),
+                              })
+                          : null}
+                      </p>
+                    </div>
+                  </div>
+                )
+              })()}
+            </SettingsRow>
+          )}
+
+          {!isCloud && !isOpenRouterWriting && (
+            <SettingsRow
+              title={t('modelsPage.openrouterImproveModel')}
+              description={t('modelsPage.openrouterImproveHint')}
+            >
+              <ModelInput
+                label={t('modelsPage.openrouterImproveModel')}
+                value={config.llm_improve_model || OPENROUTER_IMPROVE_MODEL}
+                models={models}
+                onChange={(model) => updateConfig({ llm_improve_model: model })}
+                placeholder={OPENROUTER_IMPROVE_MODEL}
+              />
             </SettingsRow>
           )}
 

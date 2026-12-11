@@ -181,7 +181,10 @@ fn resolve_whisper_test_config(
         );
     }
 
-    stt::config::build_known_whisper_config(provider)
+    let model_override = (provider == "openrouter")
+        .then_some(custom_model.as_deref())
+        .flatten();
+    stt::config::build_known_whisper_config_with_model(provider, model_override)
         .ok_or_else(|| format!("Unknown STT provider: {}", provider))
 }
 
@@ -746,6 +749,18 @@ mod tests {
         )
         .unwrap_err();
         assert!(err.contains("Model is required"));
+    }
+
+    #[test]
+    fn openrouter_test_config_uses_selected_speech_model() {
+        let cfg = resolve_whisper_test_config(
+            "openrouter",
+            None,
+            Some("openai/whisper-large-v3-turbo".to_string()),
+        )
+        .unwrap();
+        assert!(cfg.endpoint.contains("openrouter.ai"));
+        assert_eq!(cfg.model, "openai/whisper-large-v3-turbo");
     }
 
     #[test]

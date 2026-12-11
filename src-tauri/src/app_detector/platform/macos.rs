@@ -124,7 +124,8 @@ pub(crate) fn restore_target_application(target: &TargetAppGuard) -> bool {
         if !restoration_identity_matches(target, observed_pid as u32, identity, terminated) {
             return false;
         }
-        let activated: bool = msg_send![application, activateWithOptions: 2_usize];
+        // NSApplicationActivateAllWindows | NSApplicationActivateIgnoringOtherApps
+        let activated: bool = msg_send![application, activateWithOptions: 3_usize];
         activated
     })
 }
@@ -135,13 +136,16 @@ fn restoration_identity_matches(
     native_identity: Option<&str>,
     terminated: bool,
 ) -> bool {
-    !terminated
-        && target.process_id == Some(process_id)
-        && target
-            .native_identity
-            .as_deref()
-            .zip(native_identity)
-            .is_some_and(|(expected, observed)| expected == observed && !expected.is_empty())
+    if terminated || target.process_id != Some(process_id) {
+        return false;
+    }
+    match (target.native_identity.as_deref(), native_identity) {
+        (Some(expected), Some(observed)) => {
+            !expected.is_empty() && expected.eq_ignore_ascii_case(observed)
+        }
+        (Some(_), None) => false,
+        (None, _) => true,
+    }
 }
 
 impl ContextSignalSource for MacOsContextSource {
