@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, Info, X } from 'lucide-react'
+import { AlertTriangle, Check, GripVertical, Info, Sparkles, X } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
 import { writeText } from '@tauri-apps/plugin-clipboard-manager'
 import { safeAlertWord, useCapsuleAlertStore } from '../../stores/capsuleAlertStore'
 import {
@@ -83,9 +84,7 @@ export function CapsuleAlertBubble() {
           onClose={() => useCapsuleAlertStore.getState().dismissById(alert.id)}
         />
       )}
-      {alert.kind === 'improve_busy' && (
-        <div className="capsule-alert px-3 py-2 text-[13px]">{t('capsule.alerts.improving')}</div>
-      )}
+      {alert.kind === 'improve_busy' && <ImprovingBusy />}
       {alert.kind === 'improve_preview' && (
         <ImprovePreview
           key={alert.id}
@@ -755,6 +754,68 @@ function parseImprovePreview(payload: string): {
   }
 }
 
+function ImprovingBusy() {
+  const { t } = useTranslation()
+  const reduced = useReducedMotion()
+  const [elapsed, setElapsed] = useState(0)
+
+  useEffect(() => {
+    if (reduced) return
+    const started = performance.now()
+    const timer = window.setInterval(() => {
+      setElapsed((performance.now() - started) / 1000)
+    }, 80)
+    return () => window.clearInterval(timer)
+  }, [reduced])
+
+  // Soft indeterminate fill: rises quickly, then creeps without finishing.
+  const progress = reduced
+    ? 28
+    : Math.min(92, elapsed < 1.2 ? (elapsed / 1.2) * 62 : 62 + Math.log10(1 + (elapsed - 1.2) * 4) * 22)
+
+  return (
+    <div
+      className="capsule-alert capsule-improving relative min-w-[200px] overflow-hidden px-3.5 py-2.5"
+      role="status"
+      aria-live="polite"
+      data-testid="improve-busy"
+    >
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 bg-accent/20"
+        style={{
+          width: `${progress}%`,
+          transition: reduced ? undefined : 'width 100ms linear',
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative z-[1] flex items-center gap-2.5">
+        <span className="capsule-improving-spark grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent/20 text-accent">
+          <Sparkles size={13} strokeWidth={2.25} aria-hidden="true" />
+        </span>
+        <span className="capsule-thinking-text text-[13px] font-medium leading-4">
+          {t('capsule.alerts.improving')}
+        </span>
+        {!reduced ? (
+          <span className="capsule-improving-dots ml-auto flex items-center gap-1" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+function startCapsuleWindowDrag(event: ReactPointerEvent) {
+  if (event.button !== 0) return
+  const target = event.target as HTMLElement | null
+  if (target?.closest('button, a, input, textarea, [role="option"]')) return
+  void import('@tauri-apps/api/window')
+    .then(({ getCurrentWindow }) => getCurrentWindow().startDragging())
+    .catch(() => {})
+}
+
 function ImprovePreview({
   alertId,
   payload,
@@ -809,22 +870,54 @@ function ImprovePreview({
   }
 
   return (
-    <div className="capsule-alert relative min-w-[320px] max-w-[440px] px-4 pb-3 pt-3 text-center">
-      <button
-        type="button"
-        aria-label={t('common.close')}
-        onClick={onClose}
-        className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-none bg-transparent text-white/60 cursor-pointer hover:bg-white/10 hover:text-white"
+    <div
+      className="capsule-alert relative w-[min(380px,calc(100vw-24px))] overflow-hidden text-left"
+      data-testid="improve-preview"
+    >
+      <header
+        className="flex cursor-grab items-center gap-2 border-b border-white/[0.08] px-3.5 pb-2.5 pt-3 active:cursor-grabbing"
+        data-tauri-drag-region
+        title={t('capsule.alerts.improveMove')}
+        onPointerDown={startCapsuleWindowDrag}
       >
-        <X size={14} />
-      </button>
-      <div className="text-[14px] font-semibold">{t('capsule.alerts.improveTitle')}</div>
-      {original.trim() && (
-        <p className="mt-1 text-[12px] text-white/55 line-through">{textPreview(original, 48)}</p>
-      )}
-      <div className="mt-2 flex max-h-[220px] flex-col gap-1.5 overflow-y-auto text-left" role="listbox">
+        <GripVertical
+          size={14}
+          className="pointer-events-none shrink-0 text-white/35"
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none min-w-0 flex-1">
+          <div className="text-[13px] font-semibold tracking-[-0.01em] text-white">
+            {t('capsule.alerts.improveTitle')}
+          </div>
+          {original.trim() ? (
+            <p className="mt-0.5 truncate text-[11px] leading-4 text-white/45">
+              <span className="text-white/30">{t('capsule.alerts.improveOriginal')}</span>
+              <span className="mx-1 text-white/20">·</span>
+              <span className="line-through decoration-white/25">
+                {textPreview(original, 42)}
+              </span>
+            </p>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          aria-label={t('common.close')}
+          onClick={onClose}
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-none bg-transparent text-white/50 cursor-pointer hover:bg-white/10 hover:text-white"
+        >
+          <X size={14} />
+        </button>
+      </header>
+
+      <div
+        className="flex max-h-[240px] flex-col gap-1.5 overflow-y-auto px-3.5 py-3"
+        role="listbox"
+        aria-label={t('capsule.alerts.improveTitle')}
+      >
         {suggestions.map((suggestion, index) => {
           const isActive = index === selected
+          const label =
+            suggestion.label.trim() || t('capsule.alerts.improveOption', { n: index + 1 })
           return (
             <button
               key={`${suggestion.label}-${index}`}
@@ -836,26 +929,48 @@ function ImprovePreview({
                 setSelected(index)
                 setCopied(false)
               }}
-              className={`rounded-[10px] border px-3 py-2 text-left cursor-pointer ${
+              className={`group flex w-full items-start gap-2.5 rounded-[12px] border px-3 py-2.5 text-left transition-colors cursor-pointer ${
                 isActive
-                  ? 'border-accent/80 bg-accent/25 text-white'
-                  : 'border-white/10 bg-white/5 text-white/85 hover:bg-white/10'
+                  ? 'border-accent/70 bg-accent/20 text-white shadow-[inset_0_0_0_1px_rgba(42,187,167,0.18)]'
+                  : 'border-white/[0.08] bg-white/[0.04] text-white/88 hover:border-white/15 hover:bg-white/[0.07]'
               }`}
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-white/55">
-                {suggestion.label.trim() || t('capsule.alerts.improveOption', { n: index + 1 })}
-              </div>
-              <div className="mt-0.5 text-[13px] leading-5">“{textPreview(suggestion.text, 90)}”</div>
+              <span
+                className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
+                  isActive
+                    ? 'border-accent bg-accent'
+                    : 'border-white/25 bg-transparent'
+                }`}
+                aria-hidden="true"
+              >
+                {isActive ? <Check size={10} strokeWidth={3} className="text-[#062b27]" /> : null}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2">
+                  <span
+                    className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                      isActive ? 'text-accent' : 'text-white/45'
+                    }`}
+                  >
+                    {label}
+                  </span>
+                  <span className="text-[10px] tabular-nums text-white/25">{index + 1}</span>
+                </span>
+                <span className="mt-1 block text-[13px] leading-[1.35] text-white/92">
+                  {textPreview(suggestion.text, 110)}
+                </span>
+              </span>
             </button>
           )
         })}
       </div>
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+
+      <div className="flex items-center gap-2 border-t border-white/[0.08] px-3.5 py-2.5">
         <button
           type="button"
           disabled={busy || !activeText.trim()}
           onClick={() => void replace()}
-          className="rounded-[8px] border-none bg-accent/90 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-accent disabled:opacity-50"
+          className="rounded-[9px] border-none bg-accent px-3.5 py-1.5 text-[13px] font-semibold text-[#062b27] cursor-pointer hover:brightness-110 disabled:opacity-50"
         >
           {t('capsule.alerts.improveReplace')}
         </button>
@@ -863,7 +978,7 @@ function ImprovePreview({
           type="button"
           disabled={busy || !activeText.trim()}
           onClick={() => void copy()}
-          className="rounded-[8px] border-none bg-white/12 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-white/20 disabled:opacity-50"
+          className="rounded-[9px] border border-white/10 bg-white/[0.08] px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-white/[0.14] disabled:opacity-50"
         >
           {copied ? t('capsule.alerts.copied') : t('capsule.alerts.copy')}
         </button>
@@ -871,7 +986,7 @@ function ImprovePreview({
           type="button"
           disabled={busy}
           onClick={onClose}
-          className="rounded-[8px] border-none bg-transparent px-3 py-1.5 text-[13px] font-medium text-white/70 cursor-pointer hover:bg-white/10 hover:text-white"
+          className="ml-auto rounded-[9px] border-none bg-transparent px-2 py-1.5 text-[13px] font-medium text-white/55 cursor-pointer hover:bg-white/10 hover:text-white"
         >
           {t('capsule.alerts.improveDismiss')}
         </button>

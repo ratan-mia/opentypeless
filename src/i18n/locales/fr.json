@@ -524,6 +524,8 @@
       "improve": "Improve",
       "improving": "Improving…",
       "improveTitle": "Pick a rewrite",
+      "improveOriginal": "Original",
+      "improveMove": "Drag to move",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",

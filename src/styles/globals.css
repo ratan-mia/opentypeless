@@ -834,6 +834,58 @@ textarea.field-control {
   }
 }
 
+.capsule-improving-spark {
+  animation: capsule-improving-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes capsule-improving-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 0 0 rgba(42, 187, 167, 0.28);
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+    box-shadow: 0 0 0 6px rgba(42, 187, 167, 0);
+  }
+}
+
+.capsule-improving-dots {
+  height: 10px;
+}
+
+.capsule-improving-dots > span {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(42, 187, 167, 0.85);
+  animation: capsule-improving-dot 1.05s ease-in-out infinite;
+}
+
+.capsule-improving-dots > span:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.capsule-improving-dots > span:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes capsule-improving-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .capsule-bar,
   .capsule-round-button {
@@ -844,7 +896,9 @@ textarea.field-control {
   .capsule-bar--recording,
   .capsule-waveform-live,
   .capsule-dictate-glow,
-  .capsule-listening-aura > span {
+  .capsule-listening-aura > span,
+  .capsule-improving-spark,
+  .capsule-improving-dots > span {
     animation: none;
   }
 }
