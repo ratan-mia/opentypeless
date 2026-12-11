@@ -467,7 +467,8 @@
       "history": "Histórico",
       "account": "Conta",
       "upgrade": "Atualizar",
-      "exit": "Sair"
+      "exit": "Sair",
+      "improveSelection": "Improve selection"
     },
     "cancel": "Cancelar",
     "cancelAsk": "Cancelar pergunta",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "O serviço de voz atual suporta até {{duration}} por gravação. Inicie uma nova gravação para continuar.",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

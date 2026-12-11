@@ -144,7 +144,8 @@ export function getCapsuleFocusable(): boolean {
 const PANEL_WIDTH = 460
 const BAR_PANEL_HEIGHT = 56
 const MENU_PANEL_HEIGHT = 300
-const ALERT_PANEL_HEIGHT = 250
+const ALERT_PANEL_HEIGHT = 280
+const IMPROVE_PREVIEW_PANEL_HEIGHT = 440
 
 function getSizeForState(
   state: PipelineState,
@@ -152,10 +153,12 @@ function getSizeForState(
   hasError: boolean,
   translationTargetMenuOpen = false,
   hasAlert = false,
+  improvePreview = false,
 ): CapsuleSize {
   if (translationTargetMenuOpen) {
     return { width: PANEL_WIDTH, height: MENU_PANEL_HEIGHT }
   }
+  if (improvePreview) return { width: PANEL_WIDTH, height: IMPROVE_PREVIEW_PANEL_HEIGHT }
   if (hasAlert) return { width: PANEL_WIDTH, height: ALERT_PANEL_HEIGHT }
   // Errors explain themselves in an alert stacked above the bar.
   if (hasError) return { width: PANEL_WIDTH, height: ALERT_PANEL_HEIGHT }
@@ -179,6 +182,7 @@ export function useCapsuleResize() {
   const translationTargetMenuOpen = useAppStore((s) => s.translationTargetMenuOpen)
   const capsuleAutoHide = useAppStore((s) => s.config.capsule_auto_hide)
   const hasAlert = useCapsuleAlertStore((s) => s.alert !== null)
+  const improvePreview = useCapsuleAlertStore((s) => s.alert?.kind === 'improve_preview')
   const initialized = useRef(false)
   const prevWindowSize = useRef<{ width: number; height: number } | null>(null)
   const effectGeneration = useRef(0)
@@ -198,6 +202,7 @@ export function useCapsuleResize() {
       hasError,
       translationTargetMenuOpen,
       hasAlert,
+      improvePreview,
     )
     const windowWidth = size.width
     const windowHeight = size.height
@@ -419,6 +424,9 @@ export function useCapsuleResize() {
 
               if (!isCurrent()) return
               if (shouldShow) {
+                // Re-assert always-on-top so Improve preview stays above the editor.
+                await win.setAlwaysOnTop(true).catch(() => {})
+                if (!isCurrent()) return
                 await win.show().catch(() => {})
               } else {
                 await win.hide().catch(() => {})
@@ -442,6 +450,7 @@ export function useCapsuleResize() {
     capsuleExpanded,
     hasError,
     hasAlert,
+    improvePreview,
     translationTargetMenuOpen,
     capsuleAutoHide,
   ])
@@ -452,5 +461,6 @@ export function useCapsuleResize() {
     hasError,
     translationTargetMenuOpen,
     hasAlert,
+    improvePreview,
   )
 }

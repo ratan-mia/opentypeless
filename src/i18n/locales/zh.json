@@ -467,7 +467,8 @@
       "history": "历史记录",
       "account": "账户",
       "upgrade": "升级",
-      "exit": "退出"
+      "exit": "退出",
+      "improveSelection": "Improve selection"
     },
     "cancel": "取消",
     "cancelAsk": "取消提问",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "当前语音服务每段最多支持 {{duration}}，开始新的一段即可继续。",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

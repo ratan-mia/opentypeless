@@ -587,9 +587,7 @@ function CopyLastTranscript({
     useCapsuleAlertStore.getState().show('improve_busy')
     try {
       const result = await improveText(text)
-      useCapsuleAlertStore
-        .getState()
-        .show('improve_preview', JSON.stringify({ original: result.original, improved: result.improved }))
+      useCapsuleAlertStore.getState().show('improve_preview', serializeImprovePreview(result))
     } catch (error) {
       console.error('Failed to improve transcript:', error)
       useCapsuleAlertStore
@@ -659,12 +657,7 @@ function LastOutput({
     useCapsuleAlertStore.getState().show('improve_busy')
     try {
       const result = await improveText(text)
-      useCapsuleAlertStore
-        .getState()
-        .show(
-          'improve_preview',
-          JSON.stringify({ original: result.original, improved: result.improved }),
-        )
+      useCapsuleAlertStore.getState().show('improve_preview', serializeImprovePreview(result))
     } catch (error) {
       console.error('Failed to improve last output:', error)
       useCapsuleAlertStore
@@ -702,15 +695,63 @@ function LastOutput({
   )
 }
 
-function parseImprovePreview(payload: string): { original: string; improved: string } {
+type ImprovePreviewSuggestion = { label: string; text: string }
+
+function serializeImprovePreview(result: {
+  original: string
+  improved: string
+  suggestions?: ImprovePreviewSuggestion[]
+}): string {
+  const suggestions =
+    result.suggestions && result.suggestions.length > 0
+      ? result.suggestions
+      : result.improved.trim()
+        ? [{ label: 'Polished', text: result.improved }]
+        : []
+  return JSON.stringify({
+    original: result.original,
+    improved: suggestions[0]?.text ?? result.improved,
+    suggestions,
+  })
+}
+
+function parseImprovePreview(payload: string): {
+  original: string
+  suggestions: ImprovePreviewSuggestion[]
+} {
   try {
-    const parsed = JSON.parse(payload) as { original?: unknown; improved?: unknown }
-    return {
-      original: typeof parsed.original === 'string' ? parsed.original : '',
-      improved: typeof parsed.improved === 'string' ? parsed.improved : payload,
+    const parsed = JSON.parse(payload) as {
+      original?: unknown
+      improved?: unknown
+      suggestions?: unknown
     }
+    const original = typeof parsed.original === 'string' ? parsed.original : ''
+    const suggestions: ImprovePreviewSuggestion[] = []
+    if (Array.isArray(parsed.suggestions)) {
+      for (const item of parsed.suggestions) {
+        if (!item || typeof item !== 'object') continue
+        const label = typeof (item as { label?: unknown }).label === 'string'
+          ? (item as { label: string }).label.trim()
+          : ''
+        const text = typeof (item as { text?: unknown }).text === 'string'
+          ? (item as { text: string }).text.trim()
+          : ''
+        if (!text) continue
+        suggestions.push({ label: label || `Option ${suggestions.length + 1}`, text })
+      }
+    }
+    if (suggestions.length === 0 && typeof parsed.improved === 'string' && parsed.improved.trim()) {
+      suggestions.push({ label: 'Polished', text: parsed.improved.trim() })
+    }
+    if (suggestions.length === 0 && payload.trim()) {
+      suggestions.push({ label: 'Polished', text: payload.trim() })
+    }
+    return { original, suggestions }
   } catch {
-    return { original: '', improved: payload }
+    return {
+      original: '',
+      suggestions: payload.trim() ? [{ label: 'Polished', text: payload.trim() }] : [],
+    }
   }
 }
 
@@ -724,18 +765,20 @@ function ImprovePreview({
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  const { original, improved } = parseImprovePreview(payload)
+  const { original, suggestions } = parseImprovePreview(payload)
+  const [selected, setSelected] = useState(0)
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
-  const preview = textPreview(improved, 72)
+  const active = suggestions[Math.min(selected, Math.max(suggestions.length - 1, 0))]
+  const activeText = active?.text ?? ''
 
   const stillCurrent = () => useCapsuleAlertStore.getState().alert?.id === alertId
 
   const copy = async () => {
-    if (busy || !stillCurrent()) return
+    if (busy || !stillCurrent() || !activeText.trim()) return
     setBusy(true)
     try {
-      await writeText(improved)
+      await writeText(activeText)
       if (stillCurrent()) setCopied(true)
     } catch (error) {
       console.error('Failed to copy improved text:', error)
@@ -745,11 +788,13 @@ function ImprovePreview({
   }
 
   const replace = async () => {
-    if (busy || !stillCurrent()) return
+    if (busy || !stillCurrent() || !activeText.trim()) return
     setBusy(true)
+    // Dismiss first so the capsule releases the click focus path and the
+    // editor can receive Cmd+V over the still-highlighted selection.
+    onClose()
     try {
-      await applyImprovedText(improved)
-      if (stillCurrent()) onClose()
+      await applyImprovedText(activeText)
     } catch (error) {
       console.error('Failed to replace with improved text:', error)
       useCapsuleAlertStore
@@ -777,21 +822,48 @@ function ImprovePreview({
       {original.trim() && (
         <p className="mt-1 text-[12px] text-white/55 line-through">{textPreview(original, 48)}</p>
       )}
-      <p className="mt-1 text-[13px] text-white/90">“{preview}”</p>
+      <div className="mt-2 flex max-h-[220px] flex-col gap-1.5 overflow-y-auto text-left" role="listbox">
+        {suggestions.map((suggestion, index) => {
+          const isActive = index === selected
+          return (
+            <button
+              key={`${suggestion.label}-${index}`}
+              type="button"
+              role="option"
+              aria-selected={isActive}
+              disabled={busy}
+              onClick={() => {
+                setSelected(index)
+                setCopied(false)
+              }}
+              className={`rounded-[10px] border px-3 py-2 text-left cursor-pointer ${
+                isActive
+                  ? 'border-accent/80 bg-accent/25 text-white'
+                  : 'border-white/10 bg-white/5 text-white/85 hover:bg-white/10'
+              }`}
+            >
+              <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-white/55">
+                {suggestion.label.trim() || t('capsule.alerts.improveOption', { n: index + 1 })}
+              </div>
+              <div className="mt-0.5 text-[13px] leading-5">“{textPreview(suggestion.text, 90)}”</div>
+            </button>
+          )
+        })}
+      </div>
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || !activeText.trim()}
           onClick={() => void replace()}
-          className="rounded-[8px] border-none bg-accent/90 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-accent"
+          className="rounded-[8px] border-none bg-accent/90 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-accent disabled:opacity-50"
         >
           {t('capsule.alerts.improveReplace')}
         </button>
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || !activeText.trim()}
           onClick={() => void copy()}
-          className="rounded-[8px] border-none bg-white/12 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-white/20"
+          className="rounded-[8px] border-none bg-white/12 px-3 py-1.5 text-[13px] font-medium text-white cursor-pointer hover:bg-white/20 disabled:opacity-50"
         >
           {copied ? t('capsule.alerts.copied') : t('capsule.alerts.copy')}
         </button>

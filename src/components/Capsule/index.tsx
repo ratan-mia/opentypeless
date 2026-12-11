@@ -1,7 +1,7 @@
 import { useRef, useCallback, useEffect, useState, useId } from 'react'
 import { invoke } from '@tauri-apps/api/core'
 import { useTranslation } from 'react-i18next'
-import { X, Check, AlertTriangle, CircleAlert } from 'lucide-react'
+import { X, Check, AlertTriangle, CircleAlert, Sparkles } from 'lucide-react'
 import { isMacPlatform, useAppStore } from '../../stores/appStore'
 import { claimPressToFinishHint, useCapsuleAlertStore } from '../../stores/capsuleAlertStore'
 import { useRecording } from '../../hooks/useRecording'
@@ -11,6 +11,7 @@ import {
   abortAskDictation,
   abortRecording,
   recoverUnfinishedTake,
+  startImproveSelection,
   stopAskFlow,
 } from '../../lib/tauri'
 import { capsuleErrorKeyFromPayload, type CapsuleErrorKey } from '../../lib/capsuleError'
@@ -220,6 +221,24 @@ export function Capsule() {
             <ModeGlow tone={tone} />
           )}
           {view === 'error' && <IdleDots />}
+          {view === 'idle' && (
+            <button
+              type="button"
+              aria-label={t('capsule.menu.improveSelection')}
+              title={t('capsule.menu.improveSelection')}
+              onPointerDown={(event) => event.stopPropagation()}
+              onPointerUp={(event) => event.stopPropagation()}
+              onClick={(event) => {
+                event.stopPropagation()
+                void startImproveSelection().catch((error) =>
+                  console.error('Could not start Improve from capsule:', error),
+                )
+              }}
+              className="capsule-round-button relative z-[1] grid h-7 w-7 place-items-center rounded-full border-none bg-transparent text-white/75 cursor-pointer hover:bg-white/10 hover:text-white"
+            >
+              <Sparkles size={15} strokeWidth={2.25} />
+            </button>
+          )}
           {view === 'recording' && (
             <RecordingControls
               handsFree={handsFree}

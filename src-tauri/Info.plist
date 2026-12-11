@@ -8,5 +8,26 @@
     <string>Next Borno uses Apple Speech to transcribe your voice input when you choose the Apple Speech provider.</string>
     <key>NSAppleEventsUsageDescription</key>
     <string>Next Borno needs automation access to detect the active application for context-aware text output.</string>
+    <key>NSServices</key>
+    <array>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>Improve with Next Borno</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>improveSelection</string>
+            <key>NSPortName</key>
+            <string>Next Borno</string>
+            <key>NSRequiredContext</key>
+            <dict/>
+            <key>NSSendTypes</key>
+            <array>
+                <string>NSStringPboardType</string>
+                <string>public.utf8-plain-text</string>
+            </array>
+        </dict>
+    </array>
 </dict>
 </plist>

@@ -467,7 +467,8 @@
       "history": "Cronologia",
       "account": "Account",
       "upgrade": "Aggiorna",
-      "exit": "Esci"
+      "exit": "Esci",
+      "improveSelection": "Improve selection"
     },
     "cancel": "Annulla",
     "cancelAsk": "Annulla domanda",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "Il servizio vocale attuale supporta fino a {{duration}} per registrazione. Avvia una nuova registrazione per continuare.",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

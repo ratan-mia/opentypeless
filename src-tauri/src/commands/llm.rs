@@ -1079,12 +1079,97 @@ async fn benchmark_error_message(response: reqwest::Response, api_key: &str) -> 
     }
 }
 
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImproveSuggestion {
+    pub label: String,
+    pub text: String,
+}
+
 #[derive(Debug, Clone, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ImproveTextResult {
     pub original: String,
     pub improved: String,
+    pub suggestions: Vec<ImproveSuggestion>,
     pub model: String,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+struct ImproveSuggestionsPayload {
+    suggestions: Vec<ImproveSuggestion>,
+}
+
+fn strip_improve_json_fence(raw: &str) -> &str {
+    let trimmed = raw.trim();
+    let without_open = trimmed
+        .strip_prefix("```json")
+        .or_else(|| trimmed.strip_prefix("```JSON"))
+        .or_else(|| trimmed.strip_prefix("```"))
+        .unwrap_or(trimmed)
+        .trim_start();
+    without_open
+        .strip_suffix("```")
+        .map(str::trim_end)
+        .unwrap_or(without_open)
+}
+
+fn default_improve_labels() -> [&'static str; 3] {
+    ["Polished", "Clearer", "Concise"]
+}
+
+pub(crate) fn parse_improve_suggestions(raw: &str) -> Vec<ImproveSuggestion> {
+    let candidate = strip_improve_json_fence(raw);
+    let parsed = serde_json::from_str::<ImproveSuggestionsPayload>(candidate)
+        .ok()
+        .or_else(|| {
+            let start = candidate.find('{')?;
+            let end = candidate.rfind('}')?;
+            serde_json::from_str::<ImproveSuggestionsPayload>(&candidate[start..=end]).ok()
+        });
+
+    let mut suggestions = Vec::new();
+    if let Some(payload) = parsed {
+        for (index, item) in payload.suggestions.into_iter().enumerate() {
+            let text = item.text.trim().to_string();
+            if text.is_empty() {
+                continue;
+            }
+            if suggestions
+                .iter()
+                .any(|existing: &ImproveSuggestion| existing.text == text)
+            {
+                continue;
+            }
+            let label = {
+                let trimmed = item.label.trim();
+                if trimmed.is_empty() {
+                    default_improve_labels()
+                        .get(index)
+                        .copied()
+                        .unwrap_or("Option")
+                        .to_string()
+                } else {
+                    trimmed.chars().take(24).collect()
+                }
+            };
+            suggestions.push(ImproveSuggestion { label, text });
+            if suggestions.len() == crate::llm::prompt::IMPROVE_SUGGESTION_COUNT {
+                break;
+            }
+        }
+    }
+
+    if suggestions.is_empty() {
+        let text = raw.trim().to_string();
+        if !text.is_empty() && !text.starts_with('{') {
+            suggestions.push(ImproveSuggestion {
+                label: default_improve_labels()[0].to_string(),
+                text,
+            });
+        }
+    }
+    suggestions
 }
 
 fn resolve_improve_source_text(text: Option<String>) -> Result<String, String> {
@@ -1160,7 +1245,8 @@ pub async fn improve_text_inner(
         model: model.clone(),
         base_url: config.llm_base_url.clone(),
         max_tokens: 4096,
-        temperature: 0.3,
+        // Slightly higher temperature so the three Improve options diverge.
+        temperature: 0.55,
     };
 
     let context = crate::app_detector::types::ContextProfileSummary {
@@ -1200,7 +1286,11 @@ pub async fn improve_text_inner(
         .polish(&llm_config, &request, None)
         .await
         .map_err(|error| error.to_string())?;
-    let improved = response.polished_text.trim().to_string();
+    let suggestions = parse_improve_suggestions(&response.polished_text);
+    let improved = suggestions
+        .first()
+        .map(|item| item.text.clone())
+        .unwrap_or_default();
     if improved.is_empty() {
         return Err("The model returned empty improved text.".to_string());
     }
@@ -1208,6 +1298,7 @@ pub async fn improve_text_inner(
     Ok(ImproveTextResult {
         original,
         improved,
+        suggestions,
         model,
     })
 }
@@ -1219,6 +1310,14 @@ pub async fn improve_text(
     text: Option<String>,
 ) -> Result<ImproveTextResult, String> {
     improve_text_inner(text, &app).await
+}
+
+/// Start Improve from the capsule (no keyboard shortcut): capture the current
+/// selection in the frontmost editor and show suggestion options.
+#[tauri::command]
+pub async fn start_improve_selection(app: tauri::AppHandle) -> Result<(), String> {
+    tauri::async_runtime::spawn(crate::improve::improve_selection_from_hotkey(app));
+    Ok(())
 }
 
 /// Replace the current selection (or paste at caret) with improved text.
@@ -1254,5 +1353,22 @@ mod improve_tests {
             intent.placement,
             crate::voice_intent::VoiceOutputPlacement::ReplaceSelection
         );
+    }
+
+    #[test]
+    fn parse_improve_suggestions_reads_json_payload() {
+        let raw = r#"{"suggestions":[{"label":"Polished","text":"Hello there."},{"label":"Clearer","text":"Hi there."},{"label":"Concise","text":"Hello."}]}"#;
+        let suggestions = parse_improve_suggestions(raw);
+        assert_eq!(suggestions.len(), 3);
+        assert_eq!(suggestions[0].label, "Polished");
+        assert_eq!(suggestions[1].text, "Hi there.");
+        assert_eq!(suggestions[2].label, "Concise");
+    }
+
+    #[test]
+    fn parse_improve_suggestions_falls_back_to_plain_text() {
+        let suggestions = parse_improve_suggestions("Just a single rewrite.");
+        assert_eq!(suggestions.len(), 1);
+        assert_eq!(suggestions[0].text, "Just a single rewrite.");
     }
 }

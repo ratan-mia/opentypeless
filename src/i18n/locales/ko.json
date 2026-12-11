@@ -467,7 +467,8 @@
       "history": "기록",
       "account": "계정",
       "upgrade": "업그레이드",
-      "exit": "종료"
+      "exit": "종료",
+      "improveSelection": "Improve selection"
     },
     "cancel": "취소",
     "cancelAsk": "질문 취소",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "현재 음성 서비스는 한 번에 최대 {{duration}}까지 지원합니다. 계속하려면 새로 녹음을 시작하세요.",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

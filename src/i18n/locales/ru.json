@@ -467,7 +467,8 @@
       "history": "История",
       "account": "Аккаунт",
       "upgrade": "Обновить",
-      "exit": "Выход"
+      "exit": "Выход",
+      "improveSelection": "Improve selection"
     },
     "cancel": "Отмена",
     "cancelAsk": "Отменить вопрос",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "Текущий голосовой сервис поддерживает до {{duration}} за одну запись. Начните новую запись, чтобы продолжить.",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

@@ -467,7 +467,8 @@
       "history": "Historique",
       "account": "Compte",
       "upgrade": "Passer à Pro",
-      "exit": "Quitter"
+      "exit": "Quitter",
+      "improveSelection": "Improve selection"
     },
     "cancel": "Annuler",
     "cancelAsk": "Annuler la question",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "Le service vocal actuel accepte jusqu'à {{duration}} par prise. Démarrez une nouvelle prise pour continuer.",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

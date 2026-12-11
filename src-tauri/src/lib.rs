@@ -9,6 +9,7 @@ pub mod dictionary_io;
 pub mod edit_learning;
 pub mod error;
 pub mod escape_cancel;
+mod floating_overlay;
 mod history_sync_commands;
 pub mod history_sync_consent;
 pub mod history_sync_proposal;
@@ -36,6 +37,8 @@ pub mod native_hotkey;
 pub mod output;
 mod output_target_interaction;
 pub mod improve;
+#[cfg(target_os = "macos")]
+mod macos_services;
 pub mod paste_last;
 pub mod personalization;
 pub mod pipeline;
@@ -2029,6 +2032,8 @@ pub fn run() {
                 }
             }
 
+            floating_overlay::pin_capsule_overlay(app.handle());
+
             let app_handle = app.handle().clone();
 
             // Initialize data directory and database
@@ -2083,6 +2088,7 @@ pub fn run() {
             app.manage(pipeline_handle);
             app.manage(commands::ask::AskDictationState::default());
             app.manage(ask_window_focus::AskWindowFocus::default());
+            app.manage(improve::ImproveReplaceTarget::default());
             app.manage(HotkeyModeCache(Arc::new(Mutex::new(
                 initial_config.hotkey_mode.clone(),
             ))));
@@ -2106,6 +2112,8 @@ pub fn run() {
             app.manage(system_input_recovery::SystemInputRecovery::default());
             #[cfg(target_os = "macos")]
             system_input_recovery::install(&app_handle);
+            #[cfg(target_os = "macos")]
+            macos_services::install(&app_handle);
             app.manage(hotkey::HotkeyConfigTransaction::default());
             app.manage(CloseToTrayCache(Arc::new(Mutex::new(
                 initial_config.close_to_tray,
@@ -2408,6 +2416,7 @@ pub fn run() {
             commands::stt::bench_stt_connection,
             commands::llm::fetch_llm_models,
             commands::llm::improve_text,
+            commands::llm::start_improve_selection,
             commands::llm::apply_improved_text,
             commands::history::get_history,
             commands::history::get_cloud_backup_history,

@@ -240,6 +240,11 @@ fn clipboard_copy_sentinel() -> String {
 
 #[cfg(target_os = "macos")]
 fn copy_selected_text_to_clipboard() -> bool {
+    // Prefer Quartz Cmd+C (forced Command flags) so leftover Ctrl from
+    // Ctrl+Cmd+Improve does not turn the synthetic copy into Ctrl+Cmd+C.
+    if crate::output::macos_unicode::copy().is_ok() {
+        return true;
+    }
     let mut child = match std::process::Command::new("/usr/bin/osascript")
         .args([
             "-e",
@@ -291,6 +296,39 @@ pub fn capture_selected_text_checked() -> Result<Option<String>, SelectionError>
     capture_selected_text_if_active(&|| true)
 }
 
+/// Selection capture for Improve: prefers AX, then safe clipboard, then a lossy
+/// Cmd+C path when the pasteboard has rich/HTML types that block backup.
+pub fn capture_selected_text_for_improve() -> Result<Option<String>, SelectionError> {
+    match capture_selected_text_checked() {
+        Ok(text) => Ok(text),
+        Err(SelectionError::Cancelled) => Err(SelectionError::Cancelled),
+        Err(error) => {
+            tracing::info!(?error, "Safe selection capture failed; trying lossy clipboard capture");
+            match capture_selected_text_lossy_clipboard(&|| true) {
+                Ok(receipt) => match receipt.into_checked() {
+                    Ok(text) => Ok(text),
+                    Err(lossy_error) => {
+                        tracing::warn!(
+                            ?error,
+                            ?lossy_error,
+                            "Lossy clipboard selection capture also failed"
+                        );
+                        Err(lossy_error)
+                    }
+                },
+                Err(lossy_error) => {
+                    tracing::warn!(
+                        ?error,
+                        ?lossy_error,
+                        "Lossy clipboard selection capture also failed"
+                    );
+                    Err(lossy_error)
+                }
+            }
+        }
+    }
+}
+
 pub fn capture_selected_text_if_active(
     is_active: &dyn Fn() -> bool,
 ) -> Result<Option<String>, SelectionError> {
@@ -305,14 +343,26 @@ pub fn capture_selected_text_receipt(
     }
     #[cfg(target_os = "macos")]
     if let Some(result) = crate::edit_learning::native_selected_text() {
-        return if is_active() {
-            result.map(|text| SelectionReceipt {
-                text,
-                restoration_error: None,
-            })
-        } else {
-            Err(SelectionError::Cancelled)
-        };
+        match result {
+            Ok(text) => {
+                return if is_active() {
+                    Ok(SelectionReceipt {
+                        text,
+                        restoration_error: None,
+                    })
+                } else {
+                    Err(SelectionError::Cancelled)
+                };
+            }
+            // Fall through to clipboard Cmd+C capture when AX cannot read the
+            // focused field (common if a Next Borno window briefly stole focus).
+            Err(error) => {
+                tracing::debug!(
+                    ?error,
+                    "Native selection read failed; trying clipboard capture"
+                );
+            }
+        }
     }
     #[cfg(target_os = "macos")]
     if !macos_clipboard_is_plain_text() {
@@ -330,6 +380,40 @@ pub fn capture_selected_text_receipt(
         },
         &clipboard_copy_sentinel(),
     )
+}
+
+/// Overwrites the pasteboard to capture selection when a safe text backup is unavailable
+/// (common after copying from browsers that put HTML + plain text on the clipboard).
+fn capture_selected_text_lossy_clipboard(
+    is_active: &dyn Fn() -> bool,
+) -> Result<SelectionReceipt, SelectionError> {
+    if !is_active() {
+        return Err(SelectionError::Cancelled);
+    }
+    let mut clipboard = arboard::Clipboard::new().map_err(|_| SelectionError::BackupUnavailable)?;
+    let sentinel = clipboard_copy_sentinel();
+    clipboard
+        .set_text(&sentinel)
+        .map_err(|_| SelectionError::MarkerFailed)?;
+    if !is_active() {
+        return Err(SelectionError::Cancelled);
+    }
+    if !copy_selected_text_to_clipboard() {
+        return Err(SelectionError::CopyFailed);
+    }
+    std::thread::sleep(std::time::Duration::from_millis(CLIPBOARD_COPY_SETTLE_MS));
+    if !is_active() {
+        return Err(SelectionError::Cancelled);
+    }
+    let captured = clipboard
+        .get_text()
+        .map_err(|_| SelectionError::ReadFailed)?;
+    let text = selected_text_from_clipboard_result(Some(captured), &sentinel)
+        .ok_or(SelectionError::SelectionUnconfirmed)?;
+    Ok(SelectionReceipt {
+        text: Some(text),
+        restoration_error: None,
+    })
 }
 
 #[cfg(target_os = "macos")]

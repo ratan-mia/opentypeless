@@ -5,7 +5,7 @@ mod guarded;
 pub mod keyboard;
 mod keyboard_progress;
 #[cfg(target_os = "macos")]
-mod macos_unicode;
+pub(crate) mod macos_unicode;
 #[cfg(target_os = "macos")]
 mod scheduled;
 pub mod windows_modifier_guard;

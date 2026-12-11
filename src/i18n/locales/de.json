@@ -467,7 +467,8 @@
       "history": "Verlauf",
       "account": "Konto",
       "upgrade": "Tarif erweitern",
-      "exit": "Beenden"
+      "exit": "Beenden",
+      "improveSelection": "Improve selection"
     },
     "cancel": "Abbrechen",
     "cancelAsk": "Frage abbrechen",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "Der aktuelle Sprachdienst unterstützt bis zu {{duration}} pro Aufnahme. Starte eine neue Aufnahme, um fortzufahren.",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

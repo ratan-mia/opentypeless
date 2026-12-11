@@ -6,6 +6,11 @@ use super::event_identity::{CgEventRef, KEYBOARD_OUTPUT_MARKER};
 
 const UNICODE_EVENT_UNITS: usize = 20;
 const COMMAND_FLAG: u64 = 0x0010_0000;
+/// macOS ANSI virtual key codes — stable across layouts for Cmd+C / Cmd+V.
+/// Avoid enigo's layout lookup: it calls HIToolbox off-thread and traps with
+/// `dispatch_assert_queue` (Replace paste / Improve copy crash).
+const KEYCODE_ANSI_C: u16 = 8;
+const KEYCODE_ANSI_V: u16 = 9;
 
 #[link(name = "CoreGraphics", kind = "framework")]
 extern "C" {
@@ -119,15 +124,23 @@ pub(crate) fn type_text(text: &str) -> Result<(), AppError> {
 }
 
 pub(crate) fn paste() -> Result<(), AppError> {
+    post_command_keycode(KEYCODE_ANSI_V, "Paste")
+}
+
+/// Synthetic Cmd+C with forced Command flags so physical Ctrl/Option leftovers
+/// from an Improve hotkey chord do not pollute the copy.
+pub(crate) fn copy() -> Result<(), AppError> {
+    post_command_keycode(KEYCODE_ANSI_C, "Copy")
+}
+
+fn post_command_keycode(keycode: u16, _label: &str) -> Result<(), AppError> {
     if !unsafe { CGPreflightPostEventAccess() } {
         return Err(AppError::Output(
             "macOS keyboard output permission is unavailable".into(),
         ));
     }
-    let key = u16::try_from(enigo::Key::Unicode('v'))
-        .map_err(|_| AppError::Output("Could not resolve the macOS Paste shortcut".into()))?;
     let source = OwnedQuartzObject::new(unsafe { CGEventSourceCreate(-1) })?;
-    KeyboardEventPair::new(&source, key, COMMAND_FLAG, &[])?
+    KeyboardEventPair::new(&source, keycode, COMMAND_FLAG, &[])?
         .dispatch(|event| unsafe { CGEventPost(0, event) });
     Ok(())
 }
@@ -170,6 +183,25 @@ mod tests {
             ));
         });
         assert_eq!(types, vec![10, 11]);
+    }
+
+    #[test]
+    fn native_copy_and_paste_use_ansi_keycodes_not_enigo_layout_lookup() {
+        let source = include_str!("macos_unicode.rs");
+        let impl_source = source
+            .split("mod tests")
+            .next()
+            .expect("implementation before tests");
+        assert!(
+            impl_source.contains("KEYCODE_ANSI_C")
+                && impl_source.contains("KEYCODE_ANSI_V")
+                && impl_source.contains("post_command_keycode"),
+            "Cmd+C/V must use fixed ANSI keycodes to avoid HIToolbox off-main crashes"
+        );
+        assert!(
+            !impl_source.contains("Key::Unicode"),
+            "layout-dependent key lookup must not run on tokio blocking threads"
+        );
     }
 
     #[test]

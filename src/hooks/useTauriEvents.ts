@@ -355,21 +355,44 @@ export function useTauriEvents({ legacyConfigEvents = true } = {}) {
         useCapsuleAlertStore.getState().show('last_output', text)
       }
     })
+    const pinImproveOverlay = () => {
+      void import('@tauri-apps/api/webviewWindow')
+        .then(async ({ WebviewWindow }) => {
+          const capsule = await WebviewWindow.getByLabel('capsule')
+          if (!capsule) return
+          await capsule.setAlwaysOnTop(true).catch(() => {})
+          await capsule.show().catch(() => {})
+        })
+        .catch(() => {})
+    }
     addListener<void>('improve:started', () => {
       useCapsuleAlertStore.getState().show('improve_busy')
+      pinImproveOverlay()
     })
-    addListener<{ original: string; improved: string; model: string }>('improve:preview', (payload) => {
-      useCapsuleAlertStore
-        .getState()
-        .show(
-          'improve_preview',
-          JSON.stringify({ original: payload.original, improved: payload.improved }),
-        )
+    addListener<{
+      original: string
+      improved: string
+      suggestions?: Array<{ label: string; text: string }>
+      model: string
+    }>('improve:preview', (payload) => {
+      const alerts = useCapsuleAlertStore.getState()
+      alerts.dismiss('improve_busy')
+      alerts.dismiss('improve_error')
+      alerts.show(
+        'improve_preview',
+        JSON.stringify({
+          original: payload.original,
+          improved: payload.improved,
+          suggestions: payload.suggestions ?? [],
+        }),
+      )
+      pinImproveOverlay()
     })
     addListener<{ message: string }>('improve:error', (payload) => {
-      useCapsuleAlertStore
-        .getState()
-        .show('improve_error', payload.message || undefined)
+      const alerts = useCapsuleAlertStore.getState()
+      alerts.dismiss('improve_busy')
+      alerts.dismiss('improve_preview')
+      alerts.show('improve_error', payload.message || undefined)
     })
     addListener<{ kind: CapsuleAlertKind; pressId?: unknown }>('capsule:alert', (payload) => {
       if (payload.kind === 'shortcut_guide') {

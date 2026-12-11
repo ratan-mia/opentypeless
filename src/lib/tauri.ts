@@ -623,14 +623,25 @@ export async function fetchLlmModels(
   return invoke('fetch_llm_models', { apiKey, provider, baseUrl })
 }
 
+export interface ImproveSuggestion {
+  label: string
+  text: string
+}
+
 export interface ImproveTextResult {
   original: string
   improved: string
+  suggestions: ImproveSuggestion[]
   model: string
 }
 
 export async function improveText(text?: string | null): Promise<ImproveTextResult> {
   return invoke('improve_text', { text: text?.trim() ? text : null })
+}
+
+/** Capture the frontmost selection and open Improve suggestions (no hotkey). */
+export async function startImproveSelection(): Promise<void> {
+  return invoke('start_improve_selection')
 }
 
 export async function applyImprovedText(text: string): Promise<void> {

@@ -1848,12 +1848,14 @@ pub(crate) fn handle_input_binding_event_at(
             );
         }
         HotkeyRole::EditSelection => {
-            if event_state == ShortcutState::Pressed {
+            // Capture on release so Ctrl/Cmd are no longer held when we
+            // synthesize Cmd+C for clipboard selection fallback.
+            if event_state == ShortcutState::Released {
                 tauri::async_runtime::spawn(crate::improve::improve_selection_from_hotkey(
                     handle,
                 ));
             }
-            return event_state == ShortcutState::Pressed;
+            return event_state == ShortcutState::Released;
         }
         HotkeyRole::TranslateSelection => {
             if !owned_completion {

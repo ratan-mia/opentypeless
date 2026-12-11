@@ -1,6 +1,6 @@
 import { Menu } from '@tauri-apps/api/menu'
 import { openCapsuleSettings } from './capsuleNavigation'
-import { quitFromCapsule, setCapsuleAutoHide } from './tauri'
+import { quitFromCapsule, setCapsuleAutoHide, startImproveSelection } from './tauri'
 import { useAppStore } from '../stores/appStore'
 
 let retainedMenu: { signature: string; menu: Menu } | null = null
@@ -34,6 +34,7 @@ async function showRetainedMenu(
   const signature = JSON.stringify([
     hidden,
     ...[
+      'improveSelection',
       'openMainWindow',
       'keepVisible',
       'hideWhenIdle',
@@ -59,6 +60,16 @@ async function showRetainedMenu(
   }
   const menu = await Menu.new({
     items: [
+      {
+        id: 'improve',
+        text: translate('capsule.menu.improveSelection'),
+        action: () => {
+          if (!isCurrent()) return
+          void startImproveSelection().catch((error) =>
+            console.error('Could not start Improve from capsule:', error),
+          )
+        },
+      },
       { id: 'main', text: translate('capsule.menu.openMainWindow'), action: () => navigate('/') },
       {
         id: 'visibility',

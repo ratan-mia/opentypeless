@@ -467,7 +467,8 @@
       "history": "履歴",
       "account": "アカウント",
       "upgrade": "アップグレード",
-      "exit": "終了"
+      "exit": "終了",
+      "improveSelection": "Improve selection"
     },
     "cancel": "キャンセル",
     "cancelAsk": "質問をキャンセル",
@@ -522,11 +523,12 @@
       "sessionEndedDesc": "現在の音声サービスでは 1 回あたり最大 {{duration}} です。続けるには新しく録音を始めてください。",
       "improve": "Improve",
       "improving": "Improving…",
-      "improveTitle": "Improved text",
+      "improveTitle": "Pick a rewrite",
       "improveReplace": "Replace",
       "improveDismiss": "Dismiss",
       "improveError": "Could not improve text",
-      "lastOutputTitle": "Last output"
+      "lastOutputTitle": "Last output",
+      "improveOption": "Option {{n}}"
     }
   },
   "settings": {

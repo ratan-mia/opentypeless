@@ -138,10 +138,18 @@ export const useCapsuleAlertStore = create<CapsuleAlertState>((set, get) => ({
   alert: null,
   queue: [],
   show: (kind, text, entryId, durationSeconds, sessionKey) => {
+    const improveFamily =
+      kind === 'improve_busy' || kind === 'improve_preview' || kind === 'improve_error'
     const queue = get().queue.filter((item) => {
+      const sameImproveFamily =
+        improveFamily &&
+        (item.kind === 'improve_busy' ||
+          item.kind === 'improve_preview' ||
+          item.kind === 'improve_error')
       if (
         kind === 'transcript_cancelled' ||
         item.kind === kind ||
+        sameImproveFamily ||
         item.kind === 'press_to_finish'
       ) {
         clearAlertTimer(item)
