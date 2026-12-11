@@ -349,21 +349,86 @@ textarea.field-control {
   border-radius: 10px;
 }
 
-.shell-sidebar-panel {
+.shell-chrome {
   background:
-    radial-gradient(120% 70% at 0% 0%, var(--color-accent-glow), transparent 50%),
-    color-mix(in srgb, var(--color-fill-thin) 88%, var(--color-bg-primary));
+    linear-gradient(180deg, var(--color-accent-glow), transparent 70%),
+    var(--color-bg-secondary);
+}
+.shell-chrome-tab {
+  position: relative;
+  height: 40px;
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 12px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.shell-chrome-tab:hover {
+  color: var(--color-text-primary);
+}
+.shell-chrome-tab.is-active {
+  color: var(--color-text-primary);
+}
+.shell-chrome-tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-accent);
+}
+.shell-chrome-aside {
+  background:
+    linear-gradient(180deg, var(--color-accent-glow), transparent 24%),
+    var(--color-bg-secondary);
+}
+.shell-aside-block {
   border: 1px solid var(--color-border-thin);
+  border-radius: 14px;
+  background: var(--color-bg-elevated);
+  padding: 10px;
 }
-.shell-sidebar-glow {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 42%);
+.shell-aside-heading {
+  margin: 0 0 8px;
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-.dark .shell-sidebar-glow {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 42%);
+.shell-aside-link {
+  display: flex;
+  min-height: 34px;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  padding: 0 8px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
 }
-.shell-sidebar-dock {
-  background: color-mix(in srgb, var(--color-bg-primary) 72%, transparent);
-  border: 1px solid var(--color-border-thin);
+.shell-aside-link:hover {
+  background: var(--color-fill-hover);
+  color: var(--color-text-primary);
+}
+.shell-aside-link.is-active {
+  background: var(--color-fill-selected);
+  color: var(--color-text-primary);
+}
+.shell-aside-account {
+  transition: background 0.15s ease;
 }
 
 .keycap {

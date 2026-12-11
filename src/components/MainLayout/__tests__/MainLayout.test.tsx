@@ -11,11 +11,15 @@ it('marks the requested preview page active without enabling navigation', () => 
       <div>Preview</div>
     </MainLayout>,
   )
-  expect(screen.getByRole('button', { name: 'Models' })).toHaveAttribute('aria-current', 'page')
-  expect(screen.getByRole('button', { name: 'Personalization' })).not.toHaveAttribute(
+  const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+  expect(within(nav).getByRole('button', { name: 'Models' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  expect(within(nav).getByRole('button', { name: 'Personalization' })).not.toHaveAttribute(
     'aria-current',
   )
-  fireEvent.click(screen.getByRole('button', { name: 'History' }))
+  fireEvent.click(within(nav).getByRole('button', { name: 'History' }))
   expect(onPreviewAction).toHaveBeenCalledWith('History')
 })
 
@@ -115,7 +119,8 @@ describe('MainLayout', () => {
     fireEvent.click(screen.getByRole('button', { name: 'shell.github' }))
     expect(onPreviewAction).toHaveBeenCalledTimes(2)
     expect(window.location.hash).toBe('')
-    expect(screen.getByRole('button', { name: 'Personalization' })).toHaveAttribute(
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    expect(within(nav).getByRole('button', { name: 'Personalization' })).toHaveAttribute(
       'aria-current',
       'page',
     )
@@ -137,7 +142,7 @@ describe('MainLayout', () => {
     ).toEqual(['Home', 'Models', 'History', 'Personalization', 'Dictionary'])
   })
 
-  it('opens Settings, Account and Help as overlays from the sidebar footer', () => {
+  it('opens Settings, Account and Help as overlays from the chrome utilities', () => {
     render(
       <MainLayout>
         <div>content</div>

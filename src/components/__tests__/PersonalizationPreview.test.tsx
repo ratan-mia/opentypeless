@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it } from 'vitest'
 import { PersonalizationPreview } from '../PersonalizationPreview'
 
@@ -10,7 +10,11 @@ afterEach(() => {
 it('restores the full branded shell without activating sidebar actions', () => {
   render(<PersonalizationPreview />)
   expect(screen.getByText('Next Borno')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: '个性化' })).toHaveAttribute('aria-current', 'page')
+  const nav = screen.getByRole('navigation', { name: '主导航' })
+  expect(within(nav).getByRole('button', { name: '个性化' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
   expect(screen.getByRole('button', { name: '账户' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: '帮助' })).toBeInTheDocument()
   const settings = screen.getByRole('button', { name: '设置' })

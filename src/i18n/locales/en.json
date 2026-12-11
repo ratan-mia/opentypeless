@@ -1410,7 +1410,11 @@
     "wordsUsage": "{{used}} / {{limit}} words",
     "planFree": "Free",
     "planLifetime": "Lifetime",
-    "github": "GitHub"
+    "github": "GitHub",
+    "quickLinks": "Quick links",
+    "voiceShortcuts": "Voice shortcuts",
+    "shortcutOff": "Off",
+    "signIn": "Sign in"
   },
   "settingsModal": {
     "title": "Settings",
